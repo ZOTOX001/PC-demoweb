@@ -1,0 +1,515 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Calendar, Copy, LogOut, MapPin, Package, Plus, Trash2, Wrench } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button, Input } from '@/components/ui/primitives';
+import { formatDateIN, formatINR } from '@/lib/format';
+import { authHeaders, useAuthStore, useBuilderStore } from '@/lib/store';
+import { Booking, Build, Order, Store } from '@/lib/types';
+
+export function AccountWorkspace({ stores }: { stores: Store[] }) {
+  const router = useRouter();
+  const { user, token, openAuthModal, logout, updateUser } = useAuthStore();
+  const { loadBuildPreset } = useBuilderStore();
+
+  const [tab, setTab] = useState<'orders' | 'builds' | 'bookings' | 'addresses'>('orders');
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [builds, setBuilds] = useState<Build[]>([]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  // New Address state
+  const [addrLabel, setAddrLabel] = useState('Home');
+  const [addrLine1, setAddrLine1] = useState('');
+  const [addrCity, setAddrCity] = useState('New Delhi');
+  const [addrState, setAddrState] = useState('Delhi');
+  const [addrPin, setAddrPin] = useState('');
+
+  const storeById = new Map(stores.map((s) => [s.id, s]));
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    const headers = authHeaders();
+    Promise.resolve()
+      .then(() => {
+        if (active) setLoading(true);
+        return Promise.all([
+          fetch('/api/orders', { headers }),
+          fetch('/api/builds', { headers }),
+          fetch('/api/bookings', { headers }),
+        ]);
+      })
+      .then(async ([ordRes, bldRes, bkgRes]) => {
+        if (!active) return;
+        if (ordRes.ok) setOrders((await ordRes.json()).orders || []);
+        if (bldRes.ok) setBuilds((await bldRes.json()).builds || []);
+        if (bkgRes.ok) setBookings((await bkgRes.json()).bookings || []);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  async function handleDeleteBuild(id: string) {
+    const res = await fetch(`/api/builds?id=${id}`, {
+      method: 'DELETE',
+      headers: authHeaders(),
+    });
+    if (res.ok) {
+      setBuilds((prev) => prev.filter((b) => b.id !== id));
+      toast.success('Build deleted');
+    }
+  }
+
+  async function handleAddAddress(e: React.FormEvent) {
+    e.preventDefault();
+    if (!user) return;
+    const res = await fetch('/api/auth/me', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
+      body: JSON.stringify({
+        action: 'add_address',
+        address: {
+          label: addrLabel,
+          fullName: user.name,
+          phone: user.phone,
+          line1: addrLine1,
+          city: addrCity,
+          state: addrState,
+          pincode: addrPin,
+        },
+      }),
+    });
+    const data = await res.json();
+    if (res.ok && data.user) {
+      updateUser(data.user);
+      setAddrLine1('');
+      setAddrPin('');
+      toast.success('Address saved');
+    } else {
+      toast.error(data.error || 'Could not save address');
+    }
+  }
+
+  async function handleDeleteAddress(addressId: string) {
+    const res = await fetch('/api/auth/me', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
+      body: JSON.stringify({ action: 'delete_address', addressId }),
+    });
+    const data = await res.json();
+    if (res.ok && data.user) {
+      updateUser(data.user);
+      toast.success('Address removed');
+    }
+  }
+
+  if (!user) {
+    return (
+      <main className="mx-auto max-w-xl px-4 py-20 text-center">
+        <h1 className="font-display text-2xl font-bold text-[#F1F3F5]">Customer Account</h1>
+        <p className="mt-2 text-sm text-[#9A9FA8]">
+          Sign in to track orders, manage saved PC builds, view store pickup bookings, and manage
+          addresses across GamingPcWala and partner storefronts.
+        </p>
+        <Button className="mt-6" onClick={() => openAuthModal('login')}>
+          Sign In to Your Account
+        </Button>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-[1260px] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#22252C] pb-5">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-[#F1F3F5]">{user.name}</h1>
+          <p className="mt-1 text-xs text-[#8E94A0]">
+            {user.email} · {user.phone} · Role: {user.role.replace('_', ' ')}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {user.role === 'seller' && (
+            <Link href="/seller">
+              <Button variant="outline" size="sm">
+                Open Seller Studio
+              </Button>
+            </Link>
+          )}
+          {user.role === 'super_admin' && (
+            <Link href="/admin">
+              <Button variant="outline" size="sm">
+                Open Super Admin
+              </Button>
+            </Link>
+          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              logout();
+              toast.success('Signed out');
+              router.push('/');
+            }}
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out
+          </Button>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="mt-6 flex items-center gap-1 overflow-x-auto rounded-lg border border-[#22252C] bg-[#131417] p-1 w-fit">
+        {[
+          { id: 'orders', label: `Orders (${orders.length})` },
+          { id: 'builds', label: `Saved Builds (${builds.length})` },
+          { id: 'bookings', label: `Store Bookings (${bookings.length})` },
+          { id: 'addresses', label: `Addresses & Wishlist (${user.addresses.length})` },
+        ].map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id as typeof tab)}
+            className={`rounded-md px-4 py-2 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
+              tab === t.id ? 'bg-[#F1F3F5] text-[#0B0B0D]' : 'text-[#9A9FA8] hover:text-[#F1F3F5]'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <div className="mt-8 space-y-4">
+          <div className="h-28 animate-pulse rounded-xl bg-[#131417]" />
+          <div className="h-28 animate-pulse rounded-xl bg-[#131417]" />
+        </div>
+      ) : (
+        <div className="mt-6">
+          {tab === 'orders' && (
+            <div className="space-y-4">
+              {orders.length === 0 ? (
+                <div className="rounded-xl border border-[#22252C] bg-[#131417] py-12 text-center">
+                  <Package className="mx-auto h-8 w-8 text-[#525866]" />
+                  <p className="mt-2 text-sm text-[#9A9FA8]">No orders placed yet.</p>
+                </div>
+              ) : (
+                orders.map((ord) => {
+                  const st = storeById.get(ord.storeId);
+                  return (
+                    <div
+                      key={ord.id}
+                      className="rounded-xl border border-[#22252C] bg-[#131417] p-6 space-y-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22252C] pb-3">
+                        <div>
+                          <span className="font-mono text-sm font-bold text-[#F1F3F5]">
+                            {ord.orderNumber}
+                          </span>
+                          <span className="mx-2 text-[#525866]">·</span>
+                          <span className="text-xs font-medium text-[#D4D7DD]">
+                            {st?.name || ord.storeId}
+                          </span>
+                          <span className="mx-2 text-[#525866]">·</span>
+                          <span className="text-xs text-[#8E94A0]">
+                            {formatDateIN(ord.createdAt)}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-3 text-xs">
+                          <span className="font-medium capitalize text-[#EF4444]">
+                            Status: {ord.status}
+                          </span>
+                          <span className="font-mono font-bold tabular-nums text-[#F1F3F5]">
+                            {formatINR(ord.totalAmount)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5 text-xs text-[#D4D7DD]">
+                        {ord.items.map((item, idx) => (
+                          <div key={idx} className="flex justify-between">
+                            <span>
+                              {item.name} × {item.quantity}
+                            </span>
+                            <span className="font-mono tabular-nums text-[#F1F3F5]">
+                              {formatINR(item.unitPrice * item.quantity)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Order Tracking Timeline */}
+                      <div className="border-t border-[#22252C] pt-3">
+                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#8E94A0]">
+                          Order Timeline
+                        </p>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                          {ord.statusHistory.map((ev, i) => (
+                            <div
+                              key={i}
+                              className="rounded-lg border border-[#22252C] bg-[#101114] p-2.5 text-xs"
+                            >
+                              <p className="font-semibold capitalize text-[#F1F3F5]">{ev.status}</p>
+                              <p className="mt-0.5 text-[11px] text-[#9A9FA8]">{ev.note}</p>
+                              <p className="mt-1 font-mono text-[10px] text-[#8E94A0]">
+                                {formatDateIN(ev.timestamp)}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          )}
+
+          {tab === 'builds' && (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {builds.length === 0 ? (
+                <div className="col-span-2 rounded-xl border border-[#22252C] bg-[#131417] py-12 text-center">
+                  <Wrench className="mx-auto h-8 w-8 text-[#525866]" />
+                  <p className="mt-2 text-sm text-[#9A9FA8]">No saved builds yet.</p>
+                </div>
+              ) : (
+                builds.map((b) => {
+                  const st = storeById.get(b.storeId);
+                  const slug = st?.slug || 'gamingpcwala';
+                  return (
+                    <div
+                      key={b.id}
+                      className="rounded-xl border border-[#22252C] bg-[#131417] p-5 space-y-4"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-xs text-[#8E94A0]">
+                            {st?.name || b.storeId} · {formatDateIN(b.updatedAt)}
+                          </p>
+                          <h3 className="mt-0.5 font-display text-base font-semibold text-[#F1F3F5]">
+                            {b.name}
+                          </h3>
+                        </div>
+                        <span className="font-mono text-base font-bold tabular-nums text-[#F1F3F5]">
+                          {formatINR(b.totalPrice)}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          onClick={() => {
+                            loadBuildPreset(slug, b.parts, b.assemblyRequested);
+                            router.push(`/store/${slug}/builder`);
+                          }}
+                        >
+                          Open in Builder
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            const shareUrl = `${window.location.origin}/store/${slug}/builder?share=${b.shareToken}`;
+                            navigator.clipboard?.writeText(shareUrl);
+                            toast.success('Share link copied to clipboard');
+                          }}
+                        >
+                          <Copy className="h-3.5 w-3.5" />
+                          Copy Share Link
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleDeleteBuild(b.id)}
+                        >
+                          <Trash2 className="h-3.5 w-3.5 text-[#F87171]" />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          )}
+
+          {tab === 'bookings' && (
+            <div className="space-y-4">
+              {bookings.length === 0 ? (
+                <div className="rounded-xl border border-[#22252C] bg-[#131417] py-12 text-center">
+                  <Calendar className="mx-auto h-8 w-8 text-[#525866]" />
+                  <p className="mt-2 text-sm text-[#9A9FA8]">No store pickup bookings yet.</p>
+                </div>
+              ) : (
+                bookings.map((bk) => {
+                  const st = storeById.get(bk.storeId);
+                  return (
+                    <div
+                      key={bk.id}
+                      className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#22252C] bg-[#131417] p-5"
+                    >
+                      <div>
+                        <p className="text-xs text-[#8E94A0]">
+                          <span className="font-mono font-semibold text-[#F1F3F5]">
+                            {bk.bookingNumber}
+                          </span>{' '}
+                          · {st?.name || bk.storeId} · Preferred Date:{' '}
+                          <span className="font-mono text-[#D4D7DD]">{bk.preferredDate}</span>
+                        </p>
+                        <p className="mt-1 text-sm font-semibold text-[#F1F3F5]">
+                          {bk.buildSummary}
+                        </p>
+                        {bk.notes && (
+                          <p className="mt-1 text-xs text-[#9A9FA8]">Notes: {bk.notes}</p>
+                        )}
+                      </div>
+                      <div className="text-right">
+                        <p className="font-mono text-base font-bold tabular-nums text-[#F1F3F5]">
+                          {formatINR(bk.estimatedTotal)}
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium capitalize text-[#EF4444]">
+                          {bk.status}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          )}
+
+          {tab === 'addresses' && (
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-6">
+                <h2 className="font-display text-base font-semibold text-[#F1F3F5]">
+                  Saved Delivery Addresses
+                </h2>
+                {user.addresses.map((addr) => (
+                  <div
+                    key={addr.id}
+                    className="flex items-start justify-between rounded-xl border border-[#22252C] bg-[#131417] p-4 text-xs"
+                  >
+                    <div>
+                      <p className="font-semibold text-[#F1F3F5]">
+                        <MapPin className="mr-1 inline h-3.5 w-3.5 text-[#8E94A0]" />
+                        {addr.label} · {addr.fullName}
+                      </p>
+                      <p className="mt-1 text-[#9A9FA8]">
+                        {addr.line1}, {addr.city}, {addr.state} — {addr.pincode}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteAddress(addr.id)}
+                      className="p-1 text-[#8E94A0] hover:text-[#F87171] cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+
+                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
+                  <p className="text-xs font-semibold text-[#F1F3F5]">
+                    Wishlist ({user.wishlist.length} saved items)
+                  </p>
+                  <ul className="mt-2 space-y-1 text-xs text-[#9A9FA8]">
+                    {user.wishlist.length === 0 ? (
+                      <li>No items wishlisted yet.</li>
+                    ) : (
+                      user.wishlist.map((key) => {
+                        const [sId, , itemId] = key.split(':');
+                        const st = storeById.get(sId);
+                        return (
+                          <li key={key}>
+                            <Link
+                              href={`/store/${st?.slug || 'gamingpcwala'}/product/${itemId}`}
+                              className="text-[#EF4444] hover:underline"
+                            >
+                              {itemId} · {st?.name || sId}
+                            </Link>
+                          </li>
+                        );
+                      })
+                    )}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <form
+                  onSubmit={handleAddAddress}
+                  className="rounded-xl border border-[#22252C] bg-[#131417] p-6 space-y-3.5"
+                >
+                  <h3 className="font-display text-base font-semibold text-[#F1F3F5]">
+                    Add New Address
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Label</label>
+                      <Input
+                        required
+                        value={addrLabel}
+                        onChange={(e) => setAddrLabel(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
+                        Pincode
+                      </label>
+                      <Input
+                        required
+                        value={addrPin}
+                        onChange={(e) => setAddrPin(e.target.value)}
+                        placeholder="110019"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
+                      Address Line
+                    </label>
+                    <Input
+                      required
+                      value={addrLine1}
+                      onChange={(e) => setAddrLine1(e.target.value)}
+                      placeholder="Apartment, Street, Area"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">City</label>
+                      <Input
+                        required
+                        value={addrCity}
+                        onChange={(e) => setAddrCity(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">State</label>
+                      <Input
+                        required
+                        value={addrState}
+                        onChange={(e) => setAddrState(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <Button type="submit" size="sm" className="w-full">
+                    <Plus className="h-3.5 w-3.5" />
+                    Save Address
+                  </Button>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}

@@ -1,0 +1,3363 @@
+{
+  "stores": [
+    {
+      "id": "store-gamingpcwala",
+      "name": "GamingPcWala Flagship",
+      "slug": "gamingpcwala",
+      "tagline": "Bespoke Gaming PCs & Hardware Atelier · Nehru Place, New Delhi · Pan-India Insured Delivery",
+      "logo": "/images/workstation-studio.jpg",
+      "bannerImage": "/images/hero-studio.jpg",
+      "address": "Suite 204, Eros Corporate Building, Nehru Place, New Delhi, Delhi 110019",
+      "city": "New Delhi",
+      "phone": "+91 11 4562 8890",
+      "email": "builds@gamingpcwala.in",
+      "gstNumber": "07AABCG4821K1Z5",
+      "ownerId": "user-seller-flagship",
+      "status": "active",
+      "plan": "monthly",
+      "assemblyFee": 1499,
+      "assemblyTurnaroundDays": 2,
+      "workingHours": "Mon–Sat · 10:30 AM – 8:00 PM IST",
+      "deliveryAreas": [
+        "Delhi NCR Same-Day",
+        "Pan-India Insured Air & Surface",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune"
+      ],
+      "paymentOptions": {
+        "razorpay": true,
+        "payAtStore": true
+      },
+      "createdAt": "2025-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "store-voltcraft",
+      "name": "VoltCraft Systems",
+      "slug": "voltcraft-systems",
+      "tagline": "Partner Store · Custom Gaming Rigs & Components · Pune",
+      "logo": "/images/gaming-rig-studio.jpg",
+      "bannerImage": "/images/hero-studio.jpg",
+      "address": "Shop 14, Ground Floor, FC Road, Shivajinagar, Pune, Maharashtra 411004",
+      "city": "Pune",
+      "phone": "+91 20 2567 4412",
+      "email": "builds@voltcraft.in",
+      "gstNumber": "27AADCV9102M1Z8",
+      "ownerId": "user-seller-volt",
+      "status": "active",
+      "plan": "free_trial",
+      "assemblyFee": 1199,
+      "assemblyTurnaroundDays": 3,
+      "workingHours": "Tue–Sun · 11:00 AM – 8:30 PM IST",
+      "deliveryAreas": [
+        "Pune Metro",
+        "Mumbai",
+        "Navi Mumbai",
+        "Pan-India Insured"
+      ],
+      "paymentOptions": {
+        "razorpay": true,
+        "payAtStore": true
+      },
+      "createdAt": "2025-12-12T08:00:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-super-admin",
+      "name": "Rohan Mehta",
+      "email": "admin@gamingpcwala.in",
+      "phone": "+91 98110 11001",
+      "passwordHash": "398ed37cb4329919a96892bf0e1695cc:e8fdf8193499c752ba5d681553d3ee1556a4580148c5bf68a02185770fd2b001b327df5f2e6b6488af8b91d85b1793ca46df5583a226714f20a5381a044da809",
+      "role": "super_admin",
+      "addresses": [],
+      "wishlist": [],
+      "createdAt": "2025-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "user-seller-flagship",
+      "name": "Vikram Sethi",
+      "email": "seller@gamingpcwala.in",
+      "phone": "+91 98114 22310",
+      "passwordHash": "4be3b7878733afa2fc8d617b3cc73741:e4e35fdf081e88770f781ebcc6a1f08d24d2112dfcd854813b4d4da6c7cd6c206c27df9fd37885808bb96dc7c83d0af9a0c7192f762d829808b4a20ee6b2e31c",
+      "role": "seller",
+      "storeId": "store-gamingpcwala",
+      "addresses": [],
+      "wishlist": [],
+      "createdAt": "2025-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "user-seller-volt",
+      "name": "Sneha Kulkarni",
+      "email": "seller@voltcraft.in",
+      "phone": "+91 98220 77891",
+      "passwordHash": "185cbf44800aa4f955abcc7ae3cbdfc1:72c8cda17037ae77d01944fc5f8c8dcd9b94245e5e7ae59ebb930993cbedc889a16889f9dca6445447af60dc8438e248acd6486aee0a6b2adb811d50e9b4ce54",
+      "role": "seller",
+      "storeId": "store-voltcraft",
+      "addresses": [],
+      "wishlist": [],
+      "createdAt": "2025-12-12T08:00:00.000Z"
+    },
+    {
+      "id": "user-customer-arjun",
+      "name": "Arjun Nair",
+      "email": "arjun@example.in",
+      "phone": "+91 99001 55421",
+      "passwordHash": "41f123f2c643347959ac971e161fdc31:bcef13d74b6c8f32b996307a153bf74ab6c0f5d0524ce31d7d9bd6774f9601b8fdd4cafb63a2ab2b0673f5a1fd2d9a9b9ea9532cd98c7d22afd970ee6985a477",
+      "role": "customer",
+      "addresses": [
+        {
+          "id": "addr-1",
+          "label": "Home",
+          "fullName": "Arjun Nair",
+          "phone": "+91 99001 55421",
+          "line1": "B-42, Greater Kailash Part 1",
+          "city": "New Delhi",
+          "state": "Delhi",
+          "pincode": "110048"
+        }
+      ],
+      "wishlist": [
+        "store-gamingpcwala:part:gpu-rtx4070-super"
+      ],
+      "createdAt": "2026-01-05T12:00:00.000Z"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cpu-r5-5600",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 5 5600",
+      "name": "AMD Ryzen 5 5600 (6C/12T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Value-champion 6-core AM4 processor with bundled Wraith Stealth air cooler.",
+      "specs": {
+        "socket": "AM4",
+        "cores": 6,
+        "threads": 12,
+        "baseClock": 3.5,
+        "boostClock": 4.4,
+        "tdp": 65,
+        "integratedGPU": false,
+        "includesCooler": true,
+        "generation": "Ryzen 5000",
+        "benchmarkScore": 54
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-r7-5700x",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 7 5700X",
+      "name": "AMD Ryzen 7 5700X (8C/16T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Efficient 8-core AM4 workstation and gaming CPU running at just 65W TDP.",
+      "specs": {
+        "socket": "AM4",
+        "cores": 8,
+        "threads": 16,
+        "baseClock": 3.4,
+        "boostClock": 4.6,
+        "tdp": 65,
+        "integratedGPU": false,
+        "includesCooler": false,
+        "generation": "Ryzen 5000",
+        "benchmarkScore": 66
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-r5-8500g",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 5 8500G",
+      "name": "AMD Ryzen 5 8500G APU (6C/12T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Modern AM5 processor with Radeon 740M integrated graphics and included stock cooler.",
+      "specs": {
+        "socket": "AM5",
+        "cores": 6,
+        "threads": 12,
+        "baseClock": 3.5,
+        "boostClock": 5,
+        "tdp": 65,
+        "integratedGPU": true,
+        "includesCooler": true,
+        "generation": "Ryzen 8000",
+        "benchmarkScore": 58
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-r5-7600",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 5 7600",
+      "name": "AMD Ryzen 5 7600 (6C/12T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Sweet-spot AM5 processor with integrated RDNA2 graphics and bundled Wraith Stealth cooler.",
+      "specs": {
+        "socket": "AM5",
+        "cores": 6,
+        "threads": 12,
+        "baseClock": 3.8,
+        "boostClock": 5.1,
+        "tdp": 65,
+        "integratedGPU": true,
+        "includesCooler": true,
+        "generation": "Ryzen 7000",
+        "benchmarkScore": 72
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-r7-7700x",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 7 7700X",
+      "name": "AMD Ryzen 7 7700X (8C/16T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "High-clock 8-core AM5 processor built for fast code compilation and 1440p gaming.",
+      "specs": {
+        "socket": "AM5",
+        "cores": 8,
+        "threads": 16,
+        "baseClock": 4.5,
+        "boostClock": 5.4,
+        "tdp": 105,
+        "integratedGPU": true,
+        "includesCooler": false,
+        "generation": "Ryzen 7000",
+        "benchmarkScore": 82
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-r7-7800x3d",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 7 7800X3D",
+      "name": "AMD Ryzen 7 7800X3D (8C/16T 3D V-Cache)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Flagship gaming processor with 96MB L3 3D V-Cache for extraordinary frame consistency.",
+      "specs": {
+        "socket": "AM5",
+        "cores": 8,
+        "threads": 16,
+        "baseClock": 4.2,
+        "boostClock": 5,
+        "tdp": 120,
+        "integratedGPU": true,
+        "includesCooler": false,
+        "generation": "Ryzen 7000",
+        "benchmarkScore": 93
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-r9-7950x",
+      "category": "cpu",
+      "brand": "AMD",
+      "model": "Ryzen 9 7950X",
+      "name": "AMD Ryzen 9 7950X (16C/32T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "16-core powerhouse engineered for Blender 3D rendering, 4K video editing, and local ML builds.",
+      "specs": {
+        "socket": "AM5",
+        "cores": 16,
+        "threads": 32,
+        "baseClock": 4.5,
+        "boostClock": 5.7,
+        "tdp": 170,
+        "integratedGPU": true,
+        "includesCooler": false,
+        "generation": "Ryzen 7000",
+        "benchmarkScore": 98
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-i5-12400f",
+      "category": "cpu",
+      "brand": "Intel",
+      "model": "Core i5-12400F",
+      "name": "Intel Core i5-12400F (6C/12T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Dependable budget LGA1700 gaming and coding processor with Laminar RM1 cooler (requires discrete GPU).",
+      "specs": {
+        "socket": "LGA1700",
+        "cores": 6,
+        "threads": 12,
+        "baseClock": 2.5,
+        "boostClock": 4.4,
+        "tdp": 65,
+        "integratedGPU": false,
+        "includesCooler": true,
+        "generation": "Intel 12th",
+        "benchmarkScore": 58
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-i5-13400",
+      "category": "cpu",
+      "brand": "Intel",
+      "model": "Core i5-13400",
+      "name": "Intel Core i5-13400 (10C/16T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Hybrid 10-core processor with Intel UHD 730 graphics and included cooler for office, study, and coding.",
+      "specs": {
+        "socket": "LGA1700",
+        "cores": 10,
+        "threads": 16,
+        "baseClock": 2.5,
+        "boostClock": 4.6,
+        "tdp": 65,
+        "integratedGPU": true,
+        "includesCooler": true,
+        "generation": "Intel 13th",
+        "benchmarkScore": 68
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-i5-14600k",
+      "category": "cpu",
+      "brand": "Intel",
+      "model": "Core i5-14600K",
+      "name": "Intel Core i5-14600K (14C/20T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Unlocked 14-core hybrid CPU delivering crisp single-thread and multi-thread creator speed.",
+      "specs": {
+        "socket": "LGA1700",
+        "cores": 14,
+        "threads": 20,
+        "baseClock": 3.5,
+        "boostClock": 5.3,
+        "tdp": 125,
+        "integratedGPU": true,
+        "includesCooler": false,
+        "generation": "Intel 14th",
+        "benchmarkScore": 84
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cpu-i7-14700k",
+      "category": "cpu",
+      "brand": "Intel",
+      "model": "Core i7-14700K",
+      "name": "Intel Core i7-14700K (20C/28T)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "20-core workstation-grade Intel CPU suited for Premiere Pro timelines, VMs, and high-FPS gaming.",
+      "specs": {
+        "socket": "LGA1700",
+        "cores": 20,
+        "threads": 28,
+        "baseClock": 3.4,
+        "boostClock": 5.6,
+        "tdp": 150,
+        "integratedGPU": true,
+        "includesCooler": false,
+        "generation": "Intel 14th",
+        "benchmarkScore": 94
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-b550m-pro-vdh",
+      "category": "motherboard",
+      "brand": "MSI",
+      "model": "B550M PRO-VDH WIFI",
+      "name": "MSI B550M PRO-VDH WiFi (AM4 DDR4 mATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Proven AM4 Micro-ATX motherboard with built-in Wi-Fi, 4 DDR4 slots, and dual M.2 slots.",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "formFactor": "mATX",
+        "ramType": "DDR4",
+        "ramSlots": 4,
+        "maxRam": 128,
+        "m2Slots": 2,
+        "sataPorts": 4,
+        "pcieVersion": "PCIe 4.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-b650m-pro-rs",
+      "category": "motherboard",
+      "brand": "ASRock",
+      "model": "B650M Pro RS WiFi",
+      "name": "ASRock B650M Pro RS WiFi (AM5 DDR5 mATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Clean white-silver AM5 Micro-ATX board with three M.2 slots and robust VRM heatsinks.",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "formFactor": "mATX",
+        "ramType": "DDR5",
+        "ramSlots": 4,
+        "maxRam": 192,
+        "m2Slots": 3,
+        "sataPorts": 4,
+        "pcieVersion": "PCIe 4.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-b650-tomahawk",
+      "category": "motherboard",
+      "brand": "MSI",
+      "model": "MAG B650 Tomahawk WiFi",
+      "name": "MSI MAG B650 Tomahawk WiFi (AM5 DDR5 ATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Full-size matte-black ATX AM5 motherboard with 14+2+1 power stages and Wi-Fi 6E.",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "ramSlots": 4,
+        "maxRam": 192,
+        "m2Slots": 3,
+        "sataPorts": 6,
+        "pcieVersion": "PCIe 4.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-x670e-steel-legend",
+      "category": "motherboard",
+      "brand": "ASRock",
+      "model": "X670E Steel Legend",
+      "name": "ASRock X670E Steel Legend (AM5 DDR5 ATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Enthusiast AM5 PCIe 5.0 motherboard with 4 M.2 slots and heavy-duty creator power delivery.",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "X670E",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "ramSlots": 4,
+        "maxRam": 192,
+        "m2Slots": 4,
+        "sataPorts": 4,
+        "pcieVersion": "PCIe 5.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-b650i-edge",
+      "category": "motherboard",
+      "brand": "MSI",
+      "model": "MPG B650I Edge WiFi",
+      "name": "MSI MPG B650I Edge WiFi (AM5 DDR5 ITX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Compact Mini-ITX AM5 board engineered for small-footprint desk workstations.",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "formFactor": "ITX",
+        "ramType": "DDR5",
+        "ramSlots": 2,
+        "maxRam": 96,
+        "m2Slots": 2,
+        "sataPorts": 2,
+        "pcieVersion": "PCIe 4.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-b760m-ds3h-ddr4",
+      "category": "motherboard",
+      "brand": "Gigabyte",
+      "model": "B760M DS3H AX DDR4",
+      "name": "Gigabyte B760M DS3H AX DDR4 (LGA1700 mATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Cost-effective LGA1700 Micro-ATX motherboard supporting affordable DDR4 memory and Wi-Fi 6E.",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "formFactor": "mATX",
+        "ramType": "DDR4",
+        "ramSlots": 4,
+        "maxRam": 128,
+        "m2Slots": 2,
+        "sataPorts": 4,
+        "pcieVersion": "PCIe 4.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-b760-tomahawk-ddr5",
+      "category": "motherboard",
+      "brand": "MSI",
+      "model": "MAG B760 Tomahawk WiFi DDR5",
+      "name": "MSI MAG B760 Tomahawk WiFi (LGA1700 DDR5 ATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Solid ATX LGA1700 board with DDR5 support, 3 M.2 Shield Frozr slots, and 2.5G LAN.",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "ramSlots": 4,
+        "maxRam": 192,
+        "m2Slots": 3,
+        "sataPorts": 4,
+        "pcieVersion": "PCIe 5.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "mobo-z790-aorus-elite",
+      "category": "motherboard",
+      "brand": "Gigabyte",
+      "model": "Z790 AORUS ELITE AX",
+      "name": "Gigabyte Z790 AORUS Elite AX (LGA1700 DDR5 ATX)",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "High-end Z790 creator and enthusiast board with 16+1+2 VRM and four M.2 NVMe slots.",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "Z790",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "ramSlots": 4,
+        "maxRam": 192,
+        "m2Slots": 4,
+        "sataPorts": 6,
+        "pcieVersion": "PCIe 5.0",
+        "wifi": true
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr4-16-3200",
+      "category": "ram",
+      "brand": "Corsair",
+      "model": "Vengeance LPX 16GB",
+      "name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Low-profile anodized aluminum DDR4 dual-channel kit for reliable everyday speed.",
+      "specs": {
+        "type": "DDR4",
+        "capacityGB": 16,
+        "kitCount": 2,
+        "speedMHz": 3200,
+        "latency": "CL16"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr4-32-3600",
+      "category": "ram",
+      "brand": "G.Skill",
+      "model": "Ripjaws V 32GB",
+      "name": "G.Skill Ripjaws V 32GB (2x16GB) DDR4 3600MHz",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "32GB dual-channel DDR4 kit tailored for heavy multitasking, Docker, and video timelines.",
+      "specs": {
+        "type": "DDR4",
+        "capacityGB": 32,
+        "kitCount": 2,
+        "speedMHz": 3600,
+        "latency": "CL18"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr5-16-5200",
+      "category": "ram",
+      "brand": "Crucial",
+      "model": "Pro 16GB DDR5",
+      "name": "Crucial 16GB (1x16GB) DDR5 5200MHz",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Accessible single-stick DDR5 memory leaving easy headroom to expand to 32GB later.",
+      "specs": {
+        "type": "DDR5",
+        "capacityGB": 16,
+        "kitCount": 1,
+        "speedMHz": 5200,
+        "latency": "CL42"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr5-32-5600",
+      "category": "ram",
+      "brand": "Kingston",
+      "model": "FURY Beast 32GB DDR5",
+      "name": "Kingston FURY Beast 32GB (2x16GB) DDR5 5600MHz",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Clean matte-black 32GB DDR5 kit with Intel XMP 3.0 and AMD EXPO profiles.",
+      "specs": {
+        "type": "DDR5",
+        "capacityGB": 32,
+        "kitCount": 2,
+        "speedMHz": 5600,
+        "latency": "CL36"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr5-32-6000",
+      "category": "ram",
+      "brand": "G.Skill",
+      "model": "Flare X5 32GB DDR5",
+      "name": "G.Skill Flare X5 32GB (2x16GB) DDR5 6000MHz CL30",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Sweet-spot low-latency DDR5-6000 CL30 dual-channel kit with clean low-clearance heatspreaders.",
+      "specs": {
+        "type": "DDR5",
+        "capacityGB": 32,
+        "kitCount": 2,
+        "speedMHz": 6000,
+        "latency": "CL30"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr5-64-6000",
+      "category": "ram",
+      "brand": "Corsair",
+      "model": "Vengeance 64GB DDR5",
+      "name": "Corsair Vengeance 64GB (2x32GB) DDR5 6000MHz CL30",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "High-capacity 64GB DDR5 kit built for 4K After Effects, Unreal Engine, and local LLMs.",
+      "specs": {
+        "type": "DDR5",
+        "capacityGB": 64,
+        "kitCount": 2,
+        "speedMHz": 6000,
+        "latency": "CL30"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "ram-ddr5-128-5200",
+      "category": "ram",
+      "brand": "Kingston",
+      "model": "FURY Renegade Pro 128GB",
+      "name": "Kingston FURY 128GB (4x32GB) DDR5 5200MHz",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Quad-stick 128GB workstation memory bundle for large scientific datasets and virtual clusters.",
+      "specs": {
+        "type": "DDR5",
+        "capacityGB": 128,
+        "kitCount": 4,
+        "speedMHz": 5200,
+        "latency": "CL40"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rx6600",
+      "category": "gpu",
+      "brand": "Sapphire",
+      "model": "Pulse RX 6600 8GB",
+      "name": "Sapphire Pulse AMD Radeon RX 6600 8GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Compact 193mm dual-fan 1080p gaming card with whisper-quiet 132W efficiency.",
+      "specs": {
+        "chipset": "Radeon RX 6600",
+        "vramGB": 8,
+        "lengthMM": 193,
+        "tdp": 132,
+        "recommendedPSUWatts": 450,
+        "powerConnectors": "1x 8-pin PCIe",
+        "benchmarkScore": 44
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx3060-12g",
+      "category": "gpu",
+      "brand": "Zotac",
+      "model": "Twin Edge RTX 3060 12GB",
+      "name": "Zotac Twin Edge NVIDIA RTX 3060 12GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Generous 12GB VRAM makes this an accessible entry card for CUDA AI experiments and 1080p gaming.",
+      "specs": {
+        "chipset": "GeForce RTX 3060",
+        "vramGB": 12,
+        "lengthMM": 224,
+        "tdp": 170,
+        "recommendedPSUWatts": 550,
+        "powerConnectors": "1x 8-pin PCIe",
+        "benchmarkScore": 48
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx4060",
+      "category": "gpu",
+      "brand": "ASUS",
+      "model": "Dual RTX 4060 OC 8GB",
+      "name": "ASUS Dual NVIDIA RTX 4060 OC 8GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Ultra-efficient 115W Ada Lovelace GPU with DLSS 3 frame generation and AV1 encoding.",
+      "specs": {
+        "chipset": "GeForce RTX 4060",
+        "vramGB": 8,
+        "lengthMM": 227,
+        "tdp": 115,
+        "recommendedPSUWatts": 550,
+        "powerConnectors": "1x 8-pin PCIe",
+        "benchmarkScore": 55
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx4060ti-16g",
+      "category": "gpu",
+      "brand": "MSI",
+      "model": "Ventus 2X RTX 4060 Ti 16GB",
+      "name": "MSI Ventus 2X NVIDIA RTX 4060 Ti 16GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "16GB VRAM creator and AI-friendly RTX GPU in a compact 199mm twin-fan shroud.",
+      "specs": {
+        "chipset": "GeForce RTX 4060 Ti",
+        "vramGB": 16,
+        "lengthMM": 199,
+        "tdp": 165,
+        "recommendedPSUWatts": 550,
+        "powerConnectors": "1x 8-pin PCIe",
+        "benchmarkScore": 63
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rx7700xt",
+      "category": "gpu",
+      "brand": "Gigabyte",
+      "model": "Gaming OC RX 7700 XT 12GB",
+      "name": "Gigabyte Gaming OC Radeon RX 7700 XT 12GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Strong 1440p rasterization performer with 12GB GDDR6 memory and triple-fan cooling.",
+      "specs": {
+        "chipset": "Radeon RX 7700 XT",
+        "vramGB": 12,
+        "lengthMM": 302,
+        "tdp": 245,
+        "recommendedPSUWatts": 700,
+        "powerConnectors": "2x 8-pin PCIe",
+        "benchmarkScore": 69
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rx7800xt",
+      "category": "gpu",
+      "brand": "Sapphire",
+      "model": "Nitro+ RX 7800 XT 16GB",
+      "name": "Sapphire Nitro+ Radeon RX 7800 XT 16GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "High-refresh 1440p champion with 16GB VRAM and precision machined aluminum backplate.",
+      "specs": {
+        "chipset": "Radeon RX 7800 XT",
+        "vramGB": 16,
+        "lengthMM": 320,
+        "tdp": 263,
+        "recommendedPSUWatts": 750,
+        "powerConnectors": "2x 8-pin PCIe",
+        "benchmarkScore": 76
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx4070-super",
+      "category": "gpu",
+      "brand": "ASUS",
+      "model": "ProArt RTX 4070 Super 12GB",
+      "name": "ASUS ProArt NVIDIA RTX 4070 Super 12GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Minimalist studio-grade 1440p and creative GPU with crisp 2.5-slot form factor.",
+      "specs": {
+        "chipset": "GeForce RTX 4070 Super",
+        "vramGB": 12,
+        "lengthMM": 300,
+        "tdp": 220,
+        "recommendedPSUWatts": 650,
+        "powerConnectors": "1x 16-pin (12VHPWR)",
+        "benchmarkScore": 78
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx4070ti-super",
+      "category": "gpu",
+      "brand": "MSI",
+      "model": "Gaming X Slim RTX 4070 Ti Super 16GB",
+      "name": "MSI Gaming X Slim RTX 4070 Ti Super 16GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "16GB GDDR6X GPU handling 1440p ultra, 4K gaming, DaVinci Resolve, and PyTorch training.",
+      "specs": {
+        "chipset": "GeForce RTX 4070 Ti Super",
+        "vramGB": 16,
+        "lengthMM": 307,
+        "tdp": 285,
+        "recommendedPSUWatts": 750,
+        "powerConnectors": "1x 16-pin (12VHPWR)",
+        "benchmarkScore": 86
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx4080-super",
+      "category": "gpu",
+      "brand": "Gigabyte",
+      "model": "Aero OC RTX 4080 Super 16GB",
+      "name": "Gigabyte Aero OC NVIDIA RTX 4080 Super 16GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Clean silver-white 4K ultra gaming and studio rendering card with vapor chamber cooling.",
+      "specs": {
+        "chipset": "GeForce RTX 4080 Super",
+        "vramGB": 16,
+        "lengthMM": 342,
+        "tdp": 320,
+        "recommendedPSUWatts": 850,
+        "powerConnectors": "1x 16-pin (12VHPWR)",
+        "benchmarkScore": 93
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "gpu-rtx4090",
+      "category": "gpu",
+      "brand": "ASUS",
+      "model": "TUF Gaming RTX 4090 24GB",
+      "name": "ASUS TUF Gaming NVIDIA RTX 4090 24GB",
+      "image": "/images/gpu-studio.jpg",
+      "description": "Flagship 24GB VRAM workstation GPU for 4K 120Hz gaming, 3D ray tracing, and local AI inference.",
+      "specs": {
+        "chipset": "GeForce RTX 4090",
+        "vramGB": 24,
+        "lengthMM": 348,
+        "tdp": 450,
+        "recommendedPSUWatts": 1000,
+        "powerConnectors": "1x 16-pin (12VHPWR)",
+        "benchmarkScore": 100
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-nvme-500-sn580",
+      "category": "storage",
+      "brand": "Western Digital",
+      "model": "WD Blue SN580 500GB",
+      "name": "WD Blue SN580 500GB NVMe Gen4 SSD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Snappy PCIe 4.0 boot drive ideal for student, office, and budget gaming systems.",
+      "specs": {
+        "type": "NVMe",
+        "capacityGB": 500,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "readSpeed": 4000
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-nvme-1tb-sn770",
+      "category": "storage",
+      "brand": "Western Digital",
+      "model": "WD Black SN770 1TB",
+      "name": "WD Black SN770 1TB NVMe Gen4 SSD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "High-speed 1TB Gen4 NVMe delivering 5,150 MB/s sequential reads for fast game & project loads.",
+      "specs": {
+        "type": "NVMe",
+        "capacityGB": 1000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "readSpeed": 5150
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-nvme-1tb-990pro",
+      "category": "storage",
+      "brand": "Samsung",
+      "model": "990 PRO 1TB",
+      "name": "Samsung 990 PRO 1TB NVMe Gen4 SSD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Studio-grade DRAM-cached NVMe SSD rated up to 7,450 MB/s for 4K scratch disks and OS.",
+      "specs": {
+        "type": "NVMe",
+        "capacityGB": 1000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "readSpeed": 7450
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-nvme-2tb-t500",
+      "category": "storage",
+      "brand": "Crucial",
+      "model": "T500 2TB",
+      "name": "Crucial T500 2TB NVMe Gen4 SSD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Spacious 2TB Gen4 NVMe drive with 7,400 MB/s reads for large game libraries and footage.",
+      "specs": {
+        "type": "NVMe",
+        "capacityGB": 2000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "readSpeed": 7400
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-nvme-4tb-sn850x",
+      "category": "storage",
+      "brand": "Western Digital",
+      "model": "WD Black SN850X 4TB",
+      "name": "WD Black SN850X 4TB NVMe Gen4 SSD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Massive 4TB pro-grade NVMe storage for multi-terabyte video archives and AI checkpoints.",
+      "specs": {
+        "type": "NVMe",
+        "capacityGB": 4000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "readSpeed": 7300
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-sata-1tb-mx500",
+      "category": "storage",
+      "brand": "Crucial",
+      "model": "MX500 1TB SATA",
+      "name": "Crucial MX500 1TB 2.5\" SATA SSD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Reliable 2.5-inch SATA SSD for secondary storage when M.2 slots are full.",
+      "specs": {
+        "type": "SATA SSD",
+        "capacityGB": 1000,
+        "interface": "SATA III 6Gbps",
+        "formFactor": "2.5\"",
+        "readSpeed": 560
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "sto-hdd-2tb-barracuda",
+      "category": "storage",
+      "brand": "Seagate",
+      "model": "Barracuda 2TB 7200RPM",
+      "name": "Seagate Barracuda 2TB 3.5\" SATA HDD",
+      "image": "/images/cpu-mobo-studio.jpg",
+      "description": "Economical 2TB archival hard drive for cold backups and media libraries.",
+      "specs": {
+        "type": "HDD",
+        "capacityGB": 2000,
+        "interface": "SATA III 6Gbps",
+        "formFactor": "3.5\"",
+        "readSpeed": 220
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-450-bronze",
+      "category": "psu",
+      "brand": "Cooler Master",
+      "model": "MWE 450 V2 Bronze",
+      "name": "Cooler Master MWE 450W 80+ Bronze",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Dependable 450W power supply for integrated-graphics office and entry gaming PCs.",
+      "specs": {
+        "wattage": 450,
+        "efficiencyRating": "80+ Bronze",
+        "modular": "Non-Modular",
+        "connectors": [
+          "1x 8-pin PCIe"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-550-bronze",
+      "category": "psu",
+      "brand": "DeepCool",
+      "model": "PK550D 550W Bronze",
+      "name": "DeepCool PK550D 550W 80+ Bronze",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Solid 550W DC-to-DC power supply tailored for RTX 4060 and RX 6600 systems.",
+      "specs": {
+        "wattage": 550,
+        "efficiencyRating": "80+ Bronze",
+        "modular": "Non-Modular",
+        "connectors": [
+          "2x 8-pin PCIe"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-650-gold",
+      "category": "psu",
+      "brand": "MSI",
+      "model": "MAG A650GL 650W Gold",
+      "name": "MSI MAG A650GL 650W 80+ Gold Modular",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Fully modular 650W 80+ Gold unit with clean flat cables and 7-year reliability.",
+      "specs": {
+        "wattage": 650,
+        "efficiencyRating": "80+ Gold",
+        "modular": "Full",
+        "connectors": [
+          "2x 8-pin PCIe",
+          "1x 16-pin (12VHPWR)"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-750-gold-atx3",
+      "category": "psu",
+      "brand": "Corsair",
+      "model": "RM750e ATX 3.0",
+      "name": "Corsair RM750e 750W 80+ Gold ATX 3.0",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Low-noise fully modular 750W ATX 3.0 PSU with native 12VHPWR GPU cable.",
+      "specs": {
+        "wattage": 750,
+        "efficiencyRating": "80+ Gold",
+        "modular": "Full",
+        "connectors": [
+          "3x 8-pin PCIe",
+          "1x 16-pin (12VHPWR)"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-850-gold-atx3",
+      "category": "psu",
+      "brand": "MSI",
+      "model": "MPG A850G PCIE5",
+      "name": "MSI MPG A850G 850W 80+ Gold PCIe 5.0",
+      "image": "/images/workstation-studio.jpg",
+      "description": "High-headroom 850W Gold PSU ready for RTX 4080 Super and high-TDP workstations.",
+      "specs": {
+        "wattage": 850,
+        "efficiencyRating": "80+ Gold",
+        "modular": "Full",
+        "connectors": [
+          "4x 8-pin PCIe",
+          "1x 16-pin (12VHPWR)"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-1000-plat",
+      "category": "psu",
+      "brand": "Corsair",
+      "model": "RM1000x SHIFT / HX1000i",
+      "name": "Corsair HX1000i 1000W 80+ Platinum ATX 3.0",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Platinum-efficiency 1000W workstation PSU built for RTX 4090 and dual-load stability.",
+      "specs": {
+        "wattage": 1000,
+        "efficiencyRating": "80+ Platinum",
+        "modular": "Full",
+        "connectors": [
+          "4x 8-pin PCIe",
+          "1x 16-pin (12VHPWR)"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "psu-1200-plat",
+      "category": "psu",
+      "brand": "Seasonic",
+      "model": "Vertex PX-1200",
+      "name": "Seasonic Vertex PX-1200 1200W 80+ Platinum",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Ultra-quiet 1200W flagship power supply with 12-year industrial warranty.",
+      "specs": {
+        "wattage": 1200,
+        "efficiencyRating": "80+ Platinum",
+        "modular": "Full",
+        "connectors": [
+          "4x 8-pin PCIe",
+          "1x 16-pin (12VHPWR)"
+        ]
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "case-nr200p",
+      "category": "case",
+      "brand": "Cooler Master",
+      "model": "MasterBox NR200P",
+      "name": "Cooler Master NR200P Compact Mini-ITX Case",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Ultra-clean 18-liter Mini-ITX desktop chassis with vented steel panels.",
+      "specs": {
+        "formFactorSupport": [
+          "ITX"
+        ],
+        "maxGPULengthMM": 330,
+        "maxCoolerHeightMM": 155,
+        "supportedRadiatorSizesMM": [
+          120,
+          240
+        ],
+        "fanSlots": 5
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "case-lianli-a3",
+      "category": "case",
+      "brand": "Lian Li",
+      "model": "A3-mATX Mesh",
+      "name": "Lian Li A3-mATX Minimalist Mesh Case",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Compact 26L Micro-ATX studio cabinet supporting long GPUs and 360mm radiators.",
+      "specs": {
+        "formFactorSupport": [
+          "mATX",
+          "ITX"
+        ],
+        "maxGPULengthMM": 380,
+        "maxCoolerHeightMM": 165,
+        "supportedRadiatorSizesMM": [
+          120,
+          240,
+          280,
+          360
+        ],
+        "fanSlots": 8
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "case-nzxt-h5-flow",
+      "category": "case",
+      "brand": "NZXT",
+      "model": "H5 Flow Matte White",
+      "name": "NZXT H5 Flow Perforated Mid-Tower (White)",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Architectural matte-white ATX chassis with dedicated angled GPU intake fan.",
+      "specs": {
+        "formFactorSupport": [
+          "ATX",
+          "mATX",
+          "ITX"
+        ],
+        "maxGPULengthMM": 365,
+        "maxCoolerHeightMM": 165,
+        "supportedRadiatorSizesMM": [
+          120,
+          240,
+          280
+        ],
+        "fanSlots": 6
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "case-corsair-4000d",
+      "category": "case",
+      "brand": "Corsair",
+      "model": "4000D Airflow",
+      "name": "Corsair 4000D Airflow Mid-Tower (Graphite)",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Industry-standard high-airflow ATX case with clean cable channels and tempered glass.",
+      "specs": {
+        "formFactorSupport": [
+          "ATX",
+          "mATX",
+          "ITX"
+        ],
+        "maxGPULengthMM": 360,
+        "maxCoolerHeightMM": 170,
+        "supportedRadiatorSizesMM": [
+          120,
+          240,
+          280,
+          360
+        ],
+        "fanSlots": 6
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "case-fractal-north",
+      "category": "case",
+      "brand": "Fractal Design",
+      "model": "Meshify 2 Compact",
+      "name": "Fractal Design Meshify 2 Compact (Charcoal)",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Refined Scandinavian-engineered mid-tower with faceted mesh front and tool-less panels.",
+      "specs": {
+        "formFactorSupport": [
+          "ATX",
+          "mATX",
+          "ITX"
+        ],
+        "maxGPULengthMM": 341,
+        "maxCoolerHeightMM": 169,
+        "supportedRadiatorSizesMM": [
+          120,
+          240,
+          280,
+          360
+        ],
+        "fanSlots": 7
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "case-lianli-lancool3",
+      "category": "case",
+      "brand": "Lian Li",
+      "model": "Lancool III Workstation",
+      "name": "Lian Li Lancool III Full-Airflow ATX Tower",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Flagship spacious chassis with 435mm GPU clearance and triple 360mm radiator support.",
+      "specs": {
+        "formFactorSupport": [
+          "ATX",
+          "mATX",
+          "ITX"
+        ],
+        "maxGPULengthMM": 435,
+        "maxCoolerHeightMM": 187,
+        "supportedRadiatorSizesMM": [
+          120,
+          240,
+          280,
+          360,
+          420
+        ],
+        "fanSlots": 10
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cool-ak400",
+      "category": "cooler",
+      "brand": "DeepCool",
+      "model": "AK400 Zero Dark",
+      "name": "DeepCool AK400 Single-Tower Air Cooler",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Crisp matte-black 155mm air cooler with 4 direct-touch heatpipes rated to 220W TDP.",
+      "specs": {
+        "type": "air",
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMM": 155,
+        "radiatorSize": 0,
+        "tdpRating": 220
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cool-nh-u12s",
+      "category": "cooler",
+      "brand": "Noctua",
+      "model": "NH-U12S chromax.black",
+      "name": "Noctua NH-U12S chromax.black Air Cooler",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Silent Austrian-engineered 158mm tower cooler with SecuFirm2 mounting.",
+      "specs": {
+        "type": "air",
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMM": 158,
+        "radiatorSize": 0,
+        "tdpRating": 180
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cool-ak620",
+      "category": "cooler",
+      "brand": "DeepCool",
+      "model": "AK620 Digital / Zero",
+      "name": "DeepCool AK620 Dual-Tower Air Cooler",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "High-capacity dual-tower heatsink rated for 260W TDP with whisper-quiet 120mm fans.",
+      "specs": {
+        "type": "air",
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMM": 160,
+        "radiatorSize": 0,
+        "tdpRating": 260
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cool-nh-d15",
+      "category": "cooler",
+      "brand": "Noctua",
+      "model": "NH-D15 chromax.black",
+      "name": "Noctua NH-D15 chromax.black Dual-Tower",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Reference-class 165mm dual-tower air cooler rivaling liquid coolers in sustained noise-normalized cooling.",
+      "specs": {
+        "type": "air",
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMM": 165,
+        "radiatorSize": 0,
+        "tdpRating": 280
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cool-aio-240",
+      "category": "cooler",
+      "brand": "DeepCool",
+      "model": "LS520 SE 240mm",
+      "name": "DeepCool LS520 SE 240mm AIO Liquid Cooler",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Compact 240mm all-in-one liquid cooler ideal for ITX/mATX builds and hot 8-core CPUs.",
+      "specs": {
+        "type": "AIO",
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMM": 55,
+        "radiatorSize": 240,
+        "tdpRating": 280
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "cool-aio-360",
+      "category": "cooler",
+      "brand": "Arctic",
+      "model": "Liquid Freezer III 360",
+      "name": "Arctic Liquid Freezer III 360mm AIO Cooler",
+      "image": "/images/gaming-rig-studio.jpg",
+      "description": "Workstation-grade 360mm AIO with integrated VRM fan built for Ryzen 9 and Core i7/i9 loads.",
+      "specs": {
+        "type": "AIO",
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMM": 68,
+        "radiatorSize": 360,
+        "tdpRating": 350
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "per-mon-24-165",
+      "category": "peripheral",
+      "brand": "LG",
+      "model": "UltraGear 24GN65R",
+      "name": "LG UltraGear 24\" 1080p 144Hz IPS Monitor",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Crisp 1ms IPS esports monitor with sRGB 99% accuracy and height-adjustable stand.",
+      "specs": {
+        "subType": "Monitor",
+        "keySpec": "24\" FHD 1920x1080 · 144Hz · IPS 1ms",
+        "connectivity": "HDMI 2.0, DisplayPort 1.4"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "per-mon-27-1440",
+      "category": "peripheral",
+      "brand": "Gigabyte",
+      "model": "M27Q Rev 2.0",
+      "name": "Gigabyte M27Q 27\" 1440p 170Hz IPS Monitor",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Versatile 27-inch QHD monitor with built-in KVM switch for seamless work & gaming.",
+      "specs": {
+        "subType": "Monitor",
+        "keySpec": "27\" QHD 2560x1440 · 170Hz · SS-IPS",
+        "connectivity": "2x HDMI, DP 1.2, USB-C KVM"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "per-mon-27-4k",
+      "category": "peripheral",
+      "brand": "Dell",
+      "model": "UltraSharp U2723QE",
+      "name": "Dell UltraSharp 27\" 4K IPS Black Studio Monitor",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Factory-calibrated 4K display with 98% DCI-P3 coverage and 90W USB-C hub.",
+      "specs": {
+        "subType": "Monitor",
+        "keySpec": "27\" 4K UHD 3840x2160 · 60Hz · IPS Black",
+        "connectivity": "USB-C 90W, HDMI, DisplayPort"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "per-kb-tkl",
+      "category": "peripheral",
+      "brand": "Keychron",
+      "model": "K8 Pro Wireless TKL",
+      "name": "Keychron K8 Pro Mechanical Wireless Keyboard",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Hot-swappable QMK/VIA aluminum mechanical keyboard with tactile brown switches.",
+      "specs": {
+        "subType": "Keyboard",
+        "keySpec": "Tenkeyless · Hot-Swappable · PBT Keycaps",
+        "connectivity": "Bluetooth 5.1 / USB-C Wired"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "per-mouse-pro",
+      "category": "peripheral",
+      "brand": "Logitech",
+      "model": "G304 / MX Studio",
+      "name": "Logitech G304 Lightspeed Wireless Mouse",
+      "image": "/images/workstation-studio.jpg",
+      "description": "Featherweight 12,000 DPI HERO sensor wireless mouse with 250-hour battery life.",
+      "specs": {
+        "subType": "Mouse",
+        "keySpec": "12,000 DPI HERO Sensor · 99g",
+        "connectivity": "2.4GHz Lightspeed USB Receiver"
+      },
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv-gpw-cpu-r5-5600",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r5-5600",
+      "price": 11499,
+      "stockQty": 2,
+      "sku": "GPW-CPU-101",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-r5-5600",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-r5-5600",
+      "price": 11199,
+      "stockQty": 3,
+      "sku": "VLT-CPU-201",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-r7-5700x",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r7-5700x",
+      "price": 15999,
+      "stockQty": 9,
+      "sku": "GPW-CPU-102",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-r7-5700x",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-r7-5700x",
+      "price": 16399,
+      "stockQty": 7,
+      "sku": "VLT-CPU-202",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-r5-8500g",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r5-8500g",
+      "price": 14499,
+      "stockQty": 10,
+      "sku": "GPW-CPU-103",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-r5-8500g",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-r5-8500g",
+      "price": 14199,
+      "stockQty": 8,
+      "sku": "VLT-CPU-203",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-r5-7600",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r5-7600",
+      "price": 18499,
+      "stockQty": 11,
+      "sku": "GPW-CPU-104",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-r5-7600",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-r5-7600",
+      "price": 18899,
+      "stockQty": 9,
+      "sku": "VLT-CPU-204",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-r7-7700x",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r7-7700x",
+      "price": 28999,
+      "stockQty": 12,
+      "sku": "GPW-CPU-105",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-r7-7700x",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-r7-7700x",
+      "price": 28699,
+      "stockQty": 10,
+      "sku": "VLT-CPU-205",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-r7-7800x3d",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r7-7800x3d",
+      "price": 38999,
+      "stockQty": 13,
+      "sku": "GPW-CPU-106",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-r7-7800x3d",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-r7-7800x3d",
+      "price": 39399,
+      "stockQty": 11,
+      "sku": "VLT-CPU-206",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-r9-7950x",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-r9-7950x",
+      "price": 52999,
+      "stockQty": 14,
+      "sku": "GPW-CPU-107",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-i5-12400f",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-i5-12400f",
+      "price": 9899,
+      "stockQty": 4,
+      "sku": "GPW-CPU-108",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-i5-12400f",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-i5-12400f",
+      "price": 10299,
+      "stockQty": 13,
+      "sku": "VLT-CPU-208",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-i5-13400",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-i5-13400",
+      "price": 17499,
+      "stockQty": 16,
+      "sku": "GPW-CPU-109",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-i5-13400",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-i5-13400",
+      "price": 17199,
+      "stockQty": 14,
+      "sku": "VLT-CPU-209",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-i5-14600k",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-i5-14600k",
+      "price": 27999,
+      "stockQty": 17,
+      "sku": "GPW-CPU-110",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-i5-14600k",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-i5-14600k",
+      "price": 28399,
+      "stockQty": 3,
+      "sku": "VLT-CPU-210",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cpu-i7-14700k",
+      "storeId": "store-gamingpcwala",
+      "partId": "cpu-i7-14700k",
+      "price": 37499,
+      "stockQty": 18,
+      "sku": "GPW-CPU-111",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cpu-i7-14700k",
+      "storeId": "store-voltcraft",
+      "partId": "cpu-i7-14700k",
+      "price": 37199,
+      "stockQty": 16,
+      "sku": "VLT-CPU-211",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-b550m-pro-vdh",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-b550m-pro-vdh",
+      "price": 9699,
+      "stockQty": 2,
+      "sku": "GPW-MOT-112",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-b550m-pro-vdh",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-b550m-pro-vdh",
+      "price": 10099,
+      "stockQty": 17,
+      "sku": "VLT-MOT-212",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-b650m-pro-rs",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-b650m-pro-rs",
+      "price": 14999,
+      "stockQty": 20,
+      "sku": "GPW-MOT-113",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-b650m-pro-rs",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-b650m-pro-rs",
+      "price": 14699,
+      "stockQty": 6,
+      "sku": "VLT-MOT-213",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-b650-tomahawk",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-b650-tomahawk",
+      "price": 20999,
+      "stockQty": 21,
+      "sku": "GPW-MOT-114",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-x670e-steel-legend",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-x670e-steel-legend",
+      "price": 29499,
+      "stockQty": 4,
+      "sku": "GPW-MOT-115",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-x670e-steel-legend",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-x670e-steel-legend",
+      "price": 29199,
+      "stockQty": 8,
+      "sku": "VLT-MOT-215",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-b650i-edge",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-b650i-edge",
+      "price": 22499,
+      "stockQty": 9,
+      "sku": "GPW-MOT-116",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-b650i-edge",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-b650i-edge",
+      "price": 22899,
+      "stockQty": 9,
+      "sku": "VLT-MOT-216",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-b760m-ds3h-ddr4",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-b760m-ds3h-ddr4",
+      "price": 11499,
+      "stockQty": 10,
+      "sku": "GPW-MOT-117",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-b760m-ds3h-ddr4",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-b760m-ds3h-ddr4",
+      "price": 11199,
+      "stockQty": 10,
+      "sku": "VLT-MOT-217",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-b760-tomahawk-ddr5",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-b760-tomahawk-ddr5",
+      "price": 19499,
+      "stockQty": 11,
+      "sku": "GPW-MOT-118",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-b760-tomahawk-ddr5",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-b760-tomahawk-ddr5",
+      "price": 19899,
+      "stockQty": 11,
+      "sku": "VLT-MOT-218",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-mobo-z790-aorus-elite",
+      "storeId": "store-gamingpcwala",
+      "partId": "mobo-z790-aorus-elite",
+      "price": 26999,
+      "stockQty": 12,
+      "sku": "GPW-MOT-119",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-mobo-z790-aorus-elite",
+      "storeId": "store-voltcraft",
+      "partId": "mobo-z790-aorus-elite",
+      "price": 26699,
+      "stockQty": 3,
+      "sku": "VLT-MOT-219",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr4-16-3200",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr4-16-3200",
+      "price": 3499,
+      "stockQty": 13,
+      "sku": "GPW-RAM-120",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-ram-ddr4-16-3200",
+      "storeId": "store-voltcraft",
+      "partId": "ram-ddr4-16-3200",
+      "price": 3899,
+      "stockQty": 13,
+      "sku": "VLT-RAM-220",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr4-32-3600",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr4-32-3600",
+      "price": 6499,
+      "stockQty": 14,
+      "sku": "GPW-RAM-121",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr5-16-5200",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr5-16-5200",
+      "price": 4499,
+      "stockQty": 4,
+      "sku": "GPW-RAM-122",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-ram-ddr5-16-5200",
+      "storeId": "store-voltcraft",
+      "partId": "ram-ddr5-16-5200",
+      "price": 4899,
+      "stockQty": 15,
+      "sku": "VLT-RAM-222",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr5-32-5600",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr5-32-5600",
+      "price": 8999,
+      "stockQty": 2,
+      "sku": "GPW-RAM-123",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-ram-ddr5-32-5600",
+      "storeId": "store-voltcraft",
+      "partId": "ram-ddr5-32-5600",
+      "price": 8699,
+      "stockQty": 16,
+      "sku": "VLT-RAM-223",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr5-32-6000",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr5-32-6000",
+      "price": 10499,
+      "stockQty": 17,
+      "sku": "GPW-RAM-124",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-ram-ddr5-32-6000",
+      "storeId": "store-voltcraft",
+      "partId": "ram-ddr5-32-6000",
+      "price": 10899,
+      "stockQty": 17,
+      "sku": "VLT-RAM-224",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr5-64-6000",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr5-64-6000",
+      "price": 19999,
+      "stockQty": 18,
+      "sku": "GPW-RAM-125",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-ram-ddr5-64-6000",
+      "storeId": "store-voltcraft",
+      "partId": "ram-ddr5-64-6000",
+      "price": 19699,
+      "stockQty": 6,
+      "sku": "VLT-RAM-225",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-ram-ddr5-128-5200",
+      "storeId": "store-gamingpcwala",
+      "partId": "ram-ddr5-128-5200",
+      "price": 39499,
+      "stockQty": 19,
+      "sku": "GPW-RAM-126",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-ram-ddr5-128-5200",
+      "storeId": "store-voltcraft",
+      "partId": "ram-ddr5-128-5200",
+      "price": 39899,
+      "stockQty": 7,
+      "sku": "VLT-RAM-226",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rx6600",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rx6600",
+      "price": 19499,
+      "stockQty": 20,
+      "sku": "GPW-GPU-127",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rx6600",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rx6600",
+      "price": 19199,
+      "stockQty": 8,
+      "sku": "VLT-GPU-227",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx3060-12g",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx3060-12g",
+      "price": 24999,
+      "stockQty": 21,
+      "sku": "GPW-GPU-128",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx4060",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx4060",
+      "price": 28499,
+      "stockQty": 4,
+      "sku": "GPW-GPU-129",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rtx4060",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rtx4060",
+      "price": 28199,
+      "stockQty": 10,
+      "sku": "VLT-GPU-229",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx4060ti-16g",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx4060ti-16g",
+      "price": 43999,
+      "stockQty": 9,
+      "sku": "GPW-GPU-130",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rtx4060ti-16g",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rtx4060ti-16g",
+      "price": 44399,
+      "stockQty": 11,
+      "sku": "VLT-GPU-230",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rx7700xt",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rx7700xt",
+      "price": 41999,
+      "stockQty": 10,
+      "sku": "GPW-GPU-131",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rx7700xt",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rx7700xt",
+      "price": 41699,
+      "stockQty": 12,
+      "sku": "VLT-GPU-231",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rx7800xt",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rx7800xt",
+      "price": 49999,
+      "stockQty": 11,
+      "sku": "GPW-GPU-132",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rx7800xt",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rx7800xt",
+      "price": 50399,
+      "stockQty": 13,
+      "sku": "VLT-GPU-232",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx4070-super",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx4070-super",
+      "price": 59999,
+      "stockQty": 12,
+      "sku": "GPW-GPU-133",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rtx4070-super",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rtx4070-super",
+      "price": 59699,
+      "stockQty": 14,
+      "sku": "VLT-GPU-233",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx4070ti-super",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx4070ti-super",
+      "price": 79999,
+      "stockQty": 2,
+      "sku": "GPW-GPU-134",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rtx4070ti-super",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rtx4070ti-super",
+      "price": 80399,
+      "stockQty": 15,
+      "sku": "VLT-GPU-234",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx4080-super",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx4080-super",
+      "price": 102999,
+      "stockQty": 14,
+      "sku": "GPW-GPU-135",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-gpu-rtx4090",
+      "storeId": "store-gamingpcwala",
+      "partId": "gpu-rtx4090",
+      "price": 174999,
+      "stockQty": 4,
+      "sku": "GPW-GPU-136",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-gpu-rtx4090",
+      "storeId": "store-voltcraft",
+      "partId": "gpu-rtx4090",
+      "price": 175399,
+      "stockQty": 17,
+      "sku": "VLT-GPU-236",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-nvme-500-sn580",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-nvme-500-sn580",
+      "price": 3499,
+      "stockQty": 16,
+      "sku": "GPW-STO-137",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-sto-nvme-500-sn580",
+      "storeId": "store-voltcraft",
+      "partId": "sto-nvme-500-sn580",
+      "price": 3199,
+      "stockQty": 3,
+      "sku": "VLT-STO-237",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-nvme-1tb-sn770",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-nvme-1tb-sn770",
+      "price": 5999,
+      "stockQty": 17,
+      "sku": "GPW-STO-138",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-sto-nvme-1tb-sn770",
+      "storeId": "store-voltcraft",
+      "partId": "sto-nvme-1tb-sn770",
+      "price": 6399,
+      "stockQty": 7,
+      "sku": "VLT-STO-238",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-nvme-1tb-990pro",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-nvme-1tb-990pro",
+      "price": 9299,
+      "stockQty": 18,
+      "sku": "GPW-STO-139",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-sto-nvme-1tb-990pro",
+      "storeId": "store-voltcraft",
+      "partId": "sto-nvme-1tb-990pro",
+      "price": 8999,
+      "stockQty": 8,
+      "sku": "VLT-STO-239",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-nvme-2tb-t500",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-nvme-2tb-t500",
+      "price": 13499,
+      "stockQty": 19,
+      "sku": "GPW-STO-140",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-sto-nvme-2tb-t500",
+      "storeId": "store-voltcraft",
+      "partId": "sto-nvme-2tb-t500",
+      "price": 13899,
+      "stockQty": 9,
+      "sku": "VLT-STO-240",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-nvme-4tb-sn850x",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-nvme-4tb-sn850x",
+      "price": 27999,
+      "stockQty": 20,
+      "sku": "GPW-STO-141",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-sto-nvme-4tb-sn850x",
+      "storeId": "store-voltcraft",
+      "partId": "sto-nvme-4tb-sn850x",
+      "price": 27699,
+      "stockQty": 10,
+      "sku": "VLT-STO-241",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-sata-1tb-mx500",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-sata-1tb-mx500",
+      "price": 6499,
+      "stockQty": 21,
+      "sku": "GPW-STO-142",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-sto-hdd-2tb-barracuda",
+      "storeId": "store-gamingpcwala",
+      "partId": "sto-hdd-2tb-barracuda",
+      "price": 5199,
+      "stockQty": 4,
+      "sku": "GPW-STO-143",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-sto-hdd-2tb-barracuda",
+      "storeId": "store-voltcraft",
+      "partId": "sto-hdd-2tb-barracuda",
+      "price": 4899,
+      "stockQty": 12,
+      "sku": "VLT-STO-243",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-450-bronze",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-450-bronze",
+      "price": 3199,
+      "stockQty": 9,
+      "sku": "GPW-PSU-144",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-psu-450-bronze",
+      "storeId": "store-voltcraft",
+      "partId": "psu-450-bronze",
+      "price": 3599,
+      "stockQty": 13,
+      "sku": "VLT-PSU-244",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-550-bronze",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-550-bronze",
+      "price": 3999,
+      "stockQty": 2,
+      "sku": "GPW-PSU-145",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-psu-550-bronze",
+      "storeId": "store-voltcraft",
+      "partId": "psu-550-bronze",
+      "price": 3699,
+      "stockQty": 14,
+      "sku": "VLT-PSU-245",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-650-gold",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-650-gold",
+      "price": 7499,
+      "stockQty": 11,
+      "sku": "GPW-PSU-146",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-psu-650-gold",
+      "storeId": "store-voltcraft",
+      "partId": "psu-650-gold",
+      "price": 7899,
+      "stockQty": 3,
+      "sku": "VLT-PSU-246",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-750-gold-atx3",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-750-gold-atx3",
+      "price": 9499,
+      "stockQty": 12,
+      "sku": "GPW-PSU-147",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-psu-750-gold-atx3",
+      "storeId": "store-voltcraft",
+      "partId": "psu-750-gold-atx3",
+      "price": 9199,
+      "stockQty": 16,
+      "sku": "VLT-PSU-247",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-850-gold-atx3",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-850-gold-atx3",
+      "price": 11499,
+      "stockQty": 13,
+      "sku": "GPW-PSU-148",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-psu-850-gold-atx3",
+      "storeId": "store-voltcraft",
+      "partId": "psu-850-gold-atx3",
+      "price": 11899,
+      "stockQty": 17,
+      "sku": "VLT-PSU-248",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-1000-plat",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-1000-plat",
+      "price": 18499,
+      "stockQty": 14,
+      "sku": "GPW-PSU-149",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-psu-1200-plat",
+      "storeId": "store-gamingpcwala",
+      "partId": "psu-1200-plat",
+      "price": 23999,
+      "stockQty": 4,
+      "sku": "GPW-PSU-150",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-psu-1200-plat",
+      "storeId": "store-voltcraft",
+      "partId": "psu-1200-plat",
+      "price": 24399,
+      "stockQty": 7,
+      "sku": "VLT-PSU-250",
+      "warranty": "5 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-case-nr200p",
+      "storeId": "store-gamingpcwala",
+      "partId": "case-nr200p",
+      "price": 7999,
+      "stockQty": 16,
+      "sku": "GPW-CAS-151",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-case-nr200p",
+      "storeId": "store-voltcraft",
+      "partId": "case-nr200p",
+      "price": 7699,
+      "stockQty": 8,
+      "sku": "VLT-CAS-251",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-case-lianli-a3",
+      "storeId": "store-gamingpcwala",
+      "partId": "case-lianli-a3",
+      "price": 6999,
+      "stockQty": 17,
+      "sku": "GPW-CAS-152",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-case-lianli-a3",
+      "storeId": "store-voltcraft",
+      "partId": "case-lianli-a3",
+      "price": 7399,
+      "stockQty": 9,
+      "sku": "VLT-CAS-252",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-case-nzxt-h5-flow",
+      "storeId": "store-gamingpcwala",
+      "partId": "case-nzxt-h5-flow",
+      "price": 8299,
+      "stockQty": 18,
+      "sku": "GPW-CAS-153",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-case-nzxt-h5-flow",
+      "storeId": "store-voltcraft",
+      "partId": "case-nzxt-h5-flow",
+      "price": 7999,
+      "stockQty": 10,
+      "sku": "VLT-CAS-253",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-case-corsair-4000d",
+      "storeId": "store-gamingpcwala",
+      "partId": "case-corsair-4000d",
+      "price": 6799,
+      "stockQty": 19,
+      "sku": "GPW-CAS-154",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-case-corsair-4000d",
+      "storeId": "store-voltcraft",
+      "partId": "case-corsair-4000d",
+      "price": 7199,
+      "stockQty": 11,
+      "sku": "VLT-CAS-254",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-case-fractal-north",
+      "storeId": "store-gamingpcwala",
+      "partId": "case-fractal-north",
+      "price": 9999,
+      "stockQty": 20,
+      "sku": "GPW-CAS-155",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-case-fractal-north",
+      "storeId": "store-voltcraft",
+      "partId": "case-fractal-north",
+      "price": 9699,
+      "stockQty": 3,
+      "sku": "VLT-CAS-255",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-case-lianli-lancool3",
+      "storeId": "store-gamingpcwala",
+      "partId": "case-lianli-lancool3",
+      "price": 13499,
+      "stockQty": 2,
+      "sku": "GPW-CAS-156",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cool-ak400",
+      "storeId": "store-gamingpcwala",
+      "partId": "cool-ak400",
+      "price": 2499,
+      "stockQty": 4,
+      "sku": "GPW-COO-157",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cool-ak400",
+      "storeId": "store-voltcraft",
+      "partId": "cool-ak400",
+      "price": 2199,
+      "stockQty": 14,
+      "sku": "VLT-COO-257",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cool-nh-u12s",
+      "storeId": "store-gamingpcwala",
+      "partId": "cool-nh-u12s",
+      "price": 6499,
+      "stockQty": 9,
+      "sku": "GPW-COO-158",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cool-nh-u12s",
+      "storeId": "store-voltcraft",
+      "partId": "cool-nh-u12s",
+      "price": 6899,
+      "stockQty": 15,
+      "sku": "VLT-COO-258",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cool-ak620",
+      "storeId": "store-gamingpcwala",
+      "partId": "cool-ak620",
+      "price": 5499,
+      "stockQty": 10,
+      "sku": "GPW-COO-159",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cool-ak620",
+      "storeId": "store-voltcraft",
+      "partId": "cool-ak620",
+      "price": 5199,
+      "stockQty": 16,
+      "sku": "VLT-COO-259",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cool-nh-d15",
+      "storeId": "store-gamingpcwala",
+      "partId": "cool-nh-d15",
+      "price": 9499,
+      "stockQty": 11,
+      "sku": "GPW-COO-160",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cool-nh-d15",
+      "storeId": "store-voltcraft",
+      "partId": "cool-nh-d15",
+      "price": 9899,
+      "stockQty": 17,
+      "sku": "VLT-COO-260",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cool-aio-240",
+      "storeId": "store-gamingpcwala",
+      "partId": "cool-aio-240",
+      "price": 7499,
+      "stockQty": 12,
+      "sku": "GPW-COO-161",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cool-aio-240",
+      "storeId": "store-voltcraft",
+      "partId": "cool-aio-240",
+      "price": 7199,
+      "stockQty": 6,
+      "sku": "VLT-COO-261",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-cool-aio-360",
+      "storeId": "store-gamingpcwala",
+      "partId": "cool-aio-360",
+      "price": 10499,
+      "stockQty": 13,
+      "sku": "GPW-COO-162",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-cool-aio-360",
+      "storeId": "store-voltcraft",
+      "partId": "cool-aio-360",
+      "price": 10899,
+      "stockQty": 7,
+      "sku": "VLT-COO-262",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-per-mon-24-165",
+      "storeId": "store-gamingpcwala",
+      "partId": "per-mon-24-165",
+      "price": 11999,
+      "stockQty": 14,
+      "sku": "GPW-PER-163",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-per-mon-27-1440",
+      "storeId": "store-gamingpcwala",
+      "partId": "per-mon-27-1440",
+      "price": 23499,
+      "stockQty": 4,
+      "sku": "GPW-PER-164",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-per-mon-27-1440",
+      "storeId": "store-voltcraft",
+      "partId": "per-mon-27-1440",
+      "price": 23899,
+      "stockQty": 3,
+      "sku": "VLT-PER-264",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-per-mon-27-4k",
+      "storeId": "store-gamingpcwala",
+      "partId": "per-mon-27-4k",
+      "price": 49999,
+      "stockQty": 16,
+      "sku": "GPW-PER-165",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-per-mon-27-4k",
+      "storeId": "store-voltcraft",
+      "partId": "per-mon-27-4k",
+      "price": 49699,
+      "stockQty": 10,
+      "sku": "VLT-PER-265",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-per-kb-tkl",
+      "storeId": "store-gamingpcwala",
+      "partId": "per-kb-tkl",
+      "price": 8999,
+      "stockQty": 17,
+      "sku": "GPW-PER-166",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-per-kb-tkl",
+      "storeId": "store-voltcraft",
+      "partId": "per-kb-tkl",
+      "price": 9399,
+      "stockQty": 11,
+      "sku": "VLT-PER-266",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-gpw-per-mouse-pro",
+      "storeId": "store-gamingpcwala",
+      "partId": "per-mouse-pro",
+      "price": 2999,
+      "stockQty": 2,
+      "sku": "GPW-PER-167",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv-volt-per-mouse-pro",
+      "storeId": "store-voltcraft",
+      "partId": "per-mouse-pro",
+      "price": 2699,
+      "stockQty": 12,
+      "sku": "VLT-PER-267",
+      "warranty": "3 Years Brand Warranty",
+      "isActive": true,
+      "updatedAt": "2026-02-10T09:00:00.000Z"
+    }
+  ],
+  "prebuilts": [
+    {
+      "id": "pb-gpw-carbon-s1",
+      "storeId": "store-gamingpcwala",
+      "name": "GamingPcWala Carbon S1 — Study & Dev Rig",
+      "images": [
+        "/images/workstation-studio.jpg",
+        "/images/cpu-mobo-studio.jpg"
+      ],
+      "description": "Low-noise AM5 desktop with Radeon 740M graphics, 16GB DDR5, and a 1TB Gen4 NVMe SSD—assembled in Nehru Place with an open PCIe x16 slot ready for a discrete GPU upgrade.",
+      "partIds": [
+        "cpu-r5-8500g",
+        "mobo-b650m-pro-rs",
+        "ram-ddr5-16-5200",
+        "sto-nvme-1tb-sn770",
+        "psu-550-bronze",
+        "case-lianli-a3"
+      ],
+      "price": 49999,
+      "useCaseTags": [
+        "student",
+        "coding",
+        "office"
+      ],
+      "stock": 6,
+      "warranty": "1 Year Workshop Support + 3 Year Brand Warranties",
+      "isActive": true,
+      "createdAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "pb-gpw-obsidian-m2",
+      "storeId": "store-gamingpcwala",
+      "name": "GamingPcWala Obsidian M2 — 1440p Gaming Rig",
+      "images": [
+        "/images/gaming-rig-studio.jpg",
+        "/images/gpu-studio.jpg"
+      ],
+      "description": "Ryzen 5 7600 paired with an RTX 4070 Super 12GB, 32GB DDR5-6000 CL30, and 1TB Gen4 NVMe. Stress-tested for 24 hours on our Delhi bench and foam-packed for pan-India shipping.",
+      "partIds": [
+        "cpu-r5-7600",
+        "mobo-b650-tomahawk",
+        "ram-ddr5-32-6000",
+        "gpu-rtx4070-super",
+        "sto-nvme-1tb-sn770",
+        "psu-750-gold-atx3",
+        "case-nzxt-h5-flow",
+        "cool-ak400"
+      ],
+      "price": 134999,
+      "useCaseTags": [
+        "gaming",
+        "editing",
+        "coding"
+      ],
+      "stock": 4,
+      "warranty": "1 Year Priority Delhi Bench Support + 3–5 Year Brand Warranties",
+      "isActive": true,
+      "createdAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "pb-gpw-monolith-x9",
+      "storeId": "store-gamingpcwala",
+      "name": "GamingPcWala Monolith X9 — 4K & AI Flagship",
+      "images": [
+        "/images/hero-studio.jpg",
+        "/images/gpu-studio.jpg"
+      ],
+      "description": "Ryzen 9 7950X and RTX 4090 24GB flagship tower with 64GB DDR5, 2TB Crucial T500 NVMe, 360mm liquid cooling, and 1000W Platinum power—shipped insured nationwide in custom foam.",
+      "partIds": [
+        "cpu-r9-7950x",
+        "mobo-x670e-steel-legend",
+        "ram-ddr5-64-6000",
+        "gpu-rtx4090",
+        "sto-nvme-2tb-t500",
+        "psu-1000-plat",
+        "case-lianli-lancool3",
+        "cool-aio-360"
+      ],
+      "price": 334999,
+      "useCaseTags": [
+        "ai_ml",
+        "editing",
+        "gaming"
+      ],
+      "stock": 2,
+      "warranty": "2 Year Priority Flagship Support + Brand Warranties",
+      "isActive": true,
+      "createdAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "pb-volt-esports-1080",
+      "storeId": "store-voltcraft",
+      "name": "VoltCraft Pulse 1080 — Esports Value Rig",
+      "images": [
+        "/images/gaming-rig-studio.jpg",
+        "/images/gpu-studio.jpg"
+      ],
+      "description": "Focused 1080p high-refresh build pairing Core i5-12400F with RTX 4060 8GB, 16GB DDR4, and 1TB Gen4 NVMe in a high-airflow Corsair 4000D chassis.",
+      "partIds": [
+        "cpu-i5-12400f",
+        "mobo-b760m-ds3h-ddr4",
+        "ram-ddr4-16-3200",
+        "gpu-rtx4060",
+        "sto-nvme-1tb-sn770",
+        "psu-550-bronze",
+        "case-corsair-4000d"
+      ],
+      "price": 69999,
+      "useCaseTags": [
+        "gaming",
+        "student",
+        "coding"
+      ],
+      "stock": 5,
+      "warranty": "1 Year VoltCraft Assembly Warranty + Brand Warranties",
+      "isActive": true,
+      "createdAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "pb-volt-pro-edit",
+      "storeId": "store-voltcraft",
+      "name": "VoltCraft Vector Pro — Video Editing & 1440p",
+      "images": [
+        "/images/workstation-studio.jpg",
+        "/images/cpu-mobo-studio.jpg"
+      ],
+      "description": "Core i5-14600K 14-core creator tower with RTX 4070 Ti Super 16GB, 32GB DDR5, dual-tower DeepCool AK620, and 2TB Gen4 NVMe.",
+      "partIds": [
+        "cpu-i5-14600k",
+        "mobo-b760-tomahawk-ddr5",
+        "ram-ddr5-32-6000",
+        "gpu-rtx4070ti-super",
+        "sto-nvme-2tb-t500",
+        "psu-850-gold-atx3",
+        "case-fractal-north",
+        "cool-ak620"
+      ],
+      "price": 179999,
+      "useCaseTags": [
+        "editing",
+        "gaming",
+        "ai_ml"
+      ],
+      "stock": 3,
+      "warranty": "1 Year Priority Workshop Support + Brand Warranties",
+      "isActive": true,
+      "createdAt": "2026-02-10T09:00:00.000Z"
+    }
+  ],
+  "builds": [
+    {
+      "id": "build-sample-1",
+      "userId": "user-customer-arjun",
+      "storeId": "store-gamingpcwala",
+      "name": "My 1440p Coding & Valorant Rig",
+      "parts": {
+        "cpu": "cpu-r5-7600",
+        "motherboard": "mobo-b650m-pro-rs",
+        "ram": "ram-ddr5-32-6000",
+        "gpu": "gpu-rtx4070-super",
+        "storage": [
+          "sto-nvme-1tb-sn770"
+        ],
+        "psu": "psu-750-gold-atx3",
+        "case": "case-nzxt-h5-flow",
+        "cooler": "cool-ak400"
+      },
+      "totalPrice": 130292,
+      "assemblyRequested": true,
+      "status": "saved",
+      "shareToken": "gpw-1440-demo",
+      "createdAt": "2026-02-01T14:20:00.000Z",
+      "updatedAt": "2026-02-01T14:20:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-demo-1001",
+      "orderNumber": "GPW-2026-1001",
+      "userId": "user-customer-arjun",
+      "storeId": "store-gamingpcwala",
+      "customerName": "Arjun Nair",
+      "customerEmail": "arjun@example.in",
+      "customerPhone": "+91 99001 55421",
+      "items": [
+        {
+          "itemType": "prebuilt",
+          "refId": "pb-gpw-carbon-s1",
+          "name": "GamingPcWala Carbon S1 — Study & Dev Rig",
+          "quantity": 1,
+          "unitPrice": 49999
+        }
+      ],
+      "type": "prebuilt",
+      "assemblyRequested": false,
+      "assemblyFee": 0,
+      "subtotal": 49999,
+      "gstAmount": 9000,
+      "totalAmount": 49999,
+      "paymentMethod": "razorpay",
+      "paymentStatus": "paid",
+      "razorpayOrderId": "order_demo_991001",
+      "razorpayPaymentId": "pay_demo_882101",
+      "fulfilmentType": "pickup",
+      "status": "ready",
+      "statusHistory": [
+        {
+          "status": "placed",
+          "note": "Order received via Razorpay",
+          "timestamp": "2026-02-04T10:15:00.000Z"
+        },
+        {
+          "status": "confirmed",
+          "note": "Stock verified at GamingPcWala Nehru Place",
+          "timestamp": "2026-02-04T11:00:00.000Z"
+        },
+        {
+          "status": "assembling",
+          "note": "BIOS updated, EXPO enabled, 24h thermal test passed",
+          "timestamp": "2026-02-05T14:30:00.000Z"
+        },
+        {
+          "status": "ready",
+          "note": "Ready for pickup at Nehru Place bench",
+          "timestamp": "2026-02-06T12:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-02-04T10:15:00.000Z",
+      "updatedAt": "2026-02-06T12:00:00.000Z"
+    },
+    {
+      "id": "ord-demo-1002",
+      "orderNumber": "GPW-2026-1002",
+      "userId": "user-customer-arjun",
+      "storeId": "store-voltcraft",
+      "customerName": "Arjun Nair",
+      "customerEmail": "arjun@example.in",
+      "customerPhone": "+91 99001 55421",
+      "items": [
+        {
+          "itemType": "part",
+          "refId": "per-kb-tkl",
+          "name": "Keychron K8 Pro Mechanical Wireless Keyboard",
+          "quantity": 1,
+          "unitPrice": 9399,
+          "sku": "VLT-PER-265"
+        }
+      ],
+      "type": "parts",
+      "assemblyRequested": false,
+      "assemblyFee": 0,
+      "subtotal": 9399,
+      "gstAmount": 1692,
+      "totalAmount": 9399,
+      "paymentMethod": "pay_at_store",
+      "paymentStatus": "pending",
+      "fulfilmentType": "pickup",
+      "status": "confirmed",
+      "statusHistory": [
+        {
+          "status": "placed",
+          "note": "Order placed with Pay at Store",
+          "timestamp": "2026-02-07T09:10:00.000Z"
+        },
+        {
+          "status": "confirmed",
+          "note": "Reserved at FC Road counter",
+          "timestamp": "2026-02-07T10:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-02-07T09:10:00.000Z",
+      "updatedAt": "2026-02-07T10:00:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk-demo-1",
+      "bookingNumber": "BKG-2026-401",
+      "userId": "user-customer-arjun",
+      "storeId": "store-gamingpcwala",
+      "buildId": "build-sample-1",
+      "customerName": "Arjun Nair",
+      "customerPhone": "+91 99001 55421",
+      "customerEmail": "arjun@example.in",
+      "buildSummary": "Ryzen 5 7600 + RTX 4070 Super + 32GB DDR5 (8 parts)",
+      "partIds": [
+        "cpu-r5-7600",
+        "mobo-b650m-pro-rs",
+        "ram-ddr5-32-6000",
+        "gpu-rtx4070-super",
+        "sto-nvme-1tb-sn770",
+        "psu-750-gold-atx3",
+        "case-nzxt-h5-flow",
+        "cool-ak400"
+      ],
+      "estimatedTotal": 131791,
+      "preferredDate": "2026-12-14",
+      "notes": "Clean cable routing, EXPO profile enabled, and foam-packed transit box.",
+      "status": "confirmed",
+      "createdAt": "2026-02-08T11:30:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "storeId": "store-gamingpcwala",
+      "targetType": "store",
+      "targetId": "store-gamingpcwala",
+      "userId": "user-customer-arjun",
+      "userName": "Arjun Nair",
+      "rating": 5,
+      "comment": "Ordered from Mumbai via their Delhi Nehru Place bench. Arrived in expanding foam with GPU secured, zero transit play, and 63°C under full load.",
+      "createdAt": "2026-02-06T16:00:00.000Z"
+    },
+    {
+      "id": "rev-2",
+      "storeId": "store-gamingpcwala",
+      "targetType": "part",
+      "targetId": "gpu-rtx4070-super",
+      "userId": "user-customer-arjun",
+      "userName": "Arjun Nair",
+      "rating": 5,
+      "comment": "Matte ProArt shroud with zero distracting RGB. Holds under 66°C during 1440p sessions and Blender cycles.",
+      "createdAt": "2026-02-07T08:40:00.000Z"
+    },
+    {
+      "id": "rev-3",
+      "storeId": "store-voltcraft",
+      "targetType": "store",
+      "targetId": "store-voltcraft",
+      "userId": "user-customer-arjun",
+      "userName": "Arjun Nair",
+      "rating": 5,
+      "comment": "Fast pickup experience on FC Road and transparent GST billing on every component.",
+      "createdAt": "2026-02-08T18:20:00.000Z"
+    }
+  ],
+  "referenceData": {
+    "chipsetGenerations": {
+      "A620": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "B650": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "B650E": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "X670": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "X670E": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "B550": [
+        "Ryzen 5000",
+        "Ryzen 3000"
+      ],
+      "X570": [
+        "Ryzen 5000",
+        "Ryzen 3000"
+      ],
+      "A520": [
+        "Ryzen 5000",
+        "Ryzen 3000"
+      ],
+      "H610": [
+        "Intel 12th",
+        "Intel 13th",
+        "Intel 14th"
+      ],
+      "B660": [
+        "Intel 12th",
+        "Intel 13th",
+        "Intel 14th"
+      ],
+      "B760": [
+        "Intel 12th",
+        "Intel 13th",
+        "Intel 14th"
+      ],
+      "Z790": [
+        "Intel 12th",
+        "Intel 13th",
+        "Intel 14th"
+      ]
+    },
+    "gpuFpsTiers": [
+      {
+        "id": "tier-igpu",
+        "tierName": "Integrated / Entry Graphics",
+        "minBenchmark": 0,
+        "maxBenchmark": 25,
+        "games": [
+          {
+            "game": "Valorant",
+            "fps1080p": "90–140 FPS",
+            "fps1440p": "55–80 FPS",
+            "fps4k": "25–35 FPS"
+          },
+          {
+            "game": "GTA V",
+            "fps1080p": "40–60 FPS",
+            "fps1440p": "25–35 FPS",
+            "fps4k": "Not ideal"
+          },
+          {
+            "game": "CS2",
+            "fps1080p": "65–95 FPS",
+            "fps1440p": "40–55 FPS",
+            "fps4k": "Not ideal"
+          },
+          {
+            "game": "Cyberpunk 2077",
+            "fps1080p": "20–30 FPS (Low)",
+            "fps1440p": "Not ideal",
+            "fps4k": "Not ideal"
+          }
+        ]
+      },
+      {
+        "id": "tier-1080p",
+        "tierName": "1080p Esports & Mainstream",
+        "minBenchmark": 26,
+        "maxBenchmark": 56,
+        "games": [
+          {
+            "game": "Valorant",
+            "fps1080p": "260–360 FPS",
+            "fps1440p": "190–250 FPS",
+            "fps4k": "110–150 FPS"
+          },
+          {
+            "game": "CS2",
+            "fps1080p": "180–240 FPS",
+            "fps1440p": "130–170 FPS",
+            "fps4k": "70–95 FPS"
+          },
+          {
+            "game": "GTA V",
+            "fps1080p": "110–145 FPS",
+            "fps1440p": "75–100 FPS",
+            "fps4k": "40–55 FPS"
+          },
+          {
+            "game": "Cyberpunk 2077",
+            "fps1080p": "65–85 FPS",
+            "fps1440p": "42–58 FPS",
+            "fps4k": "22–30 FPS"
+          }
+        ]
+      },
+      {
+        "id": "tier-1440p",
+        "tierName": "1440p High-Refresh & Creator",
+        "minBenchmark": 57,
+        "maxBenchmark": 78,
+        "games": [
+          {
+            "game": "Valorant",
+            "fps1080p": "380–500 FPS",
+            "fps1440p": "300–400 FPS",
+            "fps4k": "190–250 FPS"
+          },
+          {
+            "game": "CS2",
+            "fps1080p": "280–360 FPS",
+            "fps1440p": "210–270 FPS",
+            "fps4k": "120–160 FPS"
+          },
+          {
+            "game": "GTA V",
+            "fps1080p": "155–190 FPS",
+            "fps1440p": "125–155 FPS",
+            "fps4k": "75–95 FPS"
+          },
+          {
+            "game": "Cyberpunk 2077",
+            "fps1080p": "105–130 FPS",
+            "fps1440p": "78–102 FPS",
+            "fps4k": "42–58 FPS"
+          }
+        ]
+      },
+      {
+        "id": "tier-4k",
+        "tierName": "4K Ultra & AI Workstation",
+        "minBenchmark": 79,
+        "maxBenchmark": 100,
+        "games": [
+          {
+            "game": "Valorant",
+            "fps1080p": "500+ FPS",
+            "fps1440p": "420–550 FPS",
+            "fps4k": "280–380 FPS"
+          },
+          {
+            "game": "CS2",
+            "fps1080p": "380–480 FPS",
+            "fps1440p": "300–390 FPS",
+            "fps4k": "185–240 FPS"
+          },
+          {
+            "game": "GTA V",
+            "fps1080p": "185+ FPS",
+            "fps1440p": "165–190 FPS",
+            "fps4k": "115–145 FPS"
+          },
+          {
+            "game": "Cyberpunk 2077",
+            "fps1080p": "145–185 FPS",
+            "fps1440p": "115–150 FPS",
+            "fps4k": "72–105 FPS"
+          }
+        ]
+      }
+    ]
+  }
+}
