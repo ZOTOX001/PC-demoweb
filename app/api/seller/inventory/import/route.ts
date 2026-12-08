@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/auth';
-import { mutateDb, readDb } from '@/lib/db';
+import { getPrimaryStore, mutateDb, readDb } from '@/lib/db';
 import { inventoryUpsertSchema } from '@/lib/validation';
 
 function parseCsvLines(csvText: string): string[][] {
@@ -31,8 +31,12 @@ function parseCsvLines(csvText: string): string[][] {
 
 export async function POST(req: NextRequest) {
   const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  if (!session || (session.role !== 'seller' && session.role !== 'super_admin')) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
+  }
+  const targetStoreId = session.storeId || getPrimaryStore()?.id;
+  if (!targetStoreId) {
+    return NextResponse.json({ error: 'Store not found' }, { status: 404 });
   }
 
   try {
@@ -123,7 +127,7 @@ export async function POST(req: NextRequest) {
       mutateDb((draft) => {
         for (const row of validRows) {
           const existing = draft.inventory.find(
-            (inv) => inv.storeId === session.storeId && inv.partId === row.partId
+            (inv) => inv.storeId === targetStoreId && inv.partId === row.partId
           );
           if (existing) {
             existing.price = row.price;
@@ -136,7 +140,7 @@ export async function POST(req: NextRequest) {
           } else {
             draft.inventory.push({
               id: `inv-${crypto.randomUUID().slice(0, 8)}`,
-              storeId: session.storeId!,
+              storeId: targetStoreId,
               partId: row.partId,
               price: row.price,
               stockQty: row.stockQty,

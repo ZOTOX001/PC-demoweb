@@ -55,17 +55,18 @@ export async function POST(req: NextRequest) {
     const initialPrice = Number(body.initialPrice || 0);
     const initialStock = Number(body.initialStock || 0);
 
+    const targetStoreId = session.storeId || 'store-gamingpcwala';
     mutateDb((draft) => {
       draft.parts.push(newPart);
-      if (session.role === 'seller' && session.storeId && initialPrice >= 100) {
+      if (initialPrice >= 100) {
         draft.inventory.push({
           id: `inv-${crypto.randomUUID().slice(0, 8)}`,
-          storeId: session.storeId,
+          storeId: targetStoreId,
           partId: newPart.id,
           price: Math.round(initialPrice),
           stockQty: Math.max(0, Math.round(initialStock)),
-          sku: body.initialSku || `SKU-${newPart.id.slice(-6).toUpperCase()}`,
-          warranty: body.initialWarranty || '3 Years Manufacturer Warranty',
+          sku: body.initialSku || `GPW-${newPart.id.slice(-6).toUpperCase()}`,
+          warranty: body.initialWarranty || '3 Years Brand Warranty',
           isActive: true,
           updatedAt: now,
         });

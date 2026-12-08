@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSessionFromRequest } from '@/lib/auth';
-import { getStoreBookings, getStoreById, mutateDb, readDb } from '@/lib/db';
+import { getPrimaryStore, getStoreBookings, getStoreById, mutateDb, readDb } from '@/lib/db';
 import { Booking } from '@/lib/types';
 import { createBookingSchema } from '@/lib/validation';
 
@@ -15,15 +15,16 @@ export async function GET(req: NextRequest) {
   const scope = req.nextUrl.searchParams.get('scope');
   const db = readDb();
 
-  if (scope === 'seller') {
-    if (session.role !== 'seller' || !session.storeId) {
-      return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  if (scope === 'seller' || scope === 'admin') {
+    if (session.role !== 'seller' && session.role !== 'super_admin') {
+      return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
     }
-    return NextResponse.json({ bookings: getStoreBookings(session.storeId) });
+    const targetStoreId = session.storeId || getPrimaryStore()?.id || 'store-gamingpcwala';
+    return NextResponse.json({ bookings: getStoreBookings(targetStoreId) });
   }
 
   const mine = db.bookings
-    .filter((b) => b.userId === session.userId)
+    .filter((b) => b.userId === session.userId || b.customerEmail.toLowerCase() === session.email.toLowerCase())
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   return NextResponse.json({ bookings: mine });
@@ -31,9 +32,6 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const session = getSessionFromRequest(req);
-  if (!session) {
-    return NextResponse.json({ error: 'Please sign in to book a store pickup' }, { status: 401 });
-  }
 
   try {
     const body = await req.json();
@@ -46,7 +44,14 @@ export async function POST(req: NextRequest) {
     }
 
     const input = parsed.data;
-    const store = getStoreById(input.storeId);
+    if (input.fulfilmentType === 'delivery' && (!input.deliveryAddress || input.deliveryAddress.trim().length < 8)) {
+      return NextResponse.json(
+        { error: 'Please enter your complete home delivery address (with city & pincode)' },
+        { status: 400 }
+      );
+    }
+
+    const store = getStoreById(input.storeId) || getPrimaryStore();
     if (!store || store.status !== 'active') {
       return NextResponse.json({ error: 'Store not found' }, { status: 404 });
     }
@@ -54,7 +59,7 @@ export async function POST(req: NextRequest) {
     const booking: Booking = {
       id: `bk-${crypto.randomUUID().slice(0, 8)}`,
       bookingNumber: `BKG-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 899)}`,
-      userId: session.userId,
+      userId: session?.userId || 'guest',
       storeId: store.id,
       buildId: input.buildId,
       prebuiltId: input.prebuiltId,
@@ -64,6 +69,8 @@ export async function POST(req: NextRequest) {
       buildSummary: input.buildSummary,
       partIds: input.partIds,
       estimatedTotal: input.estimatedTotal,
+      fulfilmentType: input.fulfilmentType,
+      deliveryAddress: input.fulfilmentType === 'delivery' ? input.deliveryAddress : undefined,
       preferredDate: input.preferredDate,
       notes: input.notes,
       status: 'pending',
@@ -88,7 +95,7 @@ const patchBookingSchema = z.object({
 export async function PATCH(req: NextRequest) {
   const session = getSessionFromRequest(req);
   if (!session || (session.role !== 'seller' && session.role !== 'super_admin')) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
 
   try {
@@ -101,7 +108,7 @@ export async function PATCH(req: NextRequest) {
     const result = mutateDb((db) => {
       const booking = db.bookings.find((b) => b.id === parsed.data.id);
       if (!booking) return 'not_found' as const;
-      if (session.role === 'seller' && booking.storeId !== session.storeId) {
+      if (session.role === 'seller' && session.storeId && booking.storeId !== session.storeId) {
         return 'forbidden' as const;
       }
       booking.status = parsed.data.status;

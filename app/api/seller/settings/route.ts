@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/auth';
-import { mutateDb } from '@/lib/db';
+import { getPrimaryStore, mutateDb } from '@/lib/db';
 import { storeSettingsSchema } from '@/lib/validation';
 
 export async function PATCH(req: NextRequest) {
   const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  if (!session || (session.role !== 'seller' && session.role !== 'super_admin')) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
+  }
+  const targetStoreId = session.storeId || getPrimaryStore()?.id;
+  if (!targetStoreId) {
+    return NextResponse.json({ error: 'Store not found' }, { status: 404 });
   }
 
   try {
@@ -20,7 +24,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const updated = mutateDb((db) => {
-      const store = db.stores.find((s) => s.id === session.storeId);
+      const store = db.stores.find((s) => s.id === targetStoreId);
       if (!store) return null;
       Object.assign(store, parsed.data);
       return store;

@@ -3,45 +3,41 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { Heart, MapPin, Phone, Scale, Search, SlidersHorizontal, Star, Wrench } from 'lucide-react';
+import { Heart, MessageCircle, Phone, Scale, Search, Star, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
-import { StoreSubnav } from '@/components/StoreSubnav';
+import { SiteFooter } from '@/components/SiteFooter';
 import { Button, Input, Select, Textarea } from '@/components/ui/primitives';
 import { CATEGORY_SHORT_LABELS, formatDateIN, formatINR } from '@/lib/format';
 import {
   authHeaders,
   partItemToCompareEntry,
-  prebuiltToCompareEntry,
   useAuthStore,
   useCartStore,
   useCompareStore,
 } from '@/lib/store';
-import { Part, PrebuiltPC, Review, Store, StorePartItem } from '@/lib/types';
-
-interface PrebuiltWithParts extends PrebuiltPC {
-  partsDetail: Part[];
-}
+import { Review, Store, StorePartItem } from '@/lib/types';
+import { buildProductQuoteMessage, buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 
 export function StorefrontCatalog({
   store,
   initialItems,
-  prebuilts,
   initialReviews,
+  initialCategory = 'all',
+  initialQuery = '',
 }: {
   store: Store;
   initialItems: StorePartItem[];
-  prebuilts: PrebuiltWithParts[];
   initialReviews: Review[];
+  initialCategory?: string;
+  initialQuery?: string;
 }) {
-  const [section, setSection] = useState<'parts' | 'prebuilts'>('parts');
-  const [category, setCategory] = useState<string>('all');
+  const [category, setCategory] = useState<string>(initialCategory || 'all');
   const [brand, setBrand] = useState<string>('all');
-  const [searchInput, setSearchInput] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [searchInput, setSearchInput] = useState(initialQuery || '');
+  const [debouncedQuery, setDebouncedQuery] = useState((initialQuery || '').trim().toLowerCase());
   const [maxPrice, setMaxPrice] = useState<string>('');
   const [sort, setSort] = useState<string>('featured');
   const [onlyInStock, setOnlyInStock] = useState(true);
-  const [prebuiltTag, setPrebuiltTag] = useState<string>('all');
 
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [reviewRating, setReviewRating] = useState(5);
@@ -87,16 +83,11 @@ export function StorefrontCatalog({
     return list;
   }, [initialItems, onlyInStock, category, brand, debouncedQuery, maxPrice, sort]);
 
-  const filteredPrebuilts = useMemo(() => {
-    if (prebuiltTag === 'all') return prebuilts;
-    return prebuilts.filter((pb) => pb.useCaseTags.includes(prebuiltTag as PrebuiltPC['useCaseTags'][number]));
-  }, [prebuilts, prebuiltTag]);
-
   const storeReviews = reviews.filter((r) => r.targetType === 'store');
   const avgRating =
     storeReviews.length > 0
       ? (storeReviews.reduce((s, r) => s + r.rating, 0) / storeReviews.length).toFixed(1)
-      : '4.9';
+      : '5.0';
 
   async function handleToggleWishlist(key: string) {
     if (!user) {
@@ -148,7 +139,7 @@ export function StorefrontCatalog({
       }
       setReviews((prev) => [data.review, ...prev]);
       setReviewComment('');
-      toast.success('Thank you for reviewing this store');
+      toast.success('Thank you for reviewing GamingPcWala');
     } catch {
       toast.error('Network error submitting review');
     } finally {
@@ -156,181 +147,71 @@ export function StorefrontCatalog({
     }
   }
 
-  const categories = ['all', 'cpu', 'motherboard', 'ram', 'gpu', 'storage', 'psu', 'case', 'cooler', 'peripheral'];
+  const categories = [
+    'all',
+    'cpu',
+    'gpu',
+    'motherboard',
+    'ram',
+    'storage',
+    'psu',
+    'case',
+    'cooler',
+    'peripheral',
+  ];
+
+  const generalWaUrl = buildWhatsAppUrl(
+    'Hi GamingPcWala, I am browsing PC components on your website and need a bulk/part quote for home delivery.',
+    store
+  );
 
   return (
-    <div>
-      <StoreSubnav store={store} />
-
-      <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
-        {/* Store Hero Header */}
-        <section className="grid grid-cols-1 items-stretch gap-6 rounded-xl border border-[#22252C] bg-[#131417] p-6 sm:p-8 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8E94A0]">
-                <span className="inline-flex items-center gap-1 text-[#D4D7DD]">
-                  <MapPin className="h-3.5 w-3.5 text-[#8E94A0]" />
-                  {store.address}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#F1F3F5]">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {avgRating} ({storeReviews.length} reviews)
-                </span>
-              </div>
-
-              <h1 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-[#F1F3F5] sm:text-4xl">
-                {store.name}
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9A9FA8]">
-                {store.tagline}. GSTIN <span className="font-mono text-[#D4D7DD]">{store.gstNumber}</span> · In-house
-                assembly available for{' '}
-                <span className="font-mono font-semibold tabular-nums text-[#F1F3F5]">
-                  {formatINR(store.assemblyFee)}
-                </span>{' '}
-                ({store.assemblyTurnaroundDays}-day turnaround).
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8E94A0]">
-                <span className="inline-flex items-center gap-1 text-[#D4D7DD]">
-                  <Phone className="h-3.5 w-3.5 text-[#8E94A0]" />
-                  {store.phone}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>Delivery: {store.deliveryAreas.join(', ')}</span>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={`/store/${store.slug}/builder`}>
-                <Button variant="primary">
-                  <Wrench className="h-4 w-4" />
-                  Build Custom PC
-                </Button>
-              </Link>
-              <Link href={`/store/${store.slug}/find-my-pc`}>
-                <Button variant="outline">
-                  <SlidersHorizontal className="h-4 w-4 text-[#EF4444]" />
-                  Find My PC
-                </Button>
-              </Link>
-            </div>
+    <>
+      <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
+        {/* Compact Single-Brand Catalog Header */}
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#22252C] pb-5">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8E94A0]">
+              Genuine Boxed Hardware · GST Invoiced · Pan-India Home Delivery
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#F1F3F5] sm:text-3xl">
+              Shop PC Components
+            </h1>
+            <p className="mt-1 text-sm text-[#9A9FA8]">
+              Live Nehru Place stock ({initialItems.length} parts) ready for insured nationwide
+              shipping or Kusal Bazar showroom pickup.
+            </p>
           </div>
 
-          <div className="relative min-h-[220px] overflow-hidden rounded-lg border border-[#22252C] bg-[#0F1013] lg:col-span-5">
-            <Image
-              src={store.bannerImage}
-              alt={`${store.name} hardware studio`}
-              fill
-              priority
-              referrerPolicy="no-referrer"
-              className="object-cover"
-            />
-          </div>
-        </section>
-
-        {/* Section Switcher: Individual Parts vs Readymade PCs */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#22252C] pb-4">
-          <div className="flex items-center gap-1 rounded-lg border border-[#22252C] bg-[#131417] p-1">
-            <button
-              type="button"
-              onClick={() => setSection('parts')}
-              className={`rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                section === 'parts'
-                  ? 'bg-[#F1F3F5] text-[#0B0B0D]'
-                  : 'text-[#9A9FA8] hover:text-[#F1F3F5]'
-              }`}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={generalWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#131417] px-3.5 text-xs font-medium text-[#F1F3F5] hover:border-[#C81E2B] transition-colors whitespace-nowrap"
             >
-              Individual Parts ({initialItems.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('prebuilts')}
-              className={`rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                section === 'prebuilts'
-                  ? 'bg-[#F1F3F5] text-[#0B0B0D]'
-                  : 'text-[#9A9FA8] hover:text-[#F1F3F5]'
-              }`}
+              <MessageCircle className="h-3.5 w-3.5 text-[#EF4444]" />
+              WhatsApp Part Quote
+            </a>
+            <a
+              href={getPhoneHref(store.phone)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#131417] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[#F1F3F5] transition-colors whitespace-nowrap"
             >
-              Readymade PCs ({prebuilts.length})
-            </button>
+              <Phone className="h-3.5 w-3.5 text-[#8E94A0]" />
+              {store.phone}
+            </a>
+            <Link href="/builder">
+              <Button size="sm" variant="primary">
+                <Wrench className="h-3.5 w-3.5" />
+                Open PC Builder
+              </Button>
+            </Link>
           </div>
-
-          {section === 'parts' ? (
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative w-60">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E94A0]" />
-                <Input
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Search parts, sockets, GPUs..."
-                  className="h-9 pl-8 text-xs"
-                />
-              </div>
-              <Select
-                value={brand}
-                onChange={(e) => setBrand(e.target.value)}
-                className="h-9 w-36 text-xs"
-                aria-label="Filter by brand"
-              >
-                <option value="all">All Brands</option>
-                {brands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </Select>
-              <Input
-                type="number"
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(e.target.value)}
-                placeholder="Max ₹"
-                className="h-9 w-28 font-mono text-xs"
-              />
-              <Select
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="h-9 w-40 text-xs"
-                aria-label="Sort products"
-              >
-                <option value="featured">Sort: Featured</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-                <option value="name_asc">Name: A to Z</option>
-              </Select>
-              <label className="flex items-center gap-1.5 text-xs text-[#9A9FA8] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={onlyInStock}
-                  onChange={(e) => setOnlyInStock(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-[#262930] accent-[#C81E2B]"
-                />
-                In stock only
-              </label>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#22252C] bg-[#131417] p-1">
-              {['all', 'gaming', 'editing', 'coding', 'student', 'office', 'ai_ml'].map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => setPrebuiltTag(tag)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize whitespace-nowrap cursor-pointer transition-colors ${
-                    prebuiltTag === tag
-                      ? 'bg-[#F1F3F5] text-[#0B0B0D]'
-                      : 'text-[#9A9FA8] hover:text-[#F1F3F5]'
-                  }`}
-                >
-                  {tag === 'ai_ml' ? 'AI / ML' : tag}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Category Filter Bar for Parts */}
-        {section === 'parts' && (
-          <div className="mt-4 flex items-center gap-1.5 overflow-x-auto pb-2">
+        {/* Filter Bar */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -342,250 +223,198 @@ export function StorefrontCatalog({
                     : 'border-[#22252C] bg-[#131417] text-[#9A9FA8] hover:border-[#343844] hover:text-[#F1F3F5]'
                 }`}
               >
-                {cat === 'all' ? 'All Categories' : CATEGORY_SHORT_LABELS[cat]}
+                {cat === 'all' ? 'All Parts' : CATEGORY_SHORT_LABELS[cat]}
               </button>
             ))}
           </div>
-        )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative w-56">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E94A0]" />
+              <Input
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search GPUs, CPUs, DDR5..."
+                className="h-9 pl-8 text-xs"
+              />
+            </div>
+            <Select
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              className="h-9 w-36 text-xs"
+              aria-label="Filter by brand"
+            >
+              <option value="all">All Brands</option>
+              {brands.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </Select>
+            <Input
+              type="number"
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(e.target.value)}
+              placeholder="Max ₹"
+              className="h-9 w-28 font-mono text-xs"
+            />
+            <Select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="h-9 w-40 text-xs"
+              aria-label="Sort products"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="name_asc">Name: A to Z</option>
+            </Select>
+            <label className="flex items-center gap-1.5 text-xs text-[#9A9FA8] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={onlyInStock}
+                onChange={(e) => setOnlyInStock(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-[#262930] accent-[#C81E2B]"
+              />
+              In stock
+            </label>
+          </div>
+        </div>
 
         {/* Product Grid */}
-        {section === 'parts' ? (
-          filteredItems.length === 0 ? (
-            <div className="mt-8 rounded-xl border border-[#22252C] bg-[#131417] py-16 text-center">
-              <p className="text-sm font-medium text-[#D4D7DD]">
-                No components match your current filters.
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-4"
-                onClick={() => {
-                  setCategory('all');
-                  setBrand('all');
-                  setSearchInput('');
-                  setMaxPrice('');
-                  setOnlyInStock(false);
-                }}
-              >
-                Reset Filters
-              </Button>
-            </div>
-          ) : (
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredItems.map((item) => {
-                const wishKey = `${store.id}:part:${item.part.id}`;
-                const isWishlisted = user?.wishlist.includes(wishKey);
-                const compareId = `${store.slug}:part:${item.part.id}`;
-                const isCompared = compareEntries.some((e) => e.id === compareId);
-
-                return (
-                  <div
-                    key={item.inventory.id}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-[#22252C] bg-[#131417] transition-colors hover:border-[#343844]"
-                  >
-                    <Link
-                      href={`/store/${store.slug}/product/${item.part.id}`}
-                      className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F1013]"
-                    >
-                      <Image
-                        src={item.part.image}
-                        alt={item.part.name}
-                        fill
-                        referrerPolicy="no-referrer"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </Link>
-
-                    <div className="flex flex-1 flex-col justify-between p-5">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-xs text-[#8E94A0]">
-                          <span>
-                            {item.part.brand} · {CATEGORY_SHORT_LABELS[item.part.category]}
-                          </span>
-                          <span
-                            className={`font-mono tabular-nums ${
-                              item.inventory.stockQty > 0 ? 'text-emerald-400' : 'text-[#F87171]'
-                            }`}
-                          >
-                            {item.inventory.stockQty > 0
-                              ? `${item.inventory.stockQty} in stock`
-                              : 'Out of stock'}
-                          </span>
-                        </div>
-
-                        <Link
-                          href={`/store/${store.slug}/product/${item.part.id}`}
-                          className="mt-1.5 block font-display text-base font-semibold text-[#F1F3F5] transition-colors hover:text-[#EF4444]"
-                        >
-                          {item.part.name}
-                        </Link>
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9A9FA8]">
-                          {item.part.description}
-                        </p>
-                      </div>
-
-                      <div className="mt-5 border-t border-[#22252C] pt-4">
-                        <div className="flex items-baseline justify-between">
-                          <span className="font-mono text-lg font-semibold tabular-nums text-[#F1F3F5]">
-                            {formatINR(item.inventory.price)}
-                          </span>
-                          <span className="font-mono text-[11px] text-[#8E94A0]">
-                            {item.inventory.sku}
-                          </span>
-                        </div>
-
-                        <div className="mt-3 flex items-center gap-2">
-                          <Button
-                            size="sm"
-                            variant="dark"
-                            className="flex-1"
-                            disabled={item.inventory.stockQty <= 0}
-                            onClick={() => {
-                              addItem({
-                                storeId: store.id,
-                                storeSlug: store.slug,
-                                storeName: store.name,
-                                itemType: 'part',
-                                refId: item.part.id,
-                                name: item.part.name,
-                                image: item.part.image,
-                                unitPrice: item.inventory.price,
-                                quantity: 1,
-                                sku: item.inventory.sku,
-                              });
-                              setCartOpen(true);
-                              toast.success(`Added ${item.part.model} to cart`);
-                            }}
-                          >
-                            Add to Cart
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            className={`h-9 w-9 ${isCompared ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
-                            aria-label="Compare product"
-                            onClick={() => {
-                              const res = toggleEntry(partItemToCompareEntry(store.slug, item));
-                              if (res.limitReached) {
-                                toast.error('You can compare up to 3 items at once');
-                              } else {
-                                toast.success(
-                                  res.added ? 'Added to comparison' : 'Removed from comparison'
-                                );
-                              }
-                            }}
-                          >
-                            <Scale className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            className={`h-9 w-9 ${isWishlisted ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
-                            aria-label="Toggle wishlist"
-                            onClick={() => handleToggleWishlist(wishKey)}
-                          >
-                            <Heart className={`h-3.5 w-3.5 ${isWishlisted ? 'fill-[#EF4444]' : ''}`} />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )
+        {filteredItems.length === 0 ? (
+          <div className="mt-8 rounded-xl border border-[#22252C] bg-[#131417] py-16 text-center">
+            <p className="text-sm font-medium text-[#D4D7DD]">
+              No components match your current filters.
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-4"
+              onClick={() => {
+                setCategory('all');
+                setBrand('all');
+                setSearchInput('');
+                setMaxPrice('');
+                setOnlyInStock(false);
+              }}
+            >
+              Reset Filters
+            </Button>
+          </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredPrebuilts.map((pb) => {
-              const compareId = `${store.slug}:prebuilt:${pb.id}`;
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredItems.map((item) => {
+              const wishKey = `${store.id}:part:${item.part.id}`;
+              const isWishlisted = user?.wishlist.includes(wishKey);
+              const compareId = `${store.slug}:part:${item.part.id}`;
               const isCompared = compareEntries.some((e) => e.id === compareId);
+              const waUrl = buildWhatsAppUrl(
+                buildProductQuoteMessage({
+                  title: item.part.name,
+                  price: item.inventory.price,
+                  sku: item.inventory.sku,
+                }),
+                store
+              );
+
               return (
                 <div
-                  key={pb.id}
+                  key={item.inventory.id}
                   className="group flex flex-col overflow-hidden rounded-xl border border-[#22252C] bg-[#131417] transition-colors hover:border-[#343844]"
                 >
                   <Link
-                    href={`/store/${store.slug}/product/${pb.id}?type=prebuilt`}
+                    href={`/product/${item.part.id}`}
                     className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F1013]"
                   >
                     <Image
-                      src={pb.images[0] || '/images/gaming-rig-studio.jpg'}
-                      alt={pb.name}
+                      src={item.part.image}
+                      alt={item.part.name}
                       fill
                       referrerPolicy="no-referrer"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </Link>
+
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <div className="flex items-center justify-between text-xs text-[#8E94A0]">
-                        <span className="capitalize">
-                          {pb.useCaseTags.map((t) => (t === 'ai_ml' ? 'AI/ML' : t)).join(' · ')}
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#8E94A0]">
+                        <span>
+                          {item.part.brand} · {CATEGORY_SHORT_LABELS[item.part.category]}
                         </span>
-                        <span className="font-mono tabular-nums text-emerald-400">
-                          {pb.stock > 0 ? `${pb.stock} ready` : 'Out of stock'}
+                        <span
+                          className={`font-mono tabular-nums ${
+                            item.inventory.stockQty > 0 ? 'text-emerald-400' : 'text-[#F87171]'
+                          }`}
+                        >
+                          {item.inventory.stockQty > 0
+                            ? `${item.inventory.stockQty} in stock`
+                            : 'Out of stock'}
                         </span>
                       </div>
-                      <Link
-                        href={`/store/${store.slug}/product/${pb.id}?type=prebuilt`}
-                        className="mt-1.5 block font-display text-lg font-semibold text-[#F1F3F5] transition-colors hover:text-[#EF4444]"
-                      >
-                        {pb.name}
-                      </Link>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#9A9FA8]">
-                        {pb.description}
-                      </p>
 
-                      <ul className="mt-3 space-y-1 border-t border-[#22252C] pt-3 text-xs text-[#D4D7DD]">
-                        {pb.partsDetail.slice(0, 4).map((p) => (
-                          <li key={p.id} className="truncate">
-                            <span className="font-mono text-[11px] text-[#8E94A0]">
-                              {CATEGORY_SHORT_LABELS[p.category]}:
-                            </span>{' '}
-                            {p.model}
-                          </li>
-                        ))}
-                      </ul>
+                      <Link
+                        href={`/product/${item.part.id}`}
+                        className="mt-1.5 block font-display text-base font-semibold text-[#F1F3F5] transition-colors hover:text-[#EF4444]"
+                      >
+                        {item.part.name}
+                      </Link>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9A9FA8]">
+                        {item.part.description}
+                      </p>
                     </div>
 
                     <div className="mt-5 border-t border-[#22252C] pt-4">
                       <div className="flex items-baseline justify-between">
-                        <span className="font-mono text-xl font-semibold tabular-nums text-[#F1F3F5]">
-                          {formatINR(pb.price)}
+                        <span className="font-mono text-lg font-semibold tabular-nums text-[#F1F3F5]">
+                          {formatINR(item.inventory.price)}
                         </span>
-                        <span className="text-[11px] text-[#8E94A0]">Ready to ship/pickup</span>
+                        <span className="font-mono text-[11px] text-[#8E94A0]">
+                          {item.inventory.sku}
+                        </span>
                       </div>
+
                       <div className="mt-3 flex items-center gap-2">
                         <Button
                           size="sm"
-                          variant="primary"
+                          variant="dark"
                           className="flex-1"
-                          disabled={pb.stock <= 0}
+                          disabled={item.inventory.stockQty <= 0}
                           onClick={() => {
                             addItem({
                               storeId: store.id,
                               storeSlug: store.slug,
                               storeName: store.name,
-                              itemType: 'prebuilt',
-                              refId: pb.id,
-                              name: pb.name,
-                              image: pb.images[0] || '/images/gaming-rig-studio.jpg',
-                              unitPrice: pb.price,
+                              itemType: 'part',
+                              refId: item.part.id,
+                              name: item.part.name,
+                              image: item.part.image,
+                              unitPrice: item.inventory.price,
                               quantity: 1,
+                              sku: item.inventory.sku,
                             });
                             setCartOpen(true);
-                            toast.success(`Added ${pb.name} to cart`);
+                            toast.success(`Added ${item.part.model} to bag`);
                           }}
                         >
-                          Add Prebuilt to Cart
+                          Add to Bag
                         </Button>
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`WhatsApp quote for ${item.part.model}`}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262930] bg-[#101114] text-[#D4D7DD] hover:border-[#C81E2B] hover:text-[#EF4444] transition-colors"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                        </a>
                         <Button
                           size="icon"
                           variant="outline"
                           className={`h-9 w-9 ${isCompared ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
-                          aria-label="Compare prebuilt"
+                          aria-label="Compare product"
                           onClick={() => {
-                            const res = toggleEntry(prebuiltToCompareEntry(store.slug, pb));
+                            const res = toggleEntry(partItemToCompareEntry(store.slug, item));
                             if (res.limitReached) {
                               toast.error('You can compare up to 3 items at once');
                             } else {
@@ -597,6 +426,17 @@ export function StorefrontCatalog({
                         >
                           <Scale className="h-3.5 w-3.5" />
                         </Button>
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          className={`h-9 w-9 ${isWishlisted ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
+                          aria-label="Toggle wishlist"
+                          onClick={() => handleToggleWishlist(wishKey)}
+                        >
+                          <Heart
+                            className={`h-3.5 w-3.5 ${isWishlisted ? 'fill-[#EF4444]' : ''}`}
+                          />
+                        </Button>
                       </div>
                     </div>
                   </div>
@@ -606,15 +446,21 @@ export function StorefrontCatalog({
           </div>
         )}
 
-        {/* Store Reviews & Customer Feedback */}
+        {/* Customer Reviews */}
         <section className="mt-16 grid grid-cols-1 gap-8 border-t border-[#22252C] pt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-xl font-semibold text-[#F1F3F5]">
-              Verified Customer Reviews for {store.name}
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-xl font-semibold text-[#F1F3F5]">
+                Verified GamingPcWala Buyer Reviews
+              </h2>
+              <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums text-[#F1F3F5]">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                {avgRating} ({storeReviews.length})
+              </span>
+            </div>
             <div className="mt-5 divide-y divide-[#22252C] rounded-xl border border-[#22252C] bg-[#131417]">
               {storeReviews.length === 0 ? (
-                <p className="p-6 text-sm text-[#8E94A0]">No store reviews yet. Be the first.</p>
+                <p className="p-6 text-sm text-[#8E94A0]">No reviews yet. Be the first.</p>
               ) : (
                 storeReviews.map((rev) => (
                   <div key={rev.id} className="p-5">
@@ -634,7 +480,7 @@ export function StorefrontCatalog({
           <div className="lg:col-span-5">
             <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6">
               <h3 className="font-display text-base font-semibold text-[#F1F3F5]">
-                Write a Store Review
+                Write a Review
               </h3>
               <form onSubmit={handleSubmitStoreReview} className="mt-4 space-y-4">
                 <div>
@@ -643,7 +489,7 @@ export function StorefrontCatalog({
                     value={String(reviewRating)}
                     onChange={(e) => setReviewRating(Number(e.target.value))}
                   >
-                    <option value="5">5 — Exceptional build quality & service</option>
+                    <option value="5">5 — Exceptional build quality &amp; delivery</option>
                     <option value="4">4 — Great experience</option>
                     <option value="3">3 — Satisfactory</option>
                     <option value="2">2 — Needs improvement</option>
@@ -659,7 +505,7 @@ export function StorefrontCatalog({
                     minLength={4}
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
-                    placeholder="Share build quality, cable routing, delivery speed, or advice..."
+                    placeholder="Share build quality, cable routing, delivery packaging, or support..."
                   />
                 </div>
                 <Button type="submit" disabled={submittingReview} className="w-full">
@@ -670,6 +516,8 @@ export function StorefrontCatalog({
           </div>
         </section>
       </main>
-    </div>
+
+      <SiteFooter store={store} />
+    </>
   );
 }

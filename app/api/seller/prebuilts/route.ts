@@ -1,14 +1,19 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/auth';
-import { mutateDb } from '@/lib/db';
+import { getPrimaryStore, mutateDb } from '@/lib/db';
 import { PrebuiltPC } from '@/lib/types';
 import { prebuiltSchema } from '@/lib/validation';
 
+function resolveAdminStoreId(session: ReturnType<typeof getSessionFromRequest>): string | null {
+  if (!session || (session.role !== 'seller' && session.role !== 'super_admin')) return null;
+  return session.storeId || getPrimaryStore()?.id || null;
+}
+
 export async function POST(req: NextRequest) {
-  const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  const storeId = resolveAdminStoreId(getSessionFromRequest(req));
+  if (!storeId) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
 
   try {
@@ -23,7 +28,7 @@ export async function POST(req: NextRequest) {
 
     const prebuilt: PrebuiltPC = {
       id: `pb-${crypto.randomUUID().slice(0, 8)}`,
-      storeId: session.storeId,
+      storeId,
       ...parsed.data,
       createdAt: new Date().toISOString(),
     };
@@ -39,9 +44,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  const storeId = resolveAdminStoreId(getSessionFromRequest(req));
+  if (!storeId) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
 
   try {
@@ -53,9 +58,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const updated = mutateDb((db) => {
-      const target = db.prebuilts.find(
-        (p) => p.id === id && p.storeId === session.storeId
-      );
+      const target = db.prebuilts.find((p) => p.id === id && p.storeId === storeId);
       if (!target) return null;
       Object.assign(target, parsed.data);
       return target;
@@ -71,18 +74,16 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  const storeId = resolveAdminStoreId(getSessionFromRequest(req));
+  if (!storeId) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
 
   const id = req.nextUrl.searchParams.get('id');
   if (!id) return NextResponse.json({ error: 'Prebuilt ID required' }, { status: 400 });
 
   const removed = mutateDb((db) => {
-    const idx = db.prebuilts.findIndex(
-      (p) => p.id === id && p.storeId === session.storeId
-    );
+    const idx = db.prebuilts.findIndex((p) => p.id === id && p.storeId === storeId);
     if (idx === -1) return false;
     db.prebuilts.splice(idx, 1);
     return true;

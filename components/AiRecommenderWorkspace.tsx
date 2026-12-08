@@ -8,26 +8,27 @@ import {
   CheckCircle2,
   Cpu,
   HelpCircle,
+  MessageCircle,
   MessageSquare,
+  Phone,
   RotateCcw,
   Send,
   SlidersHorizontal,
   Wrench,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { StoreSubnav } from '@/components/StoreSubnav';
+import { DirectBookingDialog } from '@/components/DirectBookingDialog';
+import { SiteFooter } from '@/components/SiteFooter';
 import {
   Button,
-  Dialog,
-  DialogContent,
   Input,
   Select,
   SimpleTooltip,
-  Textarea,
 } from '@/components/ui/primitives';
 import { CATEGORY_SHORT_LABELS, formatINR, JARGON_GLOSSARY } from '@/lib/format';
-import { authHeaders, useAuthStore, useBuilderStore } from '@/lib/store';
+import { useBuilderStore } from '@/lib/store';
 import { BuildPartsSelection, PrebuiltPC, Store } from '@/lib/types';
+import { buildCustomPcQuoteMessage, buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 
 interface RecommendedOption {
   tier: string;
@@ -72,7 +73,6 @@ const STARTER_PROMPTS = [
 
 export function AiRecommenderWorkspace({ store }: { store: Store }) {
   const router = useRouter();
-  const { user, openAuthModal } = useAuthStore();
   const { loadBuildPreset } = useBuilderStore();
 
   const [mode, setMode] = useState<'guided' | 'chat'>('guided');
@@ -99,13 +99,8 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
   const [errorMsg, setErrorMsg] = useState('');
   const resultsAnchorRef = useRef<HTMLDivElement | null>(null);
 
-  // Quick Booking Modal
+  // Direct Home Delivery / Pickup Booking Modal
   const [bookingOption, setBookingOption] = useState<RecommendedOption | null>(null);
-  const [bookingDate, setBookingDate] = useState(() =>
-    new Date(Date.now() + 86400_000 * 3).toISOString().slice(0, 10)
-  );
-  const [bookingNotes, setBookingNotes] = useState('');
-  const [bookingBusy, setBookingBusy] = useState(false);
 
   function scrollToResults() {
     if (typeof window === 'undefined') return;
@@ -264,49 +259,28 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
   function handleCustomizeInBuilder(opt: RecommendedOption) {
     loadBuildPreset(store.slug, opt.selectedSlots, true);
     toast.success(`Loaded "${opt.title}" into PC Builder`);
-    router.push(`/store/${store.slug}/builder`);
+    router.push('/builder');
   }
 
-  async function submitBooking(e: React.FormEvent) {
-    e.preventDefault();
-    if (!user || !bookingOption) {
-      openAuthModal('login');
-      return;
-    }
-    setBookingBusy(true);
-    try {
-      const res = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...authHeaders() },
-        body: JSON.stringify({
-          storeId: store.id,
-          customerName: user.name,
-          customerPhone: user.phone,
-          customerEmail: user.email,
-          buildSummary: `${bookingOption.title} (${bookingOption.tier}) — ${bookingOption.parts.length} parts`,
-          partIds: bookingOption.partIds,
-          estimatedTotal: bookingOption.totalPrice + store.assemblyFee,
-          preferredDate: bookingDate,
-          notes: bookingNotes || 'Recommended via GamingPcWala Finder',
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error || 'Booking failed');
-        return;
-      }
-      setBookingOption(null);
-      toast.success(`Booked ${data.booking.bookingNumber} for ${bookingDate}`);
-      router.push('/account');
-    } finally {
-      setBookingBusy(false);
-    }
+  function getOptionWhatsAppHref(opt: RecommendedOption) {
+    return buildWhatsAppUrl(
+      buildCustomPcQuoteMessage({
+        buildName: opt.title,
+        parts: opt.parts.map((p) => ({
+          category: p.category,
+          name: p.name,
+          price: p.price,
+        })),
+        assemblyRequested: true,
+        assemblyFee: store.assemblyFee,
+        grandTotal: opt.totalPrice + store.assemblyFee,
+      }),
+      store
+    );
   }
 
   return (
     <div>
-      <StoreSubnav store={store} />
-
       <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#22252C] pb-5">
           <div>
@@ -690,21 +664,32 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
                             Customize in Builder
                           </Button>
                           <Button
-                            variant="outline"
+                            variant="dark"
                             size="lg"
                             className="w-full"
-                            onClick={() => {
-                              if (!user) {
-                                openAuthModal('login');
-                                toast.info('Sign in to book this build for store pickup');
-                                return;
-                              }
-                              setBookingOption(opt);
-                            }}
+                            onClick={() => setBookingOption(opt)}
                           >
                             <Calendar className="h-4 w-4" />
-                            Book This Build
+                            Book Home Delivery / Pickup
                           </Button>
+                          <div className="grid grid-cols-2 gap-2">
+                            <a
+                              href={getOptionWhatsAppHref(opt)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#F1F3F5] hover:border-[#343844] hover:bg-[#1A1C21] transition-colors"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                              WhatsApp Quote
+                            </a>
+                            <a
+                              href={getPhoneHref(store.phone)}
+                              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#D4D7DD] hover:border-[#343844] hover:bg-[#1A1C21] transition-colors"
+                            >
+                              <Phone className="h-3.5 w-3.5 text-[#EF4444]" />
+                              Call Desk
+                            </a>
+                          </div>
                         </div>
                       </div>
 
@@ -886,18 +871,20 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
                       <Button
                         variant="outline"
                         className="w-full"
-                        onClick={() => {
-                          if (!user) {
-                            openAuthModal('login');
-                            toast.info('Sign in to book this build for store pickup');
-                            return;
-                          }
-                          setBookingOption(opt);
-                        }}
+                        onClick={() => setBookingOption(opt)}
                       >
                         <Calendar className="h-4 w-4" />
-                        Book This Build
+                        Book Delivery / Pickup
                       </Button>
+                      <a
+                        href={getOptionWhatsAppHref(opt)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#F1F3F5] hover:border-[#343844] hover:bg-[#1A1C21] transition-colors"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                        Send Build on WhatsApp
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -908,7 +895,7 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
             {matchingPrebuilts.length > 0 && (
               <div className="border-t border-[#22252C] pt-8">
                 <h2 className="font-display text-lg font-semibold text-[#F1F3F5]">
-                  Ready-to-Pick-Up Prebuilt PCs at {store.name} Within Budget
+                  Ready-to-Ship Prebuilt PCs at {store.name} Within Budget
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
                   {matchingPrebuilts.map((pb) => (
@@ -930,7 +917,7 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
                           {formatINR(pb.price)}
                         </p>
                         <Link
-                          href={`/store/${store.slug}/product/${pb.id}?type=prebuilt`}
+                          href={`/product/${pb.id}?type=prebuilt`}
                           className="mt-2 inline-block"
                         >
                           <Button size="sm" variant="dark">
@@ -946,48 +933,26 @@ export function AiRecommenderWorkspace({ store }: { store: Store }) {
           </section>
         )}
 
-        {/* Booking Modal for Recommended Build */}
-        <Dialog open={bookingOption !== null} onOpenChange={(o) => !o && setBookingOption(null)}>
-          <DialogContent
-            title={`Book ${bookingOption?.title || 'Build'} at ${store.name}`}
-            description="Reserve all parts in stock and schedule store assembly pickup."
-          >
-            <form onSubmit={submitBooking} className="space-y-4">
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
-                  Preferred Pickup Date
-                </label>
-                <Input
-                  type="date"
-                  required
-                  value={bookingDate}
-                  onChange={(e) => setBookingDate(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Notes</label>
-                <Textarea
-                  value={bookingNotes}
-                  onChange={(e) => setBookingNotes(e.target.value)}
-                  placeholder="Any software preferences or pickup timing..."
-                />
-              </div>
-              {bookingOption && (
-                <div className="rounded-lg border border-[#22252C] bg-[#101114] p-3 text-xs text-[#9A9FA8]">
-                  Parts: {formatINR(bookingOption.totalPrice)} + Assembly{' '}
-                  {formatINR(store.assemblyFee)} ={' '}
-                  <strong className="font-mono text-[#F1F3F5]">
-                    {formatINR(bookingOption.totalPrice + store.assemblyFee)}
-                  </strong>
-                </div>
-              )}
-              <Button type="submit" className="w-full" disabled={bookingBusy}>
-                {bookingBusy ? 'Booking...' : 'Confirm Store Booking'}
-              </Button>
-            </form>
-          </DialogContent>
-        </Dialog>
+        {/* Direct Home Delivery / Showroom Pickup Booking */}
+        <DirectBookingDialog
+          open={bookingOption !== null}
+          onOpenChange={(o) => !o && setBookingOption(null)}
+          store={store}
+          itemTitle={bookingOption?.title || 'Recommended Build'}
+          buildSummary={
+            bookingOption
+              ? `${bookingOption.title} (${bookingOption.tier}) — ${bookingOption.parts.length} parts`
+              : ''
+          }
+          partIds={bookingOption?.partIds || []}
+          estimatedTotal={
+            bookingOption ? bookingOption.totalPrice + store.assemblyFee : 0
+          }
+          defaultNotes="Recommended via GamingPcWala Find My PC — includes assembly & burn-in stress test."
+        />
       </main>
+
+      <SiteFooter store={store} />
     </div>
   );
 }

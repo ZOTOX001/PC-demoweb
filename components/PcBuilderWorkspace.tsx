@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -9,6 +8,8 @@ import {
   Copy,
   FileDown,
   HelpCircle,
+  MessageCircle,
+  Phone,
   Plus,
   RefreshCw,
   Save,
@@ -21,7 +22,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { StoreSubnav } from '@/components/StoreSubnav';
+import { DirectBookingDialog } from '@/components/DirectBookingDialog';
+import { SiteFooter } from '@/components/SiteFooter';
 import {
   Button,
   Dialog,
@@ -29,7 +31,6 @@ import {
   Input,
   SimpleTooltip,
   Switch,
-  Textarea,
 } from '@/components/ui/primitives';
 import {
   calculateBuildCapabilities,
@@ -40,6 +41,7 @@ import {
 } from '@/lib/compatibility-engine';
 import { CATEGORY_LABELS, formatINR, JARGON_GLOSSARY } from '@/lib/format';
 import { authHeaders, useAuthStore, useBuilderStore, useCartStore } from '@/lib/store';
+import { buildCustomPcQuoteMessage, buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 import {
   Build,
   BuilderSlotCategory,
@@ -125,7 +127,6 @@ export function PcBuilderWorkspace({
   referenceData: CompatibilityReferenceData;
   sharedBuild?: Build | null;
 }) {
-  const router = useRouter();
   const { user, openAuthModal } = useAuthStore();
   const { addItem, setCartOpen } = useCartStore();
   const {
@@ -148,18 +149,7 @@ export function PcBuilderWorkspace({
   const [pickerSort, setPickerSort] = useState<'price_asc' | 'price_desc'>('price_asc');
   const [buildName, setBuildName] = useState(sharedBuild?.name || `Custom ${store.name} Build`);
   const [saving, setSaving] = useState(false);
-
-  // Pickup booking modal state
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [bookingDate, setBookingDate] = useState(() => {
-    const d = new Date(Date.now() + 86400_000 * 3);
-    return d.toISOString().slice(0, 10);
-  });
-  const [bookingNotes, setBookingNotes] = useState('');
-  const [bookingCustomerName, setBookingCustomerName] = useState(user?.name || '');
-  const [bookingCustomerPhone, setBookingCustomerPhone] = useState(user?.phone || '');
-  const [bookingCustomerEmail, setBookingCustomerEmail] = useState(user?.email || '');
-  const [bookingBusy, setBookingBusy] = useState(false);
 
   // Hydrate shared build if URL has ?share=
   useEffect(() => {
@@ -332,7 +322,7 @@ export function PcBuilderWorkspace({
         toast.error(data.error || 'Could not save build');
         return;
       }
-      const shareUrl = `${window.location.origin}/store/${store.slug}/builder?share=${data.build.shareToken}`;
+      const shareUrl = `${window.location.origin}/builder?share=${data.build.shareToken}`;
       if (mode === 'share') {
         await navigator.clipboard?.writeText(shareUrl);
         toast.success('Shareable build link copied to clipboard');
@@ -377,50 +367,39 @@ export function PcBuilderWorkspace({
     toast.success('Custom PC build added to cart');
   }
 
-  async function handleBookPickup(e: React.FormEvent) {
-    e.preventDefault();
-    if (!user) {
-      openAuthModal('login');
-      return;
+  const whatsappBuildHref = useMemo(() => {
+    if (selectedList.length === 0) {
+      return buildWhatsAppUrl(
+        `Hi GamingPcWala, I want help planning a custom PC build for home delivery.`,
+        store
+      );
     }
-    setBookingBusy(true);
-    try {
-      const summary = selectedList
-        .slice(0, 4)
-        .map((x) => x.item.part.model)
-        .join(' + ');
-      const res = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...authHeaders() },
-        body: JSON.stringify({
-          storeId: store.id,
-          customerName: bookingCustomerName || user.name,
-          customerPhone: bookingCustomerPhone || user.phone,
-          customerEmail: bookingCustomerEmail || user.email,
-          buildSummary: `${buildName}: ${summary} (${selectedList.length} parts)`,
-          partIds: selectedList.map((x) => x.item.part.id),
-          estimatedTotal: grandTotal,
-          preferredDate: bookingDate,
-          notes: bookingNotes,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error || 'Could not create booking');
-        return;
-      }
-      setBookingOpen(false);
-      toast.success(`Pickup booking ${data.booking.bookingNumber} requested for ${bookingDate}`);
-      router.push('/account');
-    } finally {
-      setBookingBusy(false);
-    }
-  }
+    return buildWhatsAppUrl(
+      buildCustomPcQuoteMessage({
+        buildName: buildName || 'Custom GamingPcWala PC',
+        parts: selectedList.map((entry) => ({
+          category: entry.slot,
+          name: entry.item.part.name,
+          price: entry.item.inventory.price,
+        })),
+        assemblyRequested,
+        assemblyFee: store.assemblyFee,
+        grandTotal,
+      }),
+      store
+    );
+  }, [selectedList, buildName, assemblyRequested, store, grandTotal]);
+
+  const buildBookingSummary = useMemo(() => {
+    const summary = selectedList
+      .slice(0, 4)
+      .map((x) => x.item.part.model)
+      .join(' + ');
+    return `${buildName}: ${summary}${selectedList.length > 4 ? ` + ${selectedList.length - 4} more` : ''}`;
+  }, [selectedList, buildName]);
 
   return (
     <div>
-      <StoreSubnav store={store} />
-
       <main className="print-sheet mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
         {/* Builder Header */}
         <div className="no-print flex flex-wrap items-end justify-between gap-4 border-b border-[#22252C] pb-5">
@@ -935,21 +914,30 @@ export function PcBuilderWorkspace({
                     variant="dark"
                     className="w-full"
                     disabled={selectedList.length === 0 || !compatReport.canCheckout}
-                    onClick={() => {
-                      if (!user) {
-                        openAuthModal('login');
-                        toast.info('Sign in to book a store pickup');
-                        return;
-                      }
-                      setBookingCustomerName(user.name);
-                      setBookingCustomerEmail(user.email);
-                      setBookingCustomerPhone(user.phone);
-                      setBookingOpen(true);
-                    }}
+                    onClick={() => setBookingOpen(true)}
                   >
                     <Calendar className="h-4 w-4" />
-                    Book This Build for Pickup
+                    Book Home Delivery / Pickup
                   </Button>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={whatsappBuildHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#F1F3F5] hover:border-[#343844] hover:bg-[#1A1C21] transition-colors"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                      WhatsApp Quote
+                    </a>
+                    <a
+                      href={getPhoneHref(store.phone)}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#D4D7DD] hover:border-[#343844] hover:bg-[#1A1C21] transition-colors"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#EF4444]" />
+                      Call Builder
+                    </a>
+                  </div>
 
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <Button
@@ -1103,76 +1091,26 @@ export function PcBuilderWorkspace({
           </DialogContent>
         </Dialog>
 
-        {/* Book Build for Pickup Modal */}
-        <Dialog open={bookingOpen} onOpenChange={setBookingOpen}>
-          <DialogContent
-            title={`Book Pickup at ${store.name}`}
-            description="Reserve your custom build parts and assembly slot with a preferred store pickup date."
-          >
-            <form onSubmit={handleBookPickup} className="space-y-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Name</label>
-                  <Input
-                    required
-                    value={bookingCustomerName}
-                    onChange={(e) => setBookingCustomerName(e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Phone</label>
-                  <Input
-                    required
-                    value={bookingCustomerPhone}
-                    onChange={(e) => setBookingCustomerPhone(e.target.value)}
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Email</label>
-                  <Input
-                    type="email"
-                    required
-                    value={bookingCustomerEmail}
-                    onChange={(e) => setBookingCustomerEmail(e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
-                    Preferred Pickup Date
-                  </label>
-                  <Input
-                    type="date"
-                    required
-                    value={bookingDate}
-                    onChange={(e) => setBookingDate(e.target.value)}
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
-                  Assembly or BIOS Notes
-                </label>
-                <Textarea
-                  value={bookingNotes}
-                  onChange={(e) => setBookingNotes(e.target.value)}
-                  placeholder="Optional: Enable XMP/EXPO, install Linux/Windows trial, quiet fan curve..."
-                />
-              </div>
-              <div className="flex items-center justify-between border-t border-[#22252C] pt-3 text-sm">
-                <span className="text-[#9A9FA8]">Estimated Total</span>
-                <span className="font-mono font-bold tabular-nums text-[#F1F3F5]">
-                  {formatINR(grandTotal)}
-                </span>
-              </div>
-              <Button type="submit" className="w-full" disabled={bookingBusy}>
-                {bookingBusy ? 'Submitting Booking...' : 'Confirm Pickup Booking'}
-              </Button>
-            </form>
-          </DialogContent>
-        </Dialog>
+        {/* Direct Home Delivery / Showroom Pickup Booking */}
+        <DirectBookingDialog
+          open={bookingOpen}
+          onOpenChange={setBookingOpen}
+          store={store}
+          itemTitle={buildName || 'Custom GamingPcWala PC'}
+          buildSummary={buildBookingSummary}
+          partIds={selectedList.map((x) => x.item.part.id)}
+          estimatedTotal={grandTotal}
+          defaultNotes={
+            assemblyRequested
+              ? 'Includes professional assembly, cable management & 72-hour burn-in stress test.'
+              : 'Components only (unassembled sealed boxes).'
+          }
+        />
       </main>
+
+      <div className="no-print">
+        <SiteFooter store={store} />
+      </div>
     </div>
   );
 }

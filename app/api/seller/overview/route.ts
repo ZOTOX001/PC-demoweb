@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/auth';
 import {
+  getPrimaryStore,
   getStoreBookings,
   getStoreById,
   getStoreInventoryJoined,
@@ -11,11 +12,11 @@ import {
 
 export async function GET(req: NextRequest) {
   const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller authentication required' }, { status: 403 });
+  if (!session || (session.role !== 'seller' && session.role !== 'super_admin')) {
+    return NextResponse.json({ error: 'Store Admin authentication required' }, { status: 403 });
   }
 
-  const store = getStoreById(session.storeId);
+  const store = (session.storeId ? getStoreById(session.storeId) : null) || getPrimaryStore();
   if (!store) {
     return NextResponse.json({ error: 'Store not found' }, { status: 404 });
   }
@@ -79,6 +80,7 @@ export async function GET(req: NextRequest) {
     prebuilts,
     orders,
     bookings,
+    referenceData: db.referenceData,
     analytics: {
       totalRevenue,
       totalOrders: orders.length,

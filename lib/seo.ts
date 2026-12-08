@@ -24,21 +24,21 @@ export function buildRootJsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'ComputerStore',
-      '@id': `${siteUrl}/#flagship-store`,
+      '@id': `${siteUrl}/#store`,
       name: 'GamingPcWala',
       url: siteUrl,
       image: buildAbsoluteUrl(DEFAULT_OG_IMAGE),
       logo: buildAbsoluteUrl('/images/workstation-studio.jpg'),
       description:
-        'Custom gaming PCs, workstation builds, and verified PC components assembled in Nehru Place, New Delhi with insured pan-India delivery.',
-      telephone: '+91-11-4562-8890',
-      email: 'builds@gamingpcwala.in',
+        'Custom gaming PCs, creator workstations, prebuilt rigs, and genuine PC components built in Nehru Place, New Delhi with insured pan-India home delivery.',
+      telephone: '+91-99900-11431',
+      email: 'sales@gamingpcwala.in',
       priceRange: '₹₹₹',
       currenciesAccepted: 'INR',
-      paymentAccepted: 'Razorpay UPI, Credit Card, Debit Card, NetBanking, Pay at Store',
+      paymentAccepted: 'Razorpay UPI, Credit Card, Debit Card, NetBanking, Cash on Delivery, Pay at Store',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Suite 204, Eros Corporate Building, Nehru Place',
+        streetAddress: 'G-8, Ground Floor, Kusal Bazar, 33-34 Nehru Place',
         addressLocality: 'New Delhi',
         addressRegion: 'DL',
         postalCode: '110019',
@@ -65,7 +65,7 @@ export function buildRootJsonLd() {
       url: siteUrl,
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${siteUrl}/store/${DEFAULT_STORE_SLUG}?q={search_term_string}`,
+        target: `${siteUrl}/shop?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
     },
@@ -74,7 +74,7 @@ export function buildRootJsonLd() {
 
 export function buildStoreJsonLd(store: Store, reviews: Review[]) {
   const siteUrl = getSiteUrl();
-  const storeUrl = buildAbsoluteUrl(`/store/${store.slug}`);
+  const shopUrl = buildAbsoluteUrl('/shop');
   const storeReviews = reviews.filter((r) => r.targetType === 'store');
   const avgRating =
     storeReviews.length > 0
@@ -88,7 +88,7 @@ export function buildStoreJsonLd(store: Store, reviews: Review[]) {
       '@context': 'https://schema.org',
       '@type': 'ComputerStore',
       name: store.name,
-      url: storeUrl,
+      url: siteUrl,
       image: buildAbsoluteUrl(store.bannerImage || DEFAULT_OG_IMAGE),
       description: store.tagline,
       telephone: store.phone,
@@ -98,11 +98,14 @@ export function buildStoreJsonLd(store: Store, reviews: Review[]) {
         '@type': 'PostalAddress',
         streetAddress: store.address,
         addressLocality: store.city,
+        addressRegion: 'DL',
+        postalCode: '110019',
         addressCountry: 'IN',
       },
-      areaServed: store.deliveryAreas.some((a) => /pan-india/i.test(a))
-        ? { '@type': 'Country', name: 'India' }
-        : store.city,
+      areaServed: {
+        '@type': 'Country',
+        name: 'India',
+      },
       ...(avgRating
         ? {
             aggregateRating: {
@@ -118,7 +121,7 @@ export function buildStoreJsonLd(store: Store, reviews: Review[]) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'GamingPcWala', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: store.name, item: storeUrl },
+        { '@type': 'ListItem', position: 2, name: 'Shop Components', item: shopUrl },
       ],
     },
   ];
@@ -132,9 +135,11 @@ export function buildProductJsonLd(params: {
 }) {
   const { store, part, prebuilt, reviews } = params;
   const siteUrl = getSiteUrl();
-  const storeUrl = buildAbsoluteUrl(`/store/${store.slug}`);
+  const sectionUrl = buildAbsoluteUrl(prebuilt ? '/prebuilts' : '/shop');
   const id = part ? part.part.id : prebuilt!.id;
-  const productUrl = buildAbsoluteUrl(`/store/${store.slug}/product/${id}`);
+  const productUrl = buildAbsoluteUrl(
+    prebuilt ? `/product/${id}?type=prebuilt` : `/product/${id}`
+  );
   const name = part ? part.part.name : prebuilt!.name;
   const description = part ? part.part.description : prebuilt!.description;
   const image = buildAbsoluteUrl(
@@ -189,7 +194,12 @@ export function buildProductJsonLd(params: {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'GamingPcWala', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: store.name, item: storeUrl },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: prebuilt ? 'Prebuilt PCs' : 'Shop Components',
+          item: sectionUrl,
+        },
         { '@type': 'ListItem', position: 3, name, item: productUrl },
       ],
     },

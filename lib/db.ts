@@ -63,16 +63,21 @@ export function resetSeedDb(): DatabaseSchema {
   return seeded;
 }
 
-// Store-scoped multi-tenant repository helpers
+// Single-brand GamingPcWala store repository helpers
+export function getPrimaryStore() {
+  const db = readDb();
+  return db.stores.find((s) => s.slug === 'gamingpcwala') || db.stores[0];
+}
+
 export function getStoreBySlug(slug: string) {
   const db = readDb();
   const normalized = slug === 'apex-silicon' ? 'gamingpcwala' : slug;
-  return db.stores.find((s) => s.slug === normalized) || null;
+  return db.stores.find((s) => s.slug === normalized) || db.stores[0] || null;
 }
 
 export function getStoreById(storeId: string) {
   const db = readDb();
-  return db.stores.find((s) => s.id === storeId) || null;
+  return db.stores.find((s) => s.id === storeId) || db.stores[0] || null;
 }
 
 export function getStoreInventoryJoined(

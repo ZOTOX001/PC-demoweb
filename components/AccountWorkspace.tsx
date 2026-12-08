@@ -3,14 +3,16 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Calendar, Copy, LogOut, MapPin, Package, Plus, Trash2, Wrench } from 'lucide-react';
+import { Calendar, Copy, LogOut, MapPin, Package, Plus, Trash2, Truck, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
+import { SiteFooter } from '@/components/SiteFooter';
 import { Button, Input } from '@/components/ui/primitives';
 import { formatDateIN, formatINR } from '@/lib/format';
 import { authHeaders, useAuthStore, useBuilderStore } from '@/lib/store';
 import { Booking, Build, Order, Store } from '@/lib/types';
 
 export function AccountWorkspace({ stores }: { stores: Store[] }) {
+  const primaryStore = stores.find((s) => s.slug === 'gamingpcwala') || stores[0];
   const router = useRouter();
   const { user, token, openAuthModal, logout, updateUser } = useAuthStore();
   const { loadBuildPreset } = useBuilderStore();
@@ -113,43 +115,40 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
 
   if (!user) {
     return (
-      <main className="mx-auto max-w-xl px-4 py-20 text-center">
-        <h1 className="font-display text-2xl font-bold text-[#F1F3F5]">Customer Account</h1>
-        <p className="mt-2 text-sm text-[#9A9FA8]">
-          Sign in to track orders, manage saved PC builds, view store pickup bookings, and manage
-          addresses across GamingPcWala and partner storefronts.
-        </p>
-        <Button className="mt-6" onClick={() => openAuthModal('login')}>
-          Sign In to Your Account
-        </Button>
-      </main>
+      <div>
+        <main className="mx-auto max-w-xl px-4 py-20 text-center">
+          <h1 className="font-display text-2xl font-bold text-[#F1F3F5]">Customer Account</h1>
+          <p className="mt-2 text-sm text-[#9A9FA8]">
+            Sign in to track orders, manage saved PC builds, view delivery &amp; showroom bookings,
+            and manage shipping addresses at GamingPcWala.
+          </p>
+          <Button className="mt-6" onClick={() => openAuthModal('login')}>
+            Sign In to Your Account
+          </Button>
+        </main>
+        {primaryStore && <SiteFooter store={primaryStore} />}
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto max-w-[1260px] px-4 py-8 sm:px-6 lg:px-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#22252C] pb-5">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-[#F1F3F5]">{user.name}</h1>
-          <p className="mt-1 text-xs text-[#8E94A0]">
-            {user.email} · {user.phone} · Role: {user.role.replace('_', ' ')}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          {user.role === 'seller' && (
-            <Link href="/seller">
-              <Button variant="outline" size="sm">
-                Open Seller Studio
-              </Button>
-            </Link>
-          )}
-          {user.role === 'super_admin' && (
-            <Link href="/admin">
-              <Button variant="outline" size="sm">
-                Open Super Admin
-              </Button>
-            </Link>
-          )}
+    <div>
+      <main className="mx-auto max-w-[1260px] px-4 py-8 sm:px-6 lg:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#22252C] pb-5">
+          <div>
+            <h1 className="font-display text-2xl font-bold text-[#F1F3F5]">{user.name}</h1>
+            <p className="mt-1 text-xs text-[#8E94A0]">
+              {user.email} · {user.phone} · Role: {user.role === 'super_admin' || user.role === 'seller' ? 'Store Admin' : 'Customer'}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {(user.role === 'seller' || user.role === 'super_admin') && (
+              <Link href="/admin">
+                <Button variant="outline" size="sm">
+                  Open Store Admin
+                </Button>
+              </Link>
+            )}
           <Button
             variant="outline"
             size="sm"
@@ -308,7 +307,7 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
                           variant="primary"
                           onClick={() => {
                             loadBuildPreset(slug, b.parts, b.assemblyRequested);
-                            router.push(`/store/${slug}/builder`);
+                            router.push('/builder');
                           }}
                         >
                           Open in Builder
@@ -317,7 +316,7 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
                           size="sm"
                           variant="outline"
                           onClick={() => {
-                            const shareUrl = `${window.location.origin}/store/${slug}/builder?share=${b.shareToken}`;
+                            const shareUrl = `${window.location.origin}/builder?share=${b.shareToken}`;
                             navigator.clipboard?.writeText(shareUrl);
                             toast.success('Share link copied to clipboard');
                           }}
@@ -360,12 +359,24 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
                           <span className="font-mono font-semibold text-[#F1F3F5]">
                             {bk.bookingNumber}
                           </span>{' '}
-                          · {st?.name || bk.storeId} · Preferred Date:{' '}
+                          ·{' '}
+                          <span className="inline-flex items-center gap-1 text-[#D4D7DD]">
+                            <Truck className="h-3 w-3 text-[#EF4444]" />
+                            {bk.fulfilmentType === 'delivery'
+                              ? 'Insured Home Delivery'
+                              : 'Nehru Place Showroom Pickup'}
+                          </span>{' '}
+                          · Preferred Date:{' '}
                           <span className="font-mono text-[#D4D7DD]">{bk.preferredDate}</span>
                         </p>
                         <p className="mt-1 text-sm font-semibold text-[#F1F3F5]">
                           {bk.buildSummary}
                         </p>
+                        {bk.fulfilmentType === 'delivery' && bk.deliveryAddress && (
+                          <p className="mt-1 text-xs text-[#9A9FA8]">
+                            Delivery Address: {bk.deliveryAddress}
+                          </p>
+                        )}
                         {bk.notes && (
                           <p className="mt-1 text-xs text-[#9A9FA8]">Notes: {bk.notes}</p>
                         )}
@@ -424,15 +435,14 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
                       <li>No items wishlisted yet.</li>
                     ) : (
                       user.wishlist.map((key) => {
-                        const [sId, , itemId] = key.split(':');
-                        const st = storeById.get(sId);
+                        const [, , itemId] = key.split(':');
                         return (
                           <li key={key}>
                             <Link
-                              href={`/store/${st?.slug || 'gamingpcwala'}/product/${itemId}`}
+                              href={`/product/${itemId}`}
                               className="text-[#EF4444] hover:underline"
                             >
-                              {itemId} · {st?.name || sId}
+                              View saved item ({itemId})
                             </Link>
                           </li>
                         );
@@ -510,6 +520,8 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
           )}
         </div>
       )}
-    </main>
+      </main>
+      {primaryStore && <SiteFooter store={primaryStore} />}
+    </div>
   );
 }

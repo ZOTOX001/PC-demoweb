@@ -141,6 +141,8 @@ export interface Store {
   address: string;
   city: string;
   phone: string;
+  secondaryPhone?: string;
+  whatsappNumber?: string;
   email: string;
   gstNumber: string;
   ownerId: string;
@@ -315,6 +317,8 @@ export interface Booking {
   buildSummary: string;
   partIds: string[];
   estimatedTotal: number;
+  fulfilmentType?: 'delivery' | 'pickup';
+  deliveryAddress?: string;
   preferredDate: string;
   notes: string;
   status: BookingStatus;

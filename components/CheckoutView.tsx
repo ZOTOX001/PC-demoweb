@@ -2,13 +2,22 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { CheckCircle2, CreditCard, MapPin, ShieldCheck, Store as StoreIcon } from 'lucide-react';
+import {
+  CheckCircle2,
+  CreditCard,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Store as StoreIcon,
+  Truck,
+} from 'lucide-react';
 import { toast } from 'sonner';
-import { StoreSubnav } from '@/components/StoreSubnav';
+import { SiteFooter } from '@/components/SiteFooter';
 import { Button, Dialog, DialogContent, Input } from '@/components/ui/primitives';
 import { formatINR } from '@/lib/format';
 import { authHeaders, useAuthStore, useCartStore } from '@/lib/store';
 import { Order, Store } from '@/lib/types';
+import { buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 
 export function CheckoutView({ store }: { store: Store }) {
   const { user, openAuthModal } = useAuthStore();
@@ -25,7 +34,7 @@ export function CheckoutView({ store }: { store: Store }) {
   const [customerName, setCustomerName] = useState(user?.name || '');
   const [customerEmail, setCustomerEmail] = useState(user?.email || '');
   const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
-  const [fulfilmentType, setFulfilmentType] = useState<'pickup' | 'delivery'>('pickup');
+  const [fulfilmentType, setFulfilmentType] = useState<'pickup' | 'delivery'>('delivery');
   const [paymentMethod, setPaymentMethod] = useState<'razorpay' | 'pay_at_store'>(
     store.paymentOptions.razorpay ? 'razorpay' : 'pay_at_store'
   );
@@ -121,8 +130,6 @@ export function CheckoutView({ store }: { store: Store }) {
 
   return (
     <div>
-      <StoreSubnav store={store} />
-
       <main className="mx-auto max-w-[1220px] px-4 py-8 sm:px-6 lg:px-10">
         {confirmedOrder ? (
           <div className="mx-auto max-w-2xl rounded-xl border border-[#22252C] bg-[#131417] p-8">
@@ -145,7 +152,7 @@ export function CheckoutView({ store }: { store: Store }) {
                 <span className="font-medium text-[#F1F3F5]">
                   {confirmedOrder.paymentMethod === 'razorpay'
                     ? `Razorpay Paid (${confirmedOrder.razorpayPaymentId})`
-                    : 'Pay at Store / Cash on Pickup'}
+                    : 'Pay on Delivery / Pay at Showroom'}
                 </span>
               </div>
               <div className="flex justify-between">
@@ -160,24 +167,40 @@ export function CheckoutView({ store }: { store: Store }) {
               <Link href="/account">
                 <Button variant="primary">Track Order in My Account</Button>
               </Link>
-              <Link href={`/store/${store.slug}`}>
-                <Button variant="outline">Return to {store.name}</Button>
+              <Link href="/shop">
+                <Button variant="outline">Continue Shopping</Button>
               </Link>
+              <a
+                href={buildWhatsAppUrl(
+                  `Hi GamingPcWala, I placed order ${confirmedOrder.orderNumber} (${formatINR(confirmedOrder.totalAmount)}). Please confirm dispatch updates.`,
+                  store
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#262930] bg-[#101114] px-4 text-xs font-medium text-[#F1F3F5] hover:bg-[#1A1C21]"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                Track via WhatsApp
+              </a>
             </div>
           </div>
         ) : storeItems.length === 0 ? (
           <div className="rounded-xl border border-[#22252C] bg-[#131417] py-16 text-center">
             <p className="text-base font-semibold text-[#F1F3F5]">
-              No items from {store.name} in your cart
+              Your GamingPcWala bag is empty
             </p>
             <p className="mt-1 text-sm text-[#8E94A0]">
-              Add parts, a readymade PC, or a custom build to proceed with checkout.
+              Add parts, a signature prebuilt PC, or a custom build for pan-India home delivery or
+              Nehru Place showroom pickup.
             </p>
-            <div className="mt-5 flex justify-center gap-3">
-              <Link href={`/store/${store.slug}`}>
-                <Button variant="dark">Browse Catalog</Button>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link href="/shop">
+                <Button variant="dark">Shop Components</Button>
               </Link>
-              <Link href={`/store/${store.slug}/builder`}>
+              <Link href="/prebuilts">
+                <Button variant="outline">Explore Prebuilt PCs</Button>
+              </Link>
+              <Link href="/builder">
                 <Button variant="outline">Open PC Builder</Button>
               </Link>
             </div>
@@ -244,6 +267,26 @@ export function CheckoutView({ store }: { store: Store }) {
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <button
                     type="button"
+                    onClick={() => setFulfilmentType('delivery')}
+                    className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
+                      fulfilmentType === 'delivery'
+                        ? 'border-[#C81E2B] bg-[#C81E2B]/10'
+                        : 'border-[#22252C] bg-[#101114] hover:border-[#343844]'
+                    }`}
+                  >
+                    <Truck className="mt-0.5 h-4 w-4 text-[#EF4444] shrink-0" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#F1F3F5]">
+                        Pan-India Insured Home Delivery
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#9A9FA8]">
+                        Instapak foam-protected transit · {store.deliveryAreas.slice(0, 2).join(', ')}
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => setFulfilmentType('pickup')}
                     className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                       fulfilmentType === 'pickup'
@@ -253,27 +296,11 @@ export function CheckoutView({ store }: { store: Store }) {
                   >
                     <StoreIcon className="mt-0.5 h-4 w-4 text-[#EF4444] shrink-0" />
                     <div>
-                      <p className="text-sm font-semibold text-[#F1F3F5]">Store Pickup</p>
-                      <p className="mt-0.5 text-xs text-[#9A9FA8]">
-                        Collect directly from {store.city} · Free
+                      <p className="text-sm font-semibold text-[#F1F3F5]">
+                        Nehru Place Showroom Pickup
                       </p>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setFulfilmentType('delivery')}
-                    className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
-                      fulfilmentType === 'delivery'
-                        ? 'border-[#C81E2B] bg-[#C81E2B]/10'
-                        : 'border-[#22252C] bg-[#101114] hover:border-[#343844]'
-                    }`}
-                  >
-                    <MapPin className="mt-0.5 h-4 w-4 text-[#EF4444] shrink-0" />
-                    <div>
-                      <p className="text-sm font-semibold text-[#F1F3F5]">Insured Delivery</p>
                       <p className="mt-0.5 text-xs text-[#9A9FA8]">
-                        Foam-protected transit · {store.deliveryAreas.slice(0, 2).join(', ')}
+                        Collect directly from Kusal Bazar, {store.city} · Free
                       </p>
                     </div>
                   </button>
@@ -361,10 +388,10 @@ export function CheckoutView({ store }: { store: Store }) {
                       <ShieldCheck className="mt-0.5 h-4 w-4 text-emerald-400 shrink-0" />
                       <div>
                         <p className="text-sm font-semibold text-[#F1F3F5]">
-                          Pay at Store / Cash on Pickup
+                          Pay on Delivery / Pay at Showroom
                         </p>
                         <p className="mt-0.5 text-xs text-[#9A9FA8]">
-                          Reserve parts now, pay on inspection
+                          Reserve parts now, settle on dispatch confirmation or showroom pickup
                         </p>
                       </div>
                     </button>
@@ -421,8 +448,33 @@ export function CheckoutView({ store }: { store: Store }) {
                     ? 'Processing...'
                     : paymentMethod === 'razorpay'
                       ? `Pay ${formatINR(totalAmount)} with Razorpay`
-                      : `Confirm Order (${formatINR(totalAmount)} at Store)`}
+                      : `Confirm Order (${formatINR(totalAmount)})`}
                 </Button>
+
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#22252C] pt-4 text-xs text-[#9A9FA8]">
+                  <span>Need a custom GST quote?</span>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Hi GamingPcWala, I'm checking out ${storeItems.map((i) => `${i.name} x${i.quantity}`).join(', ')} (${formatINR(totalAmount)}). Can you assist?`,
+                        store
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#F1F3F5] hover:text-[#EF4444]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                      WhatsApp
+                    </a>
+                    <a
+                      href={getPhoneHref(store.phone)}
+                      className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[#F1F3F5]"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#EF4444]" />
+                      Call
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </form>
@@ -475,6 +527,8 @@ export function CheckoutView({ store }: { store: Store }) {
           </DialogContent>
         </Dialog>
       </main>
+
+      <SiteFooter store={store} />
     </div>
   );
 }

@@ -2,9 +2,17 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Scale, ShoppingBag, User as UserIcon } from 'lucide-react';
+import { Scale, Shield, ShoppingBag, User as UserIcon } from 'lucide-react';
 import { Button } from '@/components/ui/primitives';
 import { useAuthStore, useCartStore, useCompareStore } from '@/lib/store';
+
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/shop', label: 'Shop' },
+  { href: '/prebuilts', label: 'Prebuilt PCs' },
+  { href: '/builder', label: 'PC Builder' },
+  { href: '/find-my-pc', label: 'Find My PC' },
+];
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -13,13 +21,16 @@ export function SiteHeader() {
   const { entries, setOpen: setCompareOpen } = useCompareStore();
 
   const totalCartItems = items.reduce((sum, i) => sum + i.quantity, 0);
+  const isAdmin = user?.role === 'super_admin' || user?.role === 'seller';
 
-  const storeMatch = pathname?.match(/^\/store\/([^/]+)/);
-  const activeSlug = storeMatch ? storeMatch[1] : 'gamingpcwala';
+  function isActive(href: string) {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname?.startsWith(`${href}/`);
+  }
 
   return (
-    <header className="no-print sticky top-0 z-40 h-16 border-b border-[#22252C] bg-[#0B0B0D]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-40 border-b border-[#22252C] bg-[#0B0B0D]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-element brand wordmark */}
         <Link
           href="/"
@@ -28,84 +39,24 @@ export function SiteHeader() {
           GamingPcWala
         </Link>
 
-        {/* Zone 2: 4–5 clean single-line text links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9A9FA8]">
-          <Link
-            href="/store/gamingpcwala"
-            className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-              pathname === '/store/gamingpcwala'
-                ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
-                : ''
-            }`}
-          >
-            Flagship
-          </Link>
-          <Link
-            href="/"
-            className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-              pathname === '/'
-                ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
-                : ''
-            }`}
-          >
-            Stores
-          </Link>
-          <Link
-            href={`/store/${activeSlug}/builder`}
-            className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-              pathname?.includes('/builder')
-                ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
-                : ''
-            }`}
-          >
-            PC Builder
-          </Link>
-          <Link
-            href={`/store/${activeSlug}/find-my-pc`}
-            className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-              pathname?.includes('/find-my-pc')
-                ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
-                : ''
-            }`}
-          >
-            Find My PC
-          </Link>
-          {user?.role === 'seller' && (
+        {/* Zone 2: Exact 5 single-line navigation links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9A9FA8]"
+        >
+          {NAV_LINKS.map((link) => (
             <Link
-              href="/seller"
+              key={link.href}
+              href={link.href}
               className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-                pathname?.startsWith('/seller')
+                isActive(link.href)
                   ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
                   : ''
               }`}
             >
-              Seller Desk
+              {link.label}
             </Link>
-          )}
-          {user?.role === 'super_admin' && (
-            <Link
-              href="/admin"
-              className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-                pathname?.startsWith('/admin')
-                  ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
-                  : ''
-              }`}
-            >
-              Admin
-            </Link>
-          )}
-          {user && (
-            <Link
-              href="/account"
-              className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#F1F3F5] ${
-                pathname?.startsWith('/account')
-                  ? 'text-[#F1F3F5] underline underline-offset-8 decoration-2 decoration-[#C81E2B]'
-                  : ''
-              }`}
-            >
-              Account
-            </Link>
-          )}
+          ))}
         </nav>
 
         {/* Zone 3: Compact utility triggers + 1 primary CTA */}
@@ -134,17 +85,17 @@ export function SiteHeader() {
 
           {user ? (
             <Link
-              href={
-                user.role === 'super_admin'
-                  ? '/admin'
-                  : user.role === 'seller'
-                    ? '/seller'
-                    : '/account'
-              }
+              href={isAdmin ? '/admin' : '/account'}
               className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#2F333C] bg-[#1A1C21] px-3.5 text-xs font-medium text-[#F1F3F5] hover:bg-[#23262E] transition-colors whitespace-nowrap shrink-0"
             >
-              <UserIcon className="h-3.5 w-3.5 text-[#D4D7DD]" />
-              <span className="max-w-[110px] truncate">{user.name.split(' ')[0]}</span>
+              {isAdmin ? (
+                <Shield className="h-3.5 w-3.5 text-[#EF4444]" />
+              ) : (
+                <UserIcon className="h-3.5 w-3.5 text-[#D4D7DD]" />
+              )}
+              <span className="max-w-[110px] truncate">
+                {isAdmin ? 'Store Admin' : user.name.split(' ')[0]}
+              </span>
             </Link>
           ) : (
             <Button size="sm" variant="primary" onClick={() => openAuthModal('login')}>
@@ -153,6 +104,24 @@ export function SiteHeader() {
           )}
         </div>
       </div>
+
+      {/* Mobile horizontal navigation strip */}
+      <nav
+        aria-label="Mobile navigation"
+        className="flex md:hidden items-center gap-5 overflow-x-auto border-t border-[#1C1F26] px-4 py-2.5 text-xs font-medium text-[#9A9FA8]"
+      >
+        {NAV_LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={`whitespace-nowrap shrink-0 transition-colors ${
+              isActive(link.href) ? 'text-[#F1F3F5] font-semibold' : 'hover:text-[#F1F3F5]'
+            }`}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

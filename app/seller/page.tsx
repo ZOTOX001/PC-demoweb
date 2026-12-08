@@ -1,5 +1,5 @@
-import { SellerDashboard } from '@/components/SellerDashboard';
+import { redirect } from 'next/navigation';
 
 export default function SellerPage() {
-  return <SellerDashboard />;
+  redirect('/admin');
 }

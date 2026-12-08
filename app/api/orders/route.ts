@@ -15,11 +15,11 @@ export async function GET(req: NextRequest) {
   const scope = req.nextUrl.searchParams.get('scope');
   const db = readDb();
 
-  if (scope === 'seller') {
-    if (session.role !== 'seller' || !session.storeId) {
-      return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  if (scope === 'seller' || scope === 'admin') {
+    if (session.role !== 'seller' && session.role !== 'super_admin') {
+      return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
     }
-    return NextResponse.json({ orders: getStoreOrders(session.storeId) });
+    return NextResponse.json({ orders: getStoreOrders(session.storeId || 'store-gamingpcwala') });
   }
 
   const customerOrders = db.orders
@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
 
     const isRazorpay = input.paymentMethod === 'razorpay';
     const now = new Date().toISOString();
-    const orderNumber = `PCF-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderNumber = `GPW-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const newOrder: Order = {
       id: `ord-${crypto.randomUUID().slice(0, 8)}`,

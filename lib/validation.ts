@@ -171,6 +171,8 @@ export const storeSettingsSchema = z.object({
   address: z.string().trim().min(5).max(250),
   city: z.string().trim().min(2).max(60),
   phone: z.string().trim().min(8).max(24),
+  secondaryPhone: z.string().trim().max(24).optional(),
+  whatsappNumber: z.string().trim().max(24).optional(),
   email: z.string().trim().email(),
   gstNumber: z.string().trim().min(5).max(30),
   assemblyFee: z.coerce.number().int().min(0).max(25000),
@@ -249,6 +251,8 @@ export const createBookingSchema = z.object({
   buildSummary: z.string().trim().min(4).max(300),
   partIds: z.array(z.string()).default([]),
   estimatedTotal: z.coerce.number().int().min(0),
+  fulfilmentType: z.enum(['delivery', 'pickup']).default('delivery'),
+  deliveryAddress: z.string().trim().max(300).optional(),
   preferredDate: z.string().trim().min(6).max(30),
   notes: z.string().trim().max(500).default(''),
 });

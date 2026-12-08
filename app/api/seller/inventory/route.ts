@@ -1,13 +1,18 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/auth';
-import { mutateDb, readDb } from '@/lib/db';
+import { getPrimaryStore, mutateDb, readDb } from '@/lib/db';
 import { inventoryUpsertSchema } from '@/lib/validation';
 
+function resolveAdminStoreId(session: ReturnType<typeof getSessionFromRequest>): string | null {
+  if (!session || (session.role !== 'seller' && session.role !== 'super_admin')) return null;
+  return session.storeId || getPrimaryStore()?.id || null;
+}
+
 export async function POST(req: NextRequest) {
-  const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  const storeId = resolveAdminStoreId(getSessionFromRequest(req));
+  if (!storeId) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
 
   try {
@@ -24,13 +29,13 @@ export async function POST(req: NextRequest) {
     const db = readDb();
     const partExists = db.parts.some((p) => p.id === input.partId);
     if (!partExists) {
-      return NextResponse.json({ error: 'Part not found in global catalog' }, { status: 404 });
+      return NextResponse.json({ error: 'Part not found in catalog' }, { status: 404 });
     }
 
     const now = new Date().toISOString();
     const record = mutateDb((draft) => {
       const existing = draft.inventory.find(
-        (i) => i.storeId === session.storeId && i.partId === input.partId
+        (i) => i.storeId === storeId && i.partId === input.partId
       );
       if (existing) {
         existing.price = input.price;
@@ -44,7 +49,7 @@ export async function POST(req: NextRequest) {
 
       const created = {
         id: `inv-${crypto.randomUUID().slice(0, 8)}`,
-        storeId: session.storeId!,
+        storeId,
         partId: input.partId,
         price: input.price,
         stockQty: input.stockQty,
@@ -64,9 +69,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const session = getSessionFromRequest(req);
-  if (!session || session.role !== 'seller' || !session.storeId) {
-    return NextResponse.json({ error: 'Seller access required' }, { status: 403 });
+  const storeId = resolveAdminStoreId(getSessionFromRequest(req));
+  if (!storeId) {
+    return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
 
   const inventoryId = req.nextUrl.searchParams.get('id');
@@ -76,7 +81,7 @@ export async function DELETE(req: NextRequest) {
 
   const ok = mutateDb((draft) => {
     const idx = draft.inventory.findIndex(
-      (i) => i.id === inventoryId && i.storeId === session.storeId
+      (i) => i.id === inventoryId && i.storeId === storeId
     );
     if (idx === -1) return false;
     draft.inventory.splice(idx, 1);

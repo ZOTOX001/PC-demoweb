@@ -4,9 +4,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, CheckCircle2, Heart, Scale, ShieldCheck, Wrench } from 'lucide-react';
+import {
+  ArrowLeft,
+  Calendar,
+  CheckCircle2,
+  Heart,
+  MessageCircle,
+  Phone,
+  Scale,
+  ShieldCheck,
+  Truck,
+  Wrench,
+} from 'lucide-react';
 import { toast } from 'sonner';
-import { StoreSubnav } from '@/components/StoreSubnav';
+import { DirectBookingDialog } from '@/components/DirectBookingDialog';
+import { SiteFooter } from '@/components/SiteFooter';
 import { Button, Select, Textarea } from '@/components/ui/primitives';
 import { CATEGORY_LABELS, CATEGORY_SHORT_LABELS, formatDateIN, formatINR } from '@/lib/format';
 import {
@@ -19,6 +31,7 @@ import {
   useCompareStore,
 } from '@/lib/store';
 import { BuilderSlotCategory, Part, PrebuiltPC, Review, Store, StorePartItem } from '@/lib/types';
+import { buildProductQuoteMessage, buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 
 export function ProductDetailView({
   store,
@@ -33,6 +46,7 @@ export function ProductDetailView({
 }) {
   const router = useRouter();
   const [qty, setQty] = useState(1);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
@@ -56,6 +70,16 @@ export function ProductDetailView({
   const wishKey = `${store.id}:${isPrebuilt ? 'prebuilt' : 'part'}:${targetId}`;
   const isWishlisted = user?.wishlist.includes(wishKey);
 
+  const waQuoteHref = buildWhatsAppUrl(
+    buildProductQuoteMessage({
+      title,
+      price,
+      sku: partItem?.inventory.sku,
+      isPrebuilt,
+    }),
+    store
+  );
+
   function handleAddToCart() {
     addItem({
       storeId: store.id,
@@ -70,7 +94,7 @@ export function ProductDetailView({
       sku: partItem?.inventory.sku,
     });
     setCartOpen(true);
-    toast.success(`Added ${title} to cart`);
+    toast.success(`Added ${title} to bag`);
   }
 
   function handleLoadInBuilder() {
@@ -90,7 +114,7 @@ export function ProductDetailView({
         else if (p.category !== 'peripheral') sel[p.category] = p.id;
       }
       loadBuildPreset(store.slug, sel, true);
-      router.push(`/store/${store.slug}/builder`);
+      router.push('/builder');
       return;
     }
 
@@ -98,7 +122,7 @@ export function ProductDetailView({
       const cat = partItem.part.category as BuilderSlotCategory;
       if (cat === 'storage') addStorage(store.slug, partItem.part.id);
       else setSlot(store.slug, cat, partItem.part.id);
-      router.push(`/store/${store.slug}/builder`);
+      router.push('/builder');
     }
   }
 
@@ -115,7 +139,9 @@ export function ProductDetailView({
     const data = await res.json();
     if (res.ok && data.user) {
       updateUser(data.user);
-      toast.success(data.user.wishlist.includes(wishKey) ? 'Saved to wishlist' : 'Removed from wishlist');
+      toast.success(
+        data.user.wishlist.includes(wishKey) ? 'Saved to wishlist' : 'Removed from wishlist'
+      );
     }
   }
 
@@ -152,15 +178,14 @@ export function ProductDetailView({
   }
 
   return (
-    <div>
-      <StoreSubnav store={store} />
-      <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
+    <>
+      <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         <Link
-          href={`/store/${store.slug}`}
+          href={isPrebuilt ? '/prebuilts' : '/shop'}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9A9FA8] hover:text-[#F1F3F5] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to {store.name}
+          Back to {isPrebuilt ? 'Prebuilt PCs' : 'Shop Components'}
         </Link>
 
         {/* Contiguous Purchase Module */}
@@ -182,7 +207,7 @@ export function ProductDetailView({
             <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6 sm:p-8">
               <p className="font-mono text-xs text-[#8E94A0]">
                 {prebuilt
-                  ? `Readymade PC · ${prebuilt.useCaseTags.join(' / ')}`
+                  ? `Signature Prebuilt PC · ${prebuilt.useCaseTags.join(' / ')}`
                   : `${partItem!.part.brand} · ${CATEGORY_LABELS[partItem!.part.category]} · SKU ${partItem!.inventory.sku}`}
               </p>
 
@@ -208,17 +233,20 @@ export function ProductDetailView({
                 </span>
               </div>
 
-              <div className="mt-5 space-y-2 text-xs text-[#9A9FA8]">
+              <div className="mt-5 space-y-2.5 text-xs text-[#9A9FA8]">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#EF4444]" />
-                  <span className="text-[#D4D7DD]">{warranty}</span>
+                  <Truck className="h-4 w-4 text-[#EF4444] shrink-0" />
+                  <span className="text-[#D4D7DD]">
+                    Insured Pan-India Home Delivery · Delhi NCR Same-Day Dispatch
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  <span>
-                    Sold & fulfilled directly by {store.name} ({store.city}) · Store Pickup or
-                    Insured Delivery
-                  </span>
+                  <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                  <span>{warranty} · Official GST Tax Invoice</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#8E94A0] shrink-0" />
+                  <span>Or collect at {store.address}</span>
                 </div>
               </div>
 
@@ -243,24 +271,55 @@ export function ProductDetailView({
                   disabled={stock <= 0}
                   onClick={handleAddToCart}
                 >
-                  Add to Cart
+                  Add to Bag
                 </Button>
 
-                {(!partItem || partItem.part.category !== 'peripheral') && (
-                  <Button size="lg" variant="outline" onClick={handleLoadInBuilder}>
-                    <Wrench className="h-4 w-4" />
-                    {prebuilt ? 'Customize in Builder' : 'Build PC with This'}
-                  </Button>
-                )}
+                <Button
+                  size="lg"
+                  variant="dark"
+                  disabled={stock <= 0}
+                  onClick={() => setBookingOpen(true)}
+                >
+                  <Calendar className="h-4 w-4" />
+                  Book Delivery
+                </Button>
               </div>
 
-              <div className="mt-4 flex items-center gap-4 pt-2 text-xs font-medium text-[#9A9FA8]">
+              {/* Direct Conversion Row: Builder + WhatsApp Quote + Call */}
+              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {(!partItem || partItem.part.category !== 'peripheral') && (
+                  <Button size="sm" variant="outline" onClick={handleLoadInBuilder}>
+                    <Wrench className="h-3.5 w-3.5" />
+                    {prebuilt ? 'Customize' : 'Build with This'}
+                  </Button>
+                )}
+                <a
+                  href={waQuoteHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#F1F3F5] hover:border-[#C81E2B] transition-colors"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#EF4444]" />
+                  WhatsApp Quote
+                </a>
+                <a
+                  href={getPhoneHref(store.phone)}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[#F1F3F5] transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#8E94A0]" />
+                  Call Showroom
+                </a>
+              </div>
+
+              <div className="mt-4 flex items-center gap-5 border-t border-[#22252C] pt-4 text-xs font-medium text-[#9A9FA8]">
                 <button
                   type="button"
                   onClick={handleWishlist}
                   className="inline-flex items-center gap-1.5 hover:text-[#F1F3F5] cursor-pointer transition-colors"
                 >
-                  <Heart className={`h-3.5 w-3.5 ${isWishlisted ? 'fill-[#EF4444] text-[#EF4444]' : ''}`} />
+                  <Heart
+                    className={`h-3.5 w-3.5 ${isWishlisted ? 'fill-[#EF4444] text-[#EF4444]' : ''}`}
+                  />
                   {isWishlisted ? 'In Wishlist' : 'Add to Wishlist'}
                 </button>
                 <button
@@ -300,7 +359,7 @@ export function ProductDetailView({
                         </td>
                         <td className="px-4 py-3 font-medium text-[#F1F3F5]">
                           <Link
-                            href={`/store/${store.slug}/product/${p.id}`}
+                            href={`/product/${p.id}`}
                             className="hover:text-[#EF4444] hover:underline"
                           >
                             {p.name}
@@ -392,7 +451,20 @@ export function ProductDetailView({
             </div>
           </div>
         </section>
+
+        <DirectBookingDialog
+          open={bookingOpen}
+          onOpenChange={setBookingOpen}
+          store={store}
+          itemTitle={title}
+          buildSummary={`${title}${qty > 1 ? ` × ${qty}` : ''}`}
+          partIds={prebuilt ? prebuilt.partIds : [partItem!.part.id]}
+          estimatedTotal={price * qty}
+          prebuiltId={prebuilt?.id}
+        />
       </main>
-    </div>
+
+      <SiteFooter store={store} />
+    </>
   );
 }
