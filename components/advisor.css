@@ -1,0 +1,522 @@
+﻿.advisor {
+  width: min(calc(100% - 96px), 1296px);
+  margin: 40px auto 80px;
+  color: var(--text);
+  font-size: 16px;
+}
+.advisor svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.advisor :is(h1, h2, h3, legend, .advisor-extra > label) {
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.advisor h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: -0.05em;
+  scroll-margin: 100px;
+}
+.advisor :is(h2, legend, .advisor-extra > label) {
+  font-size: 23px;
+}
+.advisor p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.advisor-heading,
+.advisor-result header,
+.advisor-contact,
+.advisor-summary dl div,
+.advisor-chat form > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.advisor-heading {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.advisor-tabs {
+  display: flex;
+  background: var(--rail);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 12px;
+  flex: none;
+}
+.advisor-tabs button,
+.advisor-uses label,
+.advisor-budgets button,
+.advisor-budgets label,
+.advisor-examples button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+.advisor-tabs button {
+  color: var(--muted);
+}
+.advisor-tabs button:is([aria-pressed='true'], :hover) {
+  background: #303032;
+  color: var(--text);
+}
+.advisor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(352px, 33%);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.advisor fieldset,
+.advisor-layout > * {
+  min-width: 0;
+}
+.advisor-questions > fieldset {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.advisor-uses,
+.advisor-budgets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.advisor-uses label,
+.advisor-budgets button,
+.advisor-budgets label,
+.advisor-examples button {
+  border: 1px solid #404043;
+}
+.advisor-uses label {
+  min-height: 48px;
+  gap: 12px;
+  position: relative;
+}
+.advisor-uses label svg {
+  color: var(--muted);
+}
+.advisor-uses label:has(:checked),
+.advisor-budgets button[aria-pressed='true'] {
+  background: #272729;
+  border-color: #dedede;
+}
+.advisor-uses label:has(:checked) svg {
+  color: var(--text);
+}
+.advisor-uses label:has(:checked) svg:last-child {
+  color: var(--accent);
+}
+.advisor-uses label:has(:focus-visible),
+.advisor-budgets label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.advisor-budgets label {
+  cursor: text;
+  font-size: 18px;
+  background: var(--rail);
+}
+.advisor-budgets input {
+  width: 92px;
+  background: transparent;
+  outline: none;
+  appearance: textfield;
+}
+.advisor-budgets input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.advisor-budgets button {
+  padding-inline: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.advisor-uses label:hover,
+.advisor-budgets button:hover,
+.advisor-examples button:hover {
+  border-color: #aaa;
+  background: var(--surface);
+}
+.advisor-extra small,
+.advisor-parts small,
+.advisor small {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.advisor-extra small {
+  margin-left: 8px;
+}
+.advisor-extra > input,
+.advisor-options select,
+.advisor-chat textarea {
+  background: var(--rail);
+  border-color: #404043;
+  font-size: 16px;
+  margin-top: 12px;
+  min-height: 48px;
+}
+.advisor summary {
+  cursor: pointer;
+}
+.advisor-extra summary,
+.fit-label,
+.advisor-bottom a,
+.advisor-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  min-height: 44px;
+}
+.advisor-extra summary {
+  margin-top: 12px;
+}
+.advisor-extra summary::-webkit-details-marker {
+  display: none;
+}
+.advisor-extra details[open] summary svg {
+  transform: rotate(180deg);
+}
+.advisor-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 16px 0;
+  align-items: center;
+  font-size: 15px;
+}
+.advisor-options input {
+  accent-color: var(--accent);
+}
+.advisor-summary {
+  position: sticky;
+  top: 96px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.advisor-photo {
+  position: relative;
+  height: clamp(180px, 15vw, 232px);
+}
+.advisor-photo img {
+  object-fit: cover;
+  object-position: right center;
+}
+.advisor-summary > div:last-child {
+  padding: 24px;
+}
+.advisor-summary dl {
+  display: grid;
+  gap: 12px;
+  padding: 20px 0 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #383838;
+}
+.advisor-summary :is(dt, p) {
+  font-size: 15px;
+  color: #b3b3b7;
+}
+.advisor-summary dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+  max-width: 62%;
+  font-weight: 500;
+}
+.advisor-summary button {
+  width: 100%;
+  margin-top: 20px;
+  min-height: 48px;
+  font-size: 15px;
+}
+.advisor-summary button + button {
+  margin-top: 8px;
+  border-color: #49494a;
+}
+.advisor-summary .advisor-source {
+  font-size: 14px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.advisor-bottom {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.advisor-bottom a {
+  margin-left: 8px;
+  color: var(--text);
+  vertical-align: middle;
+}
+.advisor a:hover,
+.advisor-result header button:hover,
+.advisor-chat button[type='button']:hover,
+.advisor summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.advisor-feedback {
+  scroll-margin-top: 96px;
+}
+.advisor-feedback:focus,
+.advisor h1:focus {
+  outline: none;
+}
+.advisor-feedback [role='alert'],
+.advisor #budget-note:not(:empty) {
+  display: block;
+  color: #ff998e;
+  margin-top: 16px;
+}
+.advisor-examples {
+  display: grid;
+  margin: 24px 0;
+  gap: 8px;
+}
+.advisor-examples button {
+  text-align: left;
+  justify-content: space-between;
+  min-height: 56px;
+}
+.advisor-chat textarea {
+  min-height: 112px;
+  margin: 24px 0 12px;
+}
+.advisor-chat button[type='submit'] {
+  margin-left: auto;
+  min-height: 44px;
+  padding-inline: 24px;
+}
+.advisor .chat-line {
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+.advisor .chat-line.user {
+  text-align: right;
+}
+.advisor .chat-line p {
+  white-space: pre-wrap;
+  margin-top: 4px;
+  color: var(--text);
+}
+.advisor-result header {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.advisor-result header button {
+  flex: none;
+  border: 1px solid #484849;
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+.advisor-build,
+.advisor-alternatives {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  margin-top: 24px;
+}
+.advisor-build h2 {
+  font-size: 32px;
+}
+.advisor-build h3 {
+  font-size: 40px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.advisor .fit-label {
+  min-height: 24px;
+}
+.advisor-parts {
+  margin-top: 24px;
+}
+.advisor-parts > div,
+.advisor-alternatives a {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.advisor-thumb {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+}
+.advisor-parts summary {
+  list-style: none;
+  font-weight: 500;
+}
+.advisor-parts summary small {
+  display: block;
+  margin-bottom: 4px;
+}
+.advisor-parts summary::after {
+  content: ' +';
+  color: var(--muted);
+}
+.advisor-parts details[open] summary::after {
+  content: ' −';
+}
+.advisor-parts span,
+.advisor-alternatives span {
+  font-variant-numeric: tabular-nums;
+}
+.advisor-alternatives a {
+  grid-template-columns: 1fr auto auto;
+}
+.advisor-summary details,
+.advisor-contact {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.advisor-contact a {
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .advisor {
+    width: calc(100% - 64px);
+  }
+  .advisor-heading {
+    align-items: start;
+  }
+  .advisor-layout {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) 336px;
+  }
+  .advisor-summary > div:last-child {
+    padding: 20px;
+  }
+}
+@media (max-width: 860px) {
+  .advisor {
+    width: calc(100% - 40px);
+    margin: 24px auto 48px;
+  }
+  .advisor-heading {
+    display: grid;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .advisor-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .advisor-tabs button {
+    flex: auto;
+  }
+  .advisor-photo {
+    display: none;
+  }
+  .advisor-summary {
+    position: static;
+  }
+  .advisor-questions > fieldset {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  .advisor :is(h2, legend, .advisor-extra > label) {
+    font-size: 20px;
+  }
+  .advisor-uses,
+  .advisor-budgets {
+    margin-top: 16px;
+  }
+  .advisor-bottom a {
+    margin-left: 0;
+  }
+}
+@media (max-width: 540px) {
+  .advisor {
+    width: calc(100% - 32px);
+  }
+  .advisor-uses,
+  .advisor-budgets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .advisor-uses label {
+    padding-inline: 8px;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .advisor-uses label:last-child {
+    grid-column: 1/-1;
+  }
+  .advisor-budgets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .advisor-budgets :is(button, label) {
+    padding: 4px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .advisor-budgets input {
+    width: 7ch;
+    font-size: 16px;
+  }
+  .advisor-options {
+    grid-template-columns: 1fr;
+  }
+  .advisor-extra summary small {
+    display: none;
+  }
+  .advisor-parts > div {
+    grid-template-columns: 40px 1fr auto;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .advisor-thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .advisor-parts small {
+    font-size: 12px;
+  }
+  .advisor-summary > div:last-child {
+    padding: 16px;
+  }
+  .advisor-tabs button,
+  .advisor-contact a {
+    font-size: 14px;
+    padding-inline: 4px;
+  }
+  .advisor-contact {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .advisor-result header {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 860px) {
+  .advisor-build .advisor-summary {
+    grid-row: 1;
+  }
+}

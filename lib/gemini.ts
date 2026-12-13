@@ -1,183 +1,91 @@
-import { GenerateContentParameters, GenerateContentResponse, GoogleGenAI, ThinkingLevel } from '@google/genai';
-
-export function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    throw new Error(
-      'GEMINI_API_KEY is not configured. Please check Settings > Secrets to attach a valid Gemini API key.'
-    );
-  }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-}
+﻿import { GoogleGenAI, type GenerateContentParameters } from '@google/genai';
 
 export const RECOMMENDATION_COUNT = 1;
+const defaultModel = 'gemini-3.1-flash-lite';
+class MissingKeyError extends Error {}
 
-export const GEMINI_MODEL = 'gemini-4-hydrogen';
-export const GEMINI_FALLBACK_MODELS = [
-  'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-3.1-flash-lite',
-] as const;
-
-export interface ParsedGeminiError {
-  status: number;
-  code?: string;
-  message: string;
-  retryable: boolean;
-}
-
-export function parseGeminiError(err: unknown): ParsedGeminiError {
-  const raw = err instanceof Error ? err.message : String(err ?? 'Unknown AI error');
-  let status = 500;
-  let code: string | undefined;
-  let message = raw;
-
-  // @google/genai often embeds JSON error bodies in err.message
-  const jsonStart = raw.indexOf('{');
-  if (jsonStart !== -1) {
-    try {
-      const parsed = JSON.parse(raw.slice(jsonStart)) as {
-        error?: { code?: number; message?: string; status?: string };
-      };
-      if (parsed.error) {
-        if (typeof parsed.error.code === 'number') status = parsed.error.code;
-        if (typeof parsed.error.status === 'string') code = parsed.error.status;
-        if (typeof parsed.error.message === 'string') message = parsed.error.message;
-      }
-    } catch {
-      // keep raw message
-    }
-  }
-
-  const upper = `${code ?? ''} ${raw}`.toUpperCase();
-  if (status === 503 || upper.includes('UNAVAILABLE') || upper.includes('HIGH DEMAND') || upper.includes('OVERLOADED')) {
+/** Convert SDK failures into messages safe to display to a shopper. */
+export function parseGeminiError(error: unknown) {
+  const raw = error instanceof Error ? error.message.toUpperCase() : '';
+  const status =
+    error && typeof error === 'object' && 'status' in error ? Number(error.status) : undefined;
+  if (error instanceof MissingKeyError) {
     return {
       status: 503,
-      code: 'UNAVAILABLE',
-      message: 'The free Gemini AI model is temporarily experiencing high demand. Please try again in a few seconds.',
-      retryable: true,
-    };
-  }
-  if (status === 429 || upper.includes('RESOURCE_EXHAUSTED')) {
-    return {
-      status: 429,
-      code: 'RESOURCE_EXHAUSTED',
-      message:
-        'Free Gemini API quota limit reached. Please wait a moment and try again.',
-      retryable: true,
-    };
-  }
-  if (status === 403 || upper.includes('PERMISSION_DENIED') || upper.includes('API_KEY_INVALID')) {
-    return {
-      status: 403,
-      code: 'API_KEY_ERROR',
-      message: 'Please check your Gemini API key in Settings > Secrets and try again.',
+      code: 'NOT_CONFIGURED',
+      message: 'The AI advisor hasn’t been set up for this store yet.',
       retryable: false,
     };
   }
-  if (status >= 500 || upper.includes('FETCH FAILED') || upper.includes('ECONNRESET') || upper.includes('TIMEOUT') || upper.includes('ABORT')) {
+  if (
+    status === 401 ||
+    status === 403 ||
+    /API_KEY_INVALID|API KEY NOT VALID|PERMISSION_DENIED/.test(raw)
+  ) {
     return {
       status: 503,
-      code: 'TRANSIENT_ERROR',
-      message: 'Temporary issue reaching the AI service. Please try again shortly.',
-      retryable: true,
+      code: 'API_KEY_ERROR',
+      message: 'The store needs to reconnect the AI advisor.',
+      retryable: false,
     };
   }
-
+  if (status === 429 || raw.includes('RESOURCE_EXHAUSTED')) {
+    return {
+      status: 429,
+      code: 'RESOURCE_EXHAUSTED',
+      message: 'The AI advisor has reached its usage limit. Please try later.',
+      retryable: false,
+    };
+  }
+  if (status === 404 || raw.includes('NOT_FOUND')) {
+    return {
+      status: 503,
+      code: 'MODEL_UNAVAILABLE',
+      message: 'The selected AI model is unavailable.',
+      retryable: false,
+    };
+  }
+  const retryable =
+    Boolean(status && status >= 500) || /FETCH FAILED|ECONNRESET|UNAVAILABLE/.test(raw);
   return {
-    status: status >= 400 && status < 600 ? status : 500,
-    code,
-    message,
-    retryable: false,
+    status: retryable ? 503 : 502,
+    code: retryable ? 'TRANSIENT_ERROR' : 'AI_ERROR',
+    message: 'The advisor couldn’t complete your request. Try again or build your PC manually.',
+    retryable,
   };
 }
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function configuredKey() {
+  const key = process.env.GEMINI_API_KEY?.trim();
+  return key && key !== 'MY_GEMINI_API_KEY' ? key : undefined;
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`Gemini request timeout after ${ms}ms`)), ms);
-    promise.then(
-      (val) => {
-        clearTimeout(timer);
-        resolve(val);
-      },
-      (err) => {
-        clearTimeout(timer);
-        reject(err);
-      }
-    );
+/** Only pass the configuration status to the browser. */
+export function isAdvisorConfigured() {
+  return Boolean(configuredKey());
+}
+
+/** Keep a single request in flight and retry only short-lived provider failures. */
+export async function generateContentWithRetry(params: Omit<GenerateContentParameters, 'model'>) {
+  const apiKey = configuredKey();
+  if (!apiKey) throw new MissingKeyError();
+  const client = new GoogleGenAI({ apiKey });
+  const model = process.env.GEMINI_MODEL?.trim() || defaultModel;
+  const signal = AbortSignal.timeout(25000);
+  const request = async () => ({
+    modelUsed: model,
+    response: await client.models.generateContent({
+      ...params,
+      model,
+      config: { ...params.config, abortSignal: signal },
+    }),
   });
-}
-
-export async function generateContentWithRetry(
-  params: Omit<GenerateContentParameters, 'model'>
-): Promise<{ response: GenerateContentResponse; modelUsed: string }> {
-  const ai = getGeminiClient();
-
-  const callModel = async (
-    model: string,
-    useLowThinking: boolean,
-    timeoutMs: number
-  ): Promise<{ response: GenerateContentResponse; modelUsed: string }> => {
-    const config = useLowThinking
-      ? {
-          ...params.config,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        }
-      : params.config;
-
-    const response = await withTimeout(
-      ai.models.generateContent({
-        ...params,
-        model,
-        config,
-      }),
-      timeoutMs
-    );
-    return { response, modelUsed: model };
-  };
-
-  // Wave 1: Race strictly free-tier Gemini Flash models in parallel so a 503 or stall
-  // on one model never adds serial delay or trips the 30s gateway timeout.
-  const wave1Start = Date.now();
   try {
-    return await Promise.any([
-      callModel(GEMINI_MODEL, true, 16000),
-      callModel(GEMINI_FALLBACK_MODELS[0], false, 16000),
-      callModel(GEMINI_FALLBACK_MODELS[1], true, 16000),
-    ]);
-  } catch (aggErr) {
-    const errors = aggErr instanceof AggregateError ? aggErr.errors : [aggErr];
-    const firstNonRetryable = errors.find((e) => !parseGeminiError(e).retryable);
-    if (firstNonRetryable) {
-      throw firstNonRetryable;
-    }
-
-    // Only attempt a brief second wave if wave 1 failed fast (e.g. quick 503 spike)
-    if (Date.now() - wave1Start < 8000) {
-      await sleep(500);
-      try {
-        return await Promise.any([
-          callModel(GEMINI_MODEL, true, 12000),
-          callModel(GEMINI_FALLBACK_MODELS[0], false, 12000),
-          callModel(GEMINI_FALLBACK_MODELS[2], false, 12000),
-        ]);
-      } catch (aggErr2) {
-        const errors2 = aggErr2 instanceof AggregateError ? aggErr2.errors : [aggErr2];
-        throw errors2[0] ?? errors[0];
-      }
-    }
-
-    throw errors[0];
+    return await request();
+  } catch (error) {
+    if (signal.aborted || !parseGeminiError(error).retryable) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    signal.throwIfAborted();
+    return request();
   }
 }

@@ -1,3 +1,4 @@
+import { isAdvisorConfigured } from '@/lib/gemini';
 import type { Metadata } from 'next';
 import { AiRecommenderWorkspace } from '@/components/AiRecommenderWorkspace';
 import { getPrimaryStore, readDb } from '@/lib/db';
@@ -24,5 +25,5 @@ export const metadata: Metadata = {
 export default function FindMyPcPage() {
   const db = readDb();
   const store = getPrimaryStore() || db.stores[0];
-  return <AiRecommenderWorkspace store={store} />;
+  return <AiRecommenderWorkspace store={store} configured={isAdvisorConfigured()} />;
 }
