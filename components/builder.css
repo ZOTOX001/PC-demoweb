@@ -1,0 +1,557 @@
+﻿.pc-builder {
+  width: min(calc(100% - 96px), 1296px);
+  margin: 40px auto 0;
+}
+.builder-heading,
+.part-name,
+.part-actions,
+.part-selected,
+.builder-progress,
+.quote-line,
+.ready-build,
+.reset-build,
+.picker-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.builder-heading,
+.quote-line,
+.picker-caption {
+  justify-content: space-between;
+}
+.builder-heading h1 {
+  font-size: clamp(36px, 3.4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.builder-heading p {
+  margin-top: 12px;
+  color: #bdbdc1;
+  font-size: 16px;
+}
+.reset-build,
+.picker-caption button,
+.part-name button,
+.part-selected button {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  flex: none;
+}
+.reset-build:hover,
+.picker-caption button:hover,
+.part-name button:hover,
+.part-selected button:hover {
+  color: white;
+}
+.builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(352px, 31%);
+  gap: 32px;
+  align-items: start;
+  margin-top: 32px;
+}
+.builder-layout aside,
+.builder-main {
+  min-width: 0;
+}
+.builder-layout aside {
+  position: sticky;
+  top: 84px;
+}
+.builder-progress {
+  padding-bottom: 16px;
+  gap: 16px;
+}
+.builder-progress h2,
+.builder-quote h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.builder-progress span {
+  margin-left: auto;
+  font-size: 14px;
+  color: #c8c8cc;
+}
+.pc-builder progress {
+  display: block;
+  border: none;
+  height: 6px;
+  background: #38383b;
+  border-radius: 4px;
+  overflow: hidden;
+  accent-color: var(--text);
+}
+.pc-builder progress::-webkit-progress-bar {
+  background: #38383b;
+}
+.pc-builder progress::-webkit-progress-value {
+  background: var(--text);
+}
+.pc-builder progress[data-over='true']::-webkit-progress-value {
+  background: var(--accent);
+}
+.builder-progress progress {
+  width: 112px;
+}
+.builder-parts {
+  border-block: 1px solid var(--line);
+}
+.builder-row,
+.picker-option {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+}
+.builder-row + .builder-row,
+.picker-option + .picker-option {
+  border-top: 1px solid var(--line);
+}
+.builder-row[data-active='true'] {
+  background: #1e1e20;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.part-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #262628;
+}
+.part-name {
+  flex-wrap: wrap;
+}
+.part-name span {
+  color: #ff938a;
+  font-size: 13px;
+}
+.part-name > svg,
+.ready-build {
+  color: #81d3ac;
+}
+.part-name button,
+.part-selected button {
+  padding: 4px;
+}
+.part-description h2,
+.part-description h3,
+.builder-next h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.part-description p,
+.builder-next p,
+.quote-note,
+.picker-caption {
+  font-size: 14px;
+  color: #b0b0b6;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.part-actions {
+  gap: 24px;
+  text-align: right;
+}
+.part-actions button {
+  width: 108px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.part-selected strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.part-selected {
+  font-size: 14px;
+  color: #c7c7cb;
+}
+.part-actions strong,
+.part-selected strong,
+.picker-price strong {
+  font-weight: 500;
+  font-size: 14px;
+  display: block;
+}
+.part-actions small,
+.picker-price small,
+.part-description small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.builder-main > section + section {
+  margin-top: 24px;
+}
+.builder-quote {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.quote-total {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 8px 0 20px;
+}
+.quote-total span {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.quote-line {
+  margin-top: 12px;
+  font-weight: 500;
+}
+.assembly {
+  cursor: pointer;
+  margin-top: 16px;
+}
+.assembly input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--text);
+}
+.assembly span {
+  margin-left: auto;
+}
+.quote-note {
+  font-size: 13px;
+}
+.budget,
+.builder-next,
+.ready-build {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.budget,
+.ready-build {
+  margin-top: 20px;
+}
+.budget label {
+  margin: 0;
+}
+.budget input {
+  width: 132px;
+  height: 36px;
+  text-align: right;
+  font-size: 15px;
+}
+.budget progress {
+  width: 100%;
+  margin: 16px 0 8px;
+}
+.budget p {
+  font-size: 13px;
+  color: #c8c8cc;
+}
+.builder-next p {
+  margin: 8px 0 16px;
+}
+.builder-next {
+  padding-bottom: 12px;
+}
+.builder-quote button {
+  font-weight: 500;
+}
+.quote-name {
+  padding-top: 12px;
+}
+.quote-name input {
+  margin-top: 8px;
+}
+.mobile-guide {
+  display: none;
+}
+.part-picker {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.part-picker > div:last-child {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.picker-controls {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 12px;
+}
+.picker-caption {
+  margin: 16px 0 12px;
+}
+.picker-caption button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #dcdce0;
+}
+.picker-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 56dvh;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+}
+.picker-option {
+  padding: 16px 8px 16px 0;
+}
+.picker-price {
+  text-align: right;
+}
+.picker-price button {
+  margin-top: 8px;
+  min-width: 96px;
+}
+.picker-price strong {
+  font-size: 16px;
+}
+.part-problem,
+.part-description .part-problem,
+.picker-price .part-problem,
+.budget .part-problem {
+  color: #ff978e;
+}
+@media (max-width: 1180px) {
+  .pc-builder {
+    width: calc(100% - 48px);
+  }
+  .builder-layout {
+    gap: 20px;
+  }
+  .builder-row {
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 16px 12px;
+  }
+  .part-actions {
+    gap: 12px;
+  }
+  .builder-quote {
+    padding: 20px;
+  }
+}
+@media (max-width: 1000px) {
+  .builder-layout {
+    grid-template-columns: 100%;
+  }
+  .builder-layout aside {
+    position: static;
+    grid-row: 2;
+  }
+  .mobile-guide {
+    display: flex;
+    position: sticky;
+    z-index: 10;
+    top: 64px;
+    background: #141415;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-guide a {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .mobile-guide span {
+    font-size: 12px;
+    color: var(--muted);
+    display: block;
+  }
+  .builder-progress {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .pc-builder {
+    width: calc(100% - 32px);
+    margin-top: 24px;
+  }
+  .builder-heading {
+    align-items: flex-start;
+    position: relative;
+  }
+  .builder-heading p {
+    font-size: 15px;
+  }
+  .reset-build {
+    position: absolute;
+    right: 0;
+    top: 12px;
+    font-size: 13px;
+  }
+  .builder-layout {
+    margin-top: 24px;
+  }
+  .builder-progress {
+    gap: 8px;
+  }
+  .builder-progress h2 {
+    font-size: 17px;
+  }
+  .builder-progress span {
+    font-size: 12px;
+  }
+  .builder-progress progress {
+    width: 52px;
+  }
+  .mobile-guide {
+    top: 60px;
+  }
+  .builder-row,
+  .picker-option {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 16px 8px;
+  }
+  .part-actions,
+  .picker-price {
+    display: flex;
+    grid-column: 2;
+    text-align: left;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .part-actions button,
+  .picker-price button {
+    width: auto;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .part-description h2,
+  .part-description h3 {
+    font-size: 15px;
+  }
+  .part-description p {
+    font-size: 13px;
+  }
+  .part-name {
+    gap: 4px;
+  }
+  .part-name span {
+    font-size: 12px;
+  }
+  .part-selected {
+    font-size: 13px;
+  }
+  .part-actions small {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .part-actions strong {
+    font-size: 13px;
+  }
+  .part-picker {
+    padding: 16px;
+    max-height: 92dvh;
+  }
+  .picker-controls {
+    grid-template-columns: 1fr 132px;
+    gap: 8px;
+  }
+  .picker-controls input,
+  .picker-controls select,
+  .picker-caption,
+  .picker-caption button {
+    font-size: 13px;
+  }
+  .picker-controls select {
+    padding-inline: 4px;
+  }
+  .picker-price {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 4px;
+  }
+  .picker-price button {
+    grid-row: 1/3;
+    grid-column: 2;
+    margin: 0;
+  }
+  .picker-price small {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .picker-option {
+    padding-inline: 0;
+  }
+  #build-summary {
+    scroll-margin-top: 60px;
+  }
+}
+@media (max-width: 410px) {
+  .part-actions,
+  .picker-price {
+    grid-column: 1/-1;
+  }
+  .part-name span {
+    display: none;
+  }
+  .builder-progress progress {
+    display: none;
+  }
+  .mobile-guide button {
+    white-space: normal;
+    line-height: 1.2;
+    max-width: 70%;
+  }
+}
+@media print {
+  .builder-layout {
+    display: block;
+  }
+  .builder-layout aside {
+    position: static;
+  }
+  .part-photo,
+  .part-name button {
+    display: none;
+  }
+  .builder-row {
+    display: block;
+    break-inside: avoid;
+  }
+}
+
+.quote-breakdown summary {
+  cursor: pointer;
+  color: var(--muted);
+  margin: 8px 0;
+  font-size: 13px;
+}
+#build-summary .build-sheet > div {
+  grid-template-columns: 88px 1fr auto;
+}
+.picker-price {
+  max-width: 164px;
+}
+@media (max-width: 760px) {
+  .picker-price {
+    max-width: none;
+  }
+}
+@media print {
+  .quote-breakdown > summary {
+    display: none;
+  }
+  .quote-breakdown::details-content {
+    content-visibility: visible;
+  }
+}

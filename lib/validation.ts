@@ -161,7 +161,12 @@ export const prebuiltSchema = z.object({
     .array(z.enum(['gaming', 'editing', 'office', 'student', 'coding', 'ai_ml']))
     .min(1),
   stock: z.coerce.number().int().min(0).max(500),
-  warranty: z.string().trim().min(2).max(100).default('1 Year On-Site Store Assembly + Part Warranties'),
+  warranty: z
+    .string()
+    .trim()
+    .min(2)
+    .max(100)
+    .default('1 Year On-Site Store Assembly + Part Warranties'),
   isActive: z.boolean().default(true),
 });
 
@@ -265,26 +270,37 @@ export const reviewSchema = z.object({
   comment: z.string().trim().min(4).max(600),
 });
 
-export const aiRecommendSchema = z.object({
-  storeSlug: z.string().trim().min(1),
-  mode: z.enum(['guided', 'chat']),
-  guided: z
-    .object({
-      purpose: z.enum(['gaming', 'study', 'office', 'editing', 'coding', 'ai_ml', 'mixed']),
-      softwareOrGames: z.string().trim().max(300).default(''),
-      budgetINR: z.coerce.number().int().min(25000).max(500000),
-      preferredBrand: z.enum(['any', 'amd', 'intel', 'nvidia']).default('any'),
-      needsPeripherals: z.boolean().default(false),
-      priority: z.enum(['upgradable', 'compact']).default('upgradable'),
-      timeline: z.string().trim().max(80).default('This week'),
-    })
-    .optional(),
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(['user', 'assistant']),
-        content: z.string().trim().min(1).max(1200),
+export const aiRecommendSchema = z
+  .object({
+    storeSlug: z.string().trim().min(1),
+    mode: z.enum(['guided', 'chat']),
+    guided: z
+      .object({
+        purpose: z.enum(['gaming', 'study', 'office', 'editing', 'coding', 'ai_ml', 'mixed']),
+        softwareOrGames: z.string().trim().max(300).default(''),
+        budgetINR: z.coerce.number().int().min(25000).max(500000),
+        preferredBrand: z.enum(['any', 'amd', 'intel', 'nvidia']).default('any'),
+        needsPeripherals: z.boolean().default(false),
+        priority: z.enum(['upgradable', 'compact']).default('upgradable'),
+        timeline: z.string().trim().max(80).default('This week'),
       })
-    )
-    .optional(),
-});
+      .optional(),
+    messages: z
+      .array(
+        z.object({
+          role: z.enum(['user', 'assistant']),
+          content: z.string().trim().min(1).max(1200),
+        })
+      )
+      .min(1)
+      .max(20)
+      .optional(),
+  })
+  .strict()
+  .refine(
+    (input) =>
+      input.mode === 'guided'
+        ? !!input.guided && !input.messages
+        : !!input.messages && !input.guided,
+    { message: 'Choose a guided request or provide chat messages.' }
+  );

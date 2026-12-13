@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Providers } from '@/components/Providers';
 import { SiteHeader } from '@/components/SiteHeader';
 import {
@@ -10,25 +10,18 @@ import {
   SITE_NAME,
 } from '@/lib/seo';
 import './globals.css';
+import './storefront.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-plus-jakarta',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const dmSans = localFont({
+  src: './fonts/dm-sans.woff2',
+  weight: '100 1000',
   variable: '--font-dm-sans',
 });
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono.woff2',
+  weight: '100 800',
   variable: '--font-jetbrains-mono',
 });
-
 const siteUrl = getSiteUrl();
 const rootTitle = 'GamingPcWala – Custom Gaming PCs in Delhi & Pan-India';
 const rootDescription =
@@ -97,14 +90,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = buildRootJsonLd();
   return (
-    <html
-      lang="en-IN"
-      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark`}
-    >
-      <body
-        className="min-h-screen bg-[#0B0B0D] text-[#F1F3F5] font-sans antialiased"
-        suppressHydrationWarning
-      >
+    <html lang="en-IN" className={`${dmSans.variable} ${jetbrainsMono.variable} dark`}>
+      <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

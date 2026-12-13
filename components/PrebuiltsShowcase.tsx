@@ -9,7 +9,8 @@ import { toast } from 'sonner';
 import { DirectBookingDialog } from '@/components/DirectBookingDialog';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Button } from '@/components/ui/primitives';
-import { CATEGORY_SHORT_LABELS, formatINR } from '@/lib/format';
+import { BuildSheet } from './BuildSheet';
+import { formatINR } from '@/lib/format';
 import {
   prebuiltToCompareEntry,
   useBuilderStore,
@@ -68,17 +69,15 @@ export function PrebuiltsShowcase({
   return (
     <>
       <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#22252C] pb-5">
+        <div className="workspace-heading flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#EF4444]">
-              Bench-Tested &amp; Ready to Dispatch
-            </p>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#F1F3F5] sm:text-3xl">
-              Signature Prebuilt PCs
+            <p className="font-mono text-xs text-[var(--accent)]">Assembled in Nehru Place</p>
+            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+              Prebuilt PCs
             </h1>
-            <p className="mt-1 max-w-2xl text-sm text-[#9A9FA8]">
-              Every GamingPcWala prebuilt undergoes 72-hour thermal burn-in in Nehru Place and
-              ships foam-locked with insured pan-India doorstep delivery.
+            <p className="mt-1 max-w-2xl text-sm text-[var(--muted)]">
+              Compare complete systems by budget and use. Choose insured delivery or showroom
+              pickup.
             </p>
           </div>
 
@@ -90,16 +89,16 @@ export function PrebuiltsShowcase({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#131417] px-3.5 text-xs font-medium text-[#F1F3F5] hover:border-[#C81E2B] transition-colors"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#EF4444]" />
+              <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
               WhatsApp Quote
             </a>
             <a
               href={getPhoneHref(store.phone)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#131417] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#8E94A0]" />
+              <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
               {store.phone}
             </a>
           </div>
@@ -107,7 +106,7 @@ export function PrebuiltsShowcase({
 
         {/* Workload Filter Bar */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#22252C] bg-[#131417] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-1">
             {['all', 'gaming', 'editing', 'coding', 'student', 'office', 'ai_ml'].map((tag) => (
               <button
                 key={tag}
@@ -116,14 +115,14 @@ export function PrebuiltsShowcase({
                 className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize whitespace-nowrap cursor-pointer transition-colors ${
                   selectedTag === tag
                     ? 'bg-[#F1F3F5] text-[#0B0B0D]'
-                    : 'text-[#9A9FA8] hover:text-[#F1F3F5]'
+                    : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
                 {tag === 'all' ? 'All Systems' : tag === 'ai_ml' ? 'AI / ML' : tag}
               </button>
             ))}
           </div>
-          <span className="font-mono text-xs tabular-nums text-[#8E94A0]">
+          <span className="font-mono text-xs tabular-nums text-[var(--muted)]">
             {filtered.length} ready-to-ship rig{filtered.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -145,25 +144,25 @@ export function PrebuiltsShowcase({
             return (
               <div
                 key={pb.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#22252C] bg-[#131417] transition-colors hover:border-[#343844]"
+                className="group flex flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[#343844]"
               >
                 <Link
                   href={`/product/${pb.id}?type=prebuilt`}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F1013]"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#242424]"
                 >
                   <Image
                     src={pb.images[0] || '/images/gaming-rig-studio.jpg'}
                     alt={pb.name}
                     fill
                     referrerPolicy="no-referrer"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="object-cover  "
                   />
                 </Link>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <div className="flex items-center justify-between text-xs text-[#8E94A0]">
-                      <span className="font-mono text-[11px] uppercase tracking-wider">
+                    <div className="flex items-center justify-between text-xs text-[var(--muted)]">
+                      <span className="font-mono text-xs ">
                         {pb.useCaseTags.map((t) => (t === 'ai_ml' ? 'AI/ML' : t)).join(' · ')}
                       </span>
                       <span className="font-mono tabular-nums text-emerald-400">
@@ -173,38 +172,31 @@ export function PrebuiltsShowcase({
 
                     <Link
                       href={`/product/${pb.id}?type=prebuilt`}
-                      className="mt-2 block font-display text-lg font-semibold text-[#F1F3F5] transition-colors hover:text-[#EF4444]"
+                      className="mt-2 block font-display text-lg font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                     >
                       {pb.name}
                     </Link>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#9A9FA8]">{pb.description}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
+                      {pb.description}
+                    </p>
 
-                    <ul className="mt-4 space-y-1.5 border-t border-[#22252C] pt-3 text-xs text-[#D4D7DD]">
-                      {pb.partsDetail.slice(0, 5).map((p) => (
-                        <li key={p.id} className="truncate">
-                          <span className="font-mono text-[11px] text-[#8E94A0]">
-                            {CATEGORY_SHORT_LABELS[p.category]}:
-                          </span>{' '}
-                          {p.model}
-                        </li>
-                      ))}
-                    </ul>
+                    <BuildSheet lines={pb.partsDetail.map((part) => ({ part }))} />
                   </div>
 
-                  <div className="mt-6 border-t border-[#22252C] pt-4 space-y-3">
+                  <div className="mt-6 border-t border-[var(--line)] pt-4 space-y-3">
                     <div className="flex items-baseline justify-between">
                       <div>
-                        <span className="font-mono text-xl font-semibold tabular-nums text-[#F1F3F5]">
+                        <span className="font-mono text-xl font-semibold tabular-nums text-[var(--text)]">
                           {formatINR(pb.price)}
                         </span>
-                        <p className="text-[11px] text-[#8E94A0]">
+                        <p className="text-xs text-[var(--muted)]">
                           Incl. 18% GST · Insured Home Delivery
                         </p>
                       </div>
                       <Button
                         size="icon"
                         variant="outline"
-                        className={`h-8 w-8 ${isCompared ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
+                        className={`h-8 w-8 ${isCompared ? 'border-[#C81E2B] text-[var(--accent)]' : ''}`}
                         aria-label="Compare prebuilt"
                         onClick={() => {
                           const res = toggleEntry(prebuiltToCompareEntry(store.slug, pb));
@@ -245,11 +237,7 @@ export function PrebuiltsShowcase({
                         <ShoppingBag className="h-3.5 w-3.5" />
                         Add to Bag
                       </Button>
-                      <Button
-                        size="sm"
-                        variant="dark"
-                        onClick={() => setBookingPrebuilt(pb)}
-                      >
+                      <Button size="sm" variant="dark" onClick={() => setBookingPrebuilt(pb)}>
                         <Calendar className="h-3.5 w-3.5" />
                         Book Delivery
                       </Button>
@@ -259,7 +247,7 @@ export function PrebuiltsShowcase({
                       <button
                         type="button"
                         onClick={() => handleCustomizeInBuilder(pb)}
-                        className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[#EF4444] cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[var(--accent)] cursor-pointer transition-colors"
                       >
                         <Wrench className="h-3 w-3" />
                         Customize in Builder
@@ -268,9 +256,9 @@ export function PrebuiltsShowcase({
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-[#9A9FA8] hover:text-[#F1F3F5] transition-colors"
+                        className="inline-flex items-center gap-1 font-medium text-[var(--muted)] hover:text-[var(--text)] transition-colors"
                       >
-                        <MessageCircle className="h-3 w-3 text-[#EF4444]" />
+                        <MessageCircle className="h-3 w-3 text-[var(--accent)]" />
                         WhatsApp Quote
                       </a>
                     </div>

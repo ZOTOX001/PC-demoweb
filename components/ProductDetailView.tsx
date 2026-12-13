@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { HardwareImage } from './HardwareImage';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -182,7 +182,7 @@ export function ProductDetailView({
       <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href={isPrebuilt ? '/prebuilts' : '/shop'}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9A9FA8] hover:text-[#F1F3F5] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to {isPrebuilt ? 'Prebuilt PCs' : 'Shop Components'}
@@ -191,38 +191,36 @@ export function ProductDetailView({
         {/* Contiguous Purchase Module */}
         <section className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#22252C] bg-[#0F1013]">
-              <Image
+            <div className="lg:sticky lg:top-24 relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--line)] bg-[#242424]">
+              <HardwareImage
                 src={image}
+                category={partItem?.part.category ?? 'prebuilt'}
                 alt={title}
-                fill
                 priority
-                referrerPolicy="no-referrer"
-                className="object-cover"
               />
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6 sm:p-8">
-              <p className="font-mono text-xs text-[#8E94A0]">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+              <p className="font-mono text-xs text-[var(--muted)]">
                 {prebuilt
                   ? `Signature Prebuilt PC · ${prebuilt.useCaseTags.join(' / ')}`
                   : `${partItem!.part.brand} · ${CATEGORY_LABELS[partItem!.part.category]} · SKU ${partItem!.inventory.sku}`}
               </p>
 
-              <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#F1F3F5] sm:text-3xl">
+              <h1 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
                 {title}
               </h1>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#9A9FA8]">{description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{description}</p>
 
-              <div className="mt-6 flex items-baseline justify-between border-y border-[#22252C] py-4">
+              <div className="mt-6 flex flex-wrap gap-3 items-baseline justify-between border-y border-[var(--line)] py-4">
                 <div>
-                  <span className="font-mono text-3xl font-bold tabular-nums text-[#F1F3F5]">
+                  <span className="font-mono text-3xl font-semibold tabular-nums text-[var(--text)]">
                     {formatINR(price)}
                   </span>
-                  <span className="ml-2 text-xs text-[#8E94A0]">Inclusive of 18% GST</span>
+                  <span className="ml-2 text-xs text-[var(--muted)]">Inclusive of 18% GST</span>
                 </div>
                 <span
                   className={`font-mono text-xs font-medium tabular-nums ${
@@ -233,9 +231,9 @@ export function ProductDetailView({
                 </span>
               </div>
 
-              <div className="mt-5 space-y-2.5 text-xs text-[#9A9FA8]">
+              <div className="mt-5 space-y-2.5 text-xs text-[var(--muted)]">
                 <div className="flex items-center gap-2">
-                  <Truck className="h-4 w-4 text-[#EF4444] shrink-0" />
+                  <Truck className="h-4 w-4 text-[var(--accent)] shrink-0" />
                   <span className="text-[#D4D7DD]">
                     Insured Pan-India Home Delivery · Delhi NCR Same-Day Dispatch
                   </span>
@@ -245,7 +243,7 @@ export function ProductDetailView({
                   <span>{warranty} · Official GST Tax Invoice</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#8E94A0] shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[var(--muted)] shrink-0" />
                   <span>Or collect at {store.address}</span>
                 </div>
               </div>
@@ -297,28 +295,28 @@ export function ProductDetailView({
                   href={waQuoteHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#F1F3F5] hover:border-[#C81E2B] transition-colors"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#EF4444]" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
                   WhatsApp Quote
                 </a>
                 <a
                   href={getPhoneHref(store.phone)}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[#F1F3F5] transition-colors"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#8E94A0]" />
+                  <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
                   Call Showroom
                 </a>
               </div>
 
-              <div className="mt-4 flex items-center gap-5 border-t border-[#22252C] pt-4 text-xs font-medium text-[#9A9FA8]">
+              <div className="mt-4 flex items-center gap-5 border-t border-[var(--line)] pt-4 text-xs font-medium text-[var(--muted)]">
                 <button
                   type="button"
                   onClick={handleWishlist}
-                  className="inline-flex items-center gap-1.5 hover:text-[#F1F3F5] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--text)] cursor-pointer transition-colors"
                 >
                   <Heart
-                    className={`h-3.5 w-3.5 ${isWishlisted ? 'fill-[#EF4444] text-[#EF4444]' : ''}`}
+                    className={`h-3.5 w-3.5 ${isWishlisted ? 'fill-[#EF4444] text-[var(--accent)]' : ''}`}
                   />
                   {isWishlisted ? 'In Wishlist' : 'Add to Wishlist'}
                 </button>
@@ -330,9 +328,10 @@ export function ProductDetailView({
                       : partItemToCompareEntry(store.slug, partItem!);
                     const res = toggleEntry(entry);
                     if (res.limitReached) toast.error('Max 3 items in comparison');
-                    else toast.success(res.added ? 'Added to comparison' : 'Removed from comparison');
+                    else
+                      toast.success(res.added ? 'Added to comparison' : 'Removed from comparison');
                   }}
-                  className="inline-flex items-center gap-1.5 hover:text-[#F1F3F5] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--text)] cursor-pointer transition-colors"
                 >
                   <Scale className="h-3.5 w-3.5" />
                   Compare
@@ -345,22 +344,22 @@ export function ProductDetailView({
         {/* Full Specifications / Included Parts */}
         <section className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-lg font-semibold text-[#F1F3F5]">
+            <h2 className="font-display text-lg font-semibold text-[var(--text)]">
               {prebuilt ? 'Included Hardware Components' : 'Technical Specifications'}
             </h2>
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#22252C] bg-[#131417]">
+            <div className="mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
               {prebuilt ? (
                 <table className="w-full text-left text-sm">
                   <tbody className="divide-y divide-[#22252C]">
                     {prebuilt.partsDetail.map((p) => (
                       <tr key={p.id}>
-                        <td className="w-36 bg-[#101114] px-4 py-3 text-xs font-medium text-[#8E94A0]">
+                        <td className="w-36 bg-[#101114] px-4 py-3 text-xs font-medium text-[var(--muted)]">
                           {CATEGORY_SHORT_LABELS[p.category]}
                         </td>
-                        <td className="px-4 py-3 font-medium text-[#F1F3F5]">
+                        <td className="px-4 py-3 font-medium text-[var(--text)]">
                           <Link
                             href={`/product/${p.id}`}
-                            className="hover:text-[#EF4444] hover:underline"
+                            className="hover:text-[var(--accent)] hover:underline"
                           >
                             {p.name}
                           </Link>
@@ -375,10 +374,10 @@ export function ProductDetailView({
                     {Object.entries(partItem!.part.specs as unknown as Record<string, unknown>).map(
                       ([k, v]) => (
                         <tr key={k}>
-                          <td className="w-48 bg-[#101114] px-4 py-3 text-xs font-medium capitalize text-[#8E94A0]">
+                          <td className="w-48 bg-[#101114] px-4 py-3 text-xs font-medium capitalize text-[var(--muted)]">
                             {k.replace(/([A-Z])/g, ' $1')}
                           </td>
-                          <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#F1F3F5]">
+                          <td className="px-4 py-3 font-mono text-xs tabular-nums text-[var(--text)]">
                             {Array.isArray(v)
                               ? v.join(', ')
                               : typeof v === 'boolean'
@@ -397,13 +396,13 @@ export function ProductDetailView({
           </div>
 
           <div className="lg:col-span-5">
-            <h2 className="font-display text-lg font-semibold text-[#F1F3F5]">
+            <h2 className="font-display text-lg font-semibold text-[var(--text)]">
               Product Reviews ({reviews.length})
             </h2>
             <div className="mt-4 space-y-4">
               <form
                 onSubmit={handleReview}
-                className="rounded-xl border border-[#22252C] bg-[#131417] p-5 space-y-3"
+                className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-semibold text-[#D4D7DD]">Rate this product</span>
@@ -431,19 +430,21 @@ export function ProductDetailView({
                 </Button>
               </form>
 
-              <div className="divide-y divide-[#22252C] rounded-xl border border-[#22252C] bg-[#131417]">
+              <div className="divide-y divide-[#22252C] rounded-xl border border-[var(--line)] bg-[var(--surface)]">
                 {reviews.length === 0 ? (
-                  <p className="p-5 text-xs text-[#8E94A0]">No reviews for this item yet.</p>
+                  <p className="p-5 text-xs text-[var(--muted)]">No reviews for this item yet.</p>
                 ) : (
                   reviews.map((rev) => (
                     <div key={rev.id} className="p-4">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#F1F3F5]">{rev.userName}</span>
-                        <span className="font-mono tabular-nums text-[#8E94A0]">
+                        <span className="font-semibold text-[var(--text)]">{rev.userName}</span>
+                        <span className="font-mono tabular-nums text-[var(--muted)]">
                           {rev.rating}/5 · {formatDateIN(rev.createdAt)}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#9A9FA8]">{rev.comment}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
+                        {rev.comment}
+                      </p>
                     </div>
                   ))
                 )}
