@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { HardwareImage } from './HardwareImage';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Heart, MessageCircle, Phone, Scale, Search, Star, Wrench } from 'lucide-react';
@@ -169,17 +169,14 @@ export function StorefrontCatalog({
     <>
       <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         {/* Compact Single-Brand Catalog Header */}
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#22252C] pb-5">
+        <div className="workspace-heading flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8E94A0]">
-              Genuine Boxed Hardware · GST Invoiced · Pan-India Home Delivery
-            </p>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#F1F3F5] sm:text-3xl">
-              Shop PC Components
+            <p className="font-mono text-xs text-[var(--muted)]">Parts store · {store.name}</p>
+            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+              PC components
             </h1>
-            <p className="mt-1 text-sm text-[#9A9FA8]">
-              Live Nehru Place stock ({initialItems.length} parts) ready for insured nationwide
-              shipping or Kusal Bazar showroom pickup.
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              Browse {initialItems.length} components for delivery or showroom pickup.
             </p>
           </div>
 
@@ -188,16 +185,16 @@ export function StorefrontCatalog({
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#131417] px-3.5 text-xs font-medium text-[#F1F3F5] hover:border-[#C81E2B] transition-colors whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#EF4444]" />
-              WhatsApp Part Quote
+              <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
+              Ask for a quote
             </a>
             <a
               href={getPhoneHref(store.phone)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#131417] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[#F1F3F5] transition-colors whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors whitespace-nowrap"
             >
-              <Phone className="h-3.5 w-3.5 text-[#8E94A0]" />
+              <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
               {store.phone}
             </a>
             <Link href="/builder">
@@ -211,16 +208,17 @@ export function StorefrontCatalog({
 
         {/* Filter Bar */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div className="flex items-center gap-1.5 flex-wrap pb-1">
             {categories.map((cat) => (
               <button
                 key={cat}
+                aria-pressed={category === cat}
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={`rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   category === cat
-                    ? 'border-[#C81E2B] bg-[#C81E2B]/15 text-[#F1F3F5]'
-                    : 'border-[#22252C] bg-[#131417] text-[#9A9FA8] hover:border-[#343844] hover:text-[#F1F3F5]'
+                    ? 'border-[#57575a] bg-[#303032] text-[var(--text)]'
+                    : 'border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[#343844] hover:text-[var(--text)]'
                 }`}
               >
                 {cat === 'all' ? 'All Parts' : CATEGORY_SHORT_LABELS[cat]}
@@ -228,13 +226,14 @@ export function StorefrontCatalog({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="catalog-controls flex flex-wrap items-center gap-2">
             <div className="relative w-56">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E94A0]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted)]" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search GPUs, CPUs, DDR5..."
+                aria-label="Search components"
+                placeholder="Search parts or brands"
                 className="h-9 pl-8 text-xs"
               />
             </div>
@@ -253,6 +252,7 @@ export function StorefrontCatalog({
             </Select>
             <Input
               type="number"
+              aria-label="Maximum price in rupees"
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
               placeholder="Max ₹"
@@ -269,7 +269,7 @@ export function StorefrontCatalog({
               <option value="price_desc">Price: High to Low</option>
               <option value="name_asc">Name: A to Z</option>
             </Select>
-            <label className="flex items-center gap-1.5 text-xs text-[#9A9FA8] cursor-pointer">
+            <label className="flex items-center gap-1.5 text-xs text-[var(--muted)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyInStock}
@@ -283,7 +283,7 @@ export function StorefrontCatalog({
 
         {/* Product Grid */}
         {filteredItems.length === 0 ? (
-          <div className="mt-8 rounded-xl border border-[#22252C] bg-[#131417] py-16 text-center">
+          <div className="mt-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] py-16 text-center">
             <p className="text-sm font-medium text-[#D4D7DD]">
               No components match your current filters.
             </p>
@@ -321,24 +321,23 @@ export function StorefrontCatalog({
               return (
                 <div
                   key={item.inventory.id}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-[#22252C] bg-[#131417] transition-colors hover:border-[#343844]"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[#343844]"
                 >
                   <Link
                     href={`/product/${item.part.id}`}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F1013]"
+                    aria-label={item.part.name}
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#242424]"
                   >
-                    <Image
+                    <HardwareImage
                       src={item.part.image}
+                      category={item.part.category}
                       alt={item.part.name}
-                      fill
-                      referrerPolicy="no-referrer"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </Link>
 
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#8E94A0]">
+                      <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
                         <span>
                           {item.part.brand} · {CATEGORY_SHORT_LABELS[item.part.category]}
                         </span>
@@ -355,21 +354,21 @@ export function StorefrontCatalog({
 
                       <Link
                         href={`/product/${item.part.id}`}
-                        className="mt-1.5 block font-display text-base font-semibold text-[#F1F3F5] transition-colors hover:text-[#EF4444]"
+                        className="mt-1.5 block font-display text-base font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                       >
                         {item.part.name}
                       </Link>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9A9FA8]">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--muted)]">
                         {item.part.description}
                       </p>
                     </div>
 
-                    <div className="mt-5 border-t border-[#22252C] pt-4">
+                    <div className="mt-5 border-t border-[var(--line)] pt-4">
                       <div className="flex items-baseline justify-between">
-                        <span className="font-mono text-lg font-semibold tabular-nums text-[#F1F3F5]">
+                        <span className="font-mono text-lg font-semibold tabular-nums text-[var(--text)]">
                           {formatINR(item.inventory.price)}
                         </span>
-                        <span className="font-mono text-[11px] text-[#8E94A0]">
+                        <span className="font-mono text-xs text-[var(--muted)]">
                           {item.inventory.sku}
                         </span>
                       </div>
@@ -404,14 +403,14 @@ export function StorefrontCatalog({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`WhatsApp quote for ${item.part.model}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262930] bg-[#101114] text-[#D4D7DD] hover:border-[#C81E2B] hover:text-[#EF4444] transition-colors"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262930] bg-[#101114] text-[#D4D7DD] hover:border-[#C81E2B] hover:text-[var(--accent)] transition-colors"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                         </a>
                         <Button
                           size="icon"
                           variant="outline"
-                          className={`h-9 w-9 ${isCompared ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
+                          className={`h-9 w-9 ${isCompared ? 'border-[#C81E2B] text-[var(--accent)]' : ''}`}
                           aria-label="Compare product"
                           onClick={() => {
                             const res = toggleEntry(partItemToCompareEntry(store.slug, item));
@@ -429,7 +428,7 @@ export function StorefrontCatalog({
                         <Button
                           size="icon"
                           variant="outline"
-                          className={`h-9 w-9 ${isWishlisted ? 'border-[#C81E2B] text-[#EF4444]' : ''}`}
+                          className={`h-9 w-9 ${isWishlisted ? 'border-[#C81E2B] text-[var(--accent)]' : ''}`}
                           aria-label="Toggle wishlist"
                           onClick={() => handleToggleWishlist(wishKey)}
                         >
@@ -447,30 +446,32 @@ export function StorefrontCatalog({
         )}
 
         {/* Customer Reviews */}
-        <section className="mt-16 grid grid-cols-1 gap-8 border-t border-[#22252C] pt-10 lg:grid-cols-12">
+        <section className="mt-16 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-xl font-semibold text-[#F1F3F5]">
+              <h2 className="font-display text-xl font-semibold text-[var(--text)]">
                 Verified GamingPcWala Buyer Reviews
               </h2>
-              <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums text-[#F1F3F5]">
+              <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums text-[var(--text)]">
                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                 {avgRating} ({storeReviews.length})
               </span>
             </div>
-            <div className="mt-5 divide-y divide-[#22252C] rounded-xl border border-[#22252C] bg-[#131417]">
+            <div className="mt-5 divide-y divide-[#22252C] rounded-xl border border-[var(--line)] bg-[var(--surface)]">
               {storeReviews.length === 0 ? (
-                <p className="p-6 text-sm text-[#8E94A0]">No reviews yet. Be the first.</p>
+                <p className="p-6 text-sm text-[var(--muted)]">No reviews yet. Be the first.</p>
               ) : (
                 storeReviews.map((rev) => (
                   <div key={rev.id} className="p-5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#F1F3F5]">{rev.userName}</span>
-                      <span className="font-mono tabular-nums text-[#8E94A0]">
+                      <span className="font-semibold text-[var(--text)]">{rev.userName}</span>
+                      <span className="font-mono tabular-nums text-[var(--muted)]">
                         {rev.rating}/5 · {formatDateIN(rev.createdAt)}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#9A9FA8]">{rev.comment}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                      {rev.comment}
+                    </p>
                   </div>
                 ))
               )}
@@ -478,8 +479,8 @@ export function StorefrontCatalog({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6">
-              <h3 className="font-display text-base font-semibold text-[#F1F3F5]">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+              <h3 className="font-display text-base font-semibold text-[var(--text)]">
                 Write a Review
               </h3>
               <form onSubmit={handleSubmitStoreReview} className="mt-4 space-y-4">

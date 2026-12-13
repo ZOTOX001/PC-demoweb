@@ -24,14 +24,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  Input,
-  Select,
-  Textarea,
-} from '@/components/ui/primitives';
+import { Button, Dialog, DialogContent, Input, Select, Textarea } from '@/components/ui/primitives';
 import { CATEGORY_LABELS, CATEGORY_SHORT_LABELS, formatDateIN, formatINR } from '@/lib/format';
 import { authHeaders, useAuthStore } from '@/lib/store';
 import {
@@ -335,7 +328,7 @@ export function StoreAdminPortal() {
         return {
           socket: npSpecA || 'AM5',
           chipset: npSpecB || 'B650',
-          formFactor: (['ATX', 'Micro-ATX', 'Mini-ITX'].includes(npSpecD) ? npSpecD : 'ATX'),
+          formFactor: ['ATX', 'Micro-ATX', 'Mini-ITX'].includes(npSpecD) ? npSpecD : 'ATX',
           ramType: npSpecC === 'DDR4' ? 'DDR4' : 'DDR5',
           ramSlots: 4,
           maxRamGB: 128,
@@ -532,7 +525,11 @@ export function StoreAdminPortal() {
     }
   }
 
-  async function handleUpdateOrder(orderId: string, status: Order['status'], paymentStatus?: Order['paymentStatus']) {
+  async function handleUpdateOrder(
+    orderId: string,
+    status: Order['status'],
+    paymentStatus?: Order['paymentStatus']
+  ) {
     const res = await fetch(`/api/orders/${orderId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', ...authHeaders() },
@@ -625,15 +622,15 @@ export function StoreAdminPortal() {
   if (!isAuthorized) {
     return (
       <main className="mx-auto max-w-xl px-4 py-20 text-center">
-        <ShieldCheck className="mx-auto h-10 w-10 text-[#EF4444]" />
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#F1F3F5]">
+        <ShieldCheck className="mx-auto h-10 w-10 text-[var(--accent)]" />
+        <h1 className="mt-4 font-display text-2xl font-semibold text-[var(--text)]">
           GamingPcWala Store Admin
         </h1>
-        <p className="mt-2 text-sm text-[#9A9FA8]">
+        <p className="mt-2 text-sm text-[var(--muted)]">
           Sign in with your GamingPcWala admin account to manage live inventory, prebuilt PCs,
           pan-India orders, home-delivery bookings, GST invoices, and showroom settings.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button onClick={() => openAuthModal('login')}>Sign In as Store Admin</Button>
           <Link href="/">
             <Button variant="outline">Back to Storefront</Button>
@@ -643,31 +640,33 @@ export function StoreAdminPortal() {
     );
   }
 
-  const tabs: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'overview', label: 'Overview', icon: Layers },
-    { id: 'inventory', label: `Inventory (${data?.inventory.length ?? 0})`, icon: Package },
-    { id: 'catalog', label: `Parts Catalog (${data?.globalParts.length ?? 0})`, icon: Cpu },
-    { id: 'prebuilts', label: `Prebuilt PCs (${data?.prebuilts.length ?? 0})`, icon: ShoppingBag },
-    { id: 'orders', label: `Orders & GST (${data?.orders.length ?? 0})`, icon: FileText },
-    { id: 'bookings', label: `Bookings (${data?.bookings.length ?? 0})`, icon: Calendar },
-    { id: 'compatibility', label: 'Compat Rules', icon: ShieldCheck },
-    { id: 'settings', label: 'Store Settings', icon: Settings },
-  ];
+  const tabs: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] =
+    [
+      { id: 'overview', label: 'Overview', icon: Layers },
+      { id: 'inventory', label: `Inventory (${data?.inventory.length ?? 0})`, icon: Package },
+      { id: 'catalog', label: `Parts Catalog (${data?.globalParts.length ?? 0})`, icon: Cpu },
+      {
+        id: 'prebuilts',
+        label: `Prebuilt PCs (${data?.prebuilts.length ?? 0})`,
+        icon: ShoppingBag,
+      },
+      { id: 'orders', label: `Orders & GST (${data?.orders.length ?? 0})`, icon: FileText },
+      { id: 'bookings', label: `Bookings (${data?.bookings.length ?? 0})`, icon: Calendar },
+      { id: 'compatibility', label: 'Compat Rules', icon: ShieldCheck },
+      { id: 'settings', label: 'Store Settings', icon: Settings },
+    ];
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
       {/* Header */}
-      <div className="no-print flex flex-wrap items-end justify-between gap-4 border-b border-[#22252C] pb-5">
+      <div className="no-print workspace-heading flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#EF4444]">
-            Unified Back-Office · Nehru Place, New Delhi
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#F1F3F5] sm:text-3xl">
+          <p className="font-mono text-xs text-[var(--accent)]">Store management</p>
+          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
             {data?.store.name || 'GamingPcWala'} Store Admin
           </h1>
-          <p className="mt-1 text-xs text-[#8E94A0]">
-            Signed in as {user.name} ({user.email}) · Single-brand live catalog, orders &amp;
-            pan-India delivery operations
+          <p className="mt-1 text-xs text-[var(--muted)]">
+            Signed in as {user.name} · {user.email}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -684,18 +683,19 @@ export function StoreAdminPortal() {
       </div>
 
       {/* Tab Strip */}
-      <div className="no-print mt-6 flex items-center gap-1 overflow-x-auto rounded-lg border border-[#22252C] bg-[#131417] p-1">
+      <div className="no-print mt-6 flex flex-wrap items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-1">
         {tabs.map((t) => {
           const Icon = t.icon;
           return (
             <button
               key={t.id}
+              aria-pressed={tab === t.id}
               type="button"
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                 tab === t.id
                   ? 'bg-[#F1F3F5] text-[#0B0B0D]'
-                  : 'text-[#9A9FA8] hover:text-[#F1F3F5]'
+                  : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -708,7 +708,7 @@ export function StoreAdminPortal() {
       {!data ? (
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-4">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-28 animate-pulse rounded-xl bg-[#131417]" />
+            <div key={n} className="h-28 animate-pulse rounded-xl bg-[var(--surface)]" />
           ))}
         </div>
       ) : (
@@ -716,57 +716,62 @@ export function StoreAdminPortal() {
           {/* 1. OVERVIEW */}
           {tab === 'overview' && (
             <div className="space-y-8">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <p className="text-xs text-[#8E94A0]">Total Revenue (INR)</p>
-                  <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#F1F3F5]">
+              <div className="metrics grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <p className="text-xs text-[var(--muted)]">Total Revenue (INR)</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-[var(--text)]">
                     {formatINR(data.analytics.totalRevenue)}
                   </p>
-                  <p className="mt-1 text-[11px] text-emerald-400">
+                  <p className="mt-1 text-xs text-emerald-400">
                     {data.analytics.totalOrders} orders recorded
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <p className="text-xs text-[#8E94A0]">Pending Bookings</p>
-                  <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#EF4444]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <p className="text-xs text-[var(--muted)]">Pending Bookings</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-[var(--accent)]">
                     {data.analytics.pendingBookings}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#9A9FA8]">
+                  <p className="mt-1 text-xs text-[var(--muted)]">
                     Home delivery &amp; showroom slots
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <p className="text-xs text-[#8E94A0]">Active In-Store SKUs</p>
-                  <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#F1F3F5]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <p className="text-xs text-[var(--muted)]">Active In-Store SKUs</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-[var(--text)]">
                     {data.analytics.activeSkus}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#9A9FA8]">
+                  <p className="mt-1 text-xs text-[var(--muted)]">
                     {data.prebuilts.length} signature prebuilts live
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <p className="text-xs text-[#8E94A0]">Low Stock Alerts (≤ 4)</p>
-                  <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-amber-400">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <p className="text-xs text-[var(--muted)]">Low Stock Alerts (≤ 4)</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-amber-400">
                     {data.analytics.lowStockCount}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#9A9FA8]">
+                  <p className="mt-1 text-xs text-[var(--muted)]">
                     {data.analytics.savedBuildsCount} customer builds saved
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <h2 className="flex items-center gap-2 font-display text-sm font-semibold text-[#F1F3F5]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <h2 className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--text)]">
                     <AlertTriangle className="h-4 w-4 text-amber-400" />
                     Low Stock Alerts
                   </h2>
                   <div className="mt-4 divide-y divide-[#22252C] text-xs">
                     {data.analytics.lowStockItems.length === 0 ? (
-                      <p className="py-4 text-[#8E94A0]">All active SKUs have healthy stock.</p>
+                      <p className="py-4 text-[var(--muted)]">
+                        All active SKUs have healthy stock.
+                      </p>
                     ) : (
                       data.analytics.lowStockItems.slice(0, 6).map((item) => (
-                        <div key={item.inventory.id} className="flex items-center justify-between py-2.5">
+                        <div
+                          key={item.inventory.id}
+                          className="flex items-center justify-between py-2.5"
+                        >
                           <span className="truncate pr-2 text-[#D4D7DD]">{item.part.name}</span>
                           <span className="font-mono font-semibold tabular-nums text-amber-400 shrink-0">
                             {item.inventory.stockQty} left
@@ -777,20 +782,20 @@ export function StoreAdminPortal() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <h2 className="font-display text-sm font-semibold text-[#F1F3F5]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <h2 className="font-display text-sm font-semibold text-[var(--text)]">
                     Top Selling Items
                   </h2>
                   <div className="mt-4 divide-y divide-[#22252C] text-xs">
                     {data.analytics.topSellers.length === 0 ? (
-                      <p className="py-4 text-[#8E94A0]">No sales recorded yet.</p>
+                      <p className="py-4 text-[var(--muted)]">No sales recorded yet.</p>
                     ) : (
                       data.analytics.topSellers.map((row, idx) => (
                         <div key={idx} className="flex items-center justify-between py-2.5">
                           <span className="truncate pr-2 text-[#D4D7DD]">
                             {row.name} ({row.count}×)
                           </span>
-                          <span className="font-mono font-semibold tabular-nums text-[#F1F3F5] shrink-0">
+                          <span className="font-mono font-semibold tabular-nums text-[var(--text)] shrink-0">
                             {formatINR(row.revenue)}
                           </span>
                         </div>
@@ -799,18 +804,18 @@ export function StoreAdminPortal() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <h2 className="font-display text-sm font-semibold text-[#F1F3F5]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <h2 className="font-display text-sm font-semibold text-[var(--text)]">
                     Popular Builder Components
                   </h2>
                   <div className="mt-4 divide-y divide-[#22252C] text-xs">
                     {data.analytics.popularBuildParts.length === 0 ? (
-                      <p className="py-4 text-[#8E94A0]">No saved custom builds yet.</p>
+                      <p className="py-4 text-[var(--muted)]">No saved custom builds yet.</p>
                     ) : (
                       data.analytics.popularBuildParts.map((row) => (
                         <div key={row.partId} className="flex items-center justify-between py-2.5">
                           <span className="truncate pr-2 text-[#D4D7DD]">{row.name}</span>
-                          <span className="font-mono font-semibold tabular-nums text-[#EF4444] shrink-0">
+                          <span className="font-mono font-semibold tabular-nums text-[var(--accent)] shrink-0">
                             {row.count} builds
                           </span>
                         </div>
@@ -827,7 +832,7 @@ export function StoreAdminPortal() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="relative w-full max-w-md">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E94A0]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted)]" />
                   <Input
                     value={invSearch}
                     onChange={(e) => setInvSearch(e.target.value)}
@@ -847,10 +852,10 @@ export function StoreAdminPortal() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-[#22252C] bg-[#131417]">
+              <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)]">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#22252C] bg-[#101114] text-[#8E94A0]">
+                    <tr className="border-b border-[var(--line)] bg-[#101114] text-[var(--muted)]">
                       <th className="px-4 py-3 font-semibold">Part</th>
                       <th className="px-4 py-3 font-semibold">Category</th>
                       <th className="px-4 py-3 font-semibold">SKU</th>
@@ -864,14 +869,14 @@ export function StoreAdminPortal() {
                     {filteredInventory.map((item) => (
                       <tr key={item.inventory.id} className="hover:bg-[#101114]">
                         <td className="px-4 py-3">
-                          <p className="font-medium text-[#F1F3F5]">{item.part.name}</p>
-                          <p className="text-[11px] text-[#8E94A0]">{item.inventory.warranty}</p>
+                          <p className="font-medium text-[var(--text)]">{item.part.name}</p>
+                          <p className="text-xs text-[var(--muted)]">{item.inventory.warranty}</p>
                         </td>
-                        <td className="px-4 py-3 font-mono text-[#9A9FA8]">
+                        <td className="px-4 py-3 font-mono text-[var(--muted)]">
                           {CATEGORY_SHORT_LABELS[item.part.category]}
                         </td>
                         <td className="px-4 py-3 font-mono text-[#D4D7DD]">{item.inventory.sku}</td>
-                        <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-[#F1F3F5]">
+                        <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-[var(--text)]">
                           {formatINR(item.inventory.price)}
                         </td>
                         <td
@@ -883,8 +888,8 @@ export function StoreAdminPortal() {
                         </td>
                         <td className="px-4 py-3">
                           <span
-                            className={`font-mono text-[11px] ${
-                              item.inventory.isActive ? 'text-emerald-400' : 'text-[#8E94A0]'
+                            className={`font-mono text-xs ${
+                              item.inventory.isActive ? 'text-emerald-400' : 'text-[var(--muted)]'
                             }`}
                           >
                             {item.inventory.isActive ? 'Active' : 'Hidden'}
@@ -922,7 +927,7 @@ export function StoreAdminPortal() {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="relative w-full max-w-md">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E94A0]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted)]" />
                   <Input
                     value={catSearch}
                     onChange={(e) => setCatSearch(e.target.value)}
@@ -939,12 +944,12 @@ export function StoreAdminPortal() {
               {/* Duplicate Part Merge Tool */}
               <form
                 onSubmit={handleMergeDuplicates}
-                className="rounded-xl border border-[#22252C] bg-[#131417] p-5"
+                className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
               >
-                <h2 className="font-display text-sm font-semibold text-[#F1F3F5]">
+                <h2 className="font-display text-sm font-semibold text-[var(--text)]">
                   Merge Duplicate Parts
                 </h2>
-                <p className="mt-0.5 text-xs text-[#8E94A0]">
+                <p className="mt-0.5 text-xs text-[var(--muted)]">
                   Re-point store inventory and prebuilt references from a duplicate part into the
                   canonical record.
                 </p>
@@ -975,16 +980,16 @@ export function StoreAdminPortal() {
                 {filteredCatalog.map((part) => (
                   <div
                     key={part.id}
-                    className="rounded-xl border border-[#22252C] bg-[#131417] p-4 text-xs"
+                    className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 text-xs"
                   >
-                    <div className="flex items-center justify-between text-[#8E94A0]">
-                      <span className="font-mono uppercase text-[#EF4444]">
+                    <div className="flex items-center justify-between text-[var(--muted)]">
+                      <span className="font-mono uppercase text-[var(--accent)]">
                         {CATEGORY_SHORT_LABELS[part.category]}
                       </span>
                       <span className="font-mono text-[10px]">{part.id}</span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-[#F1F3F5]">{part.name}</p>
-                    <p className="mt-1 line-clamp-2 text-[#9A9FA8]">{part.description}</p>
+                    <p className="mt-1 text-sm font-semibold text-[var(--text)]">{part.name}</p>
+                    <p className="mt-1 line-clamp-2 text-[var(--muted)]">{part.description}</p>
                   </div>
                 ))}
               </div>
@@ -995,7 +1000,7 @@ export function StoreAdminPortal() {
           {tab === 'prebuilts' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-[#9A9FA8]">
+                <p className="text-xs text-[var(--muted)]">
                   Signature GamingPcWala prebuilt rigs featured on the Homepage &amp; Prebuilt PCs
                   showcase.
                 </p>
@@ -1009,27 +1014,27 @@ export function StoreAdminPortal() {
                 {data.prebuilts.map((pb) => (
                   <div
                     key={pb.id}
-                    className="flex flex-col justify-between rounded-xl border border-[#22252C] bg-[#131417] p-5"
+                    className="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-mono uppercase text-[#EF4444]">
+                        <span className="font-mono uppercase text-[var(--accent)]">
                           {pb.useCaseTags.join(' · ')}
                         </span>
                         <span className="font-mono tabular-nums text-emerald-400">
                           {pb.stock} ready
                         </span>
                       </div>
-                      <h3 className="mt-1 font-display text-base font-bold text-[#F1F3F5]">
+                      <h3 className="mt-1 font-display text-base font-semibold text-[var(--text)]">
                         {pb.name}
                       </h3>
-                      <p className="mt-1 text-xs text-[#9A9FA8]">{pb.description}</p>
-                      <p className="mt-2 font-mono text-xs text-[#8E94A0]">
+                      <p className="mt-1 text-xs text-[var(--muted)]">{pb.description}</p>
+                      <p className="mt-2 font-mono text-xs text-[var(--muted)]">
                         {pb.partIds.length} configured components · {pb.warranty}
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-[#22252C] pt-4">
-                      <span className="font-mono text-lg font-bold tabular-nums text-[#F1F3F5]">
+                    <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-4">
+                      <span className="font-mono text-lg font-semibold tabular-nums text-[var(--text)]">
                         {formatINR(pb.price)}
                       </span>
                       <div className="flex items-center gap-2">
@@ -1056,28 +1061,28 @@ export function StoreAdminPortal() {
           {tab === 'orders' && (
             <div className="space-y-4">
               {data.orders.length === 0 ? (
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] py-14 text-center text-sm text-[#8E94A0]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] py-14 text-center text-sm text-[var(--muted)]">
                   No orders yet.
                 </div>
               ) : (
                 data.orders.map((ord) => (
                   <div
                     key={ord.id}
-                    className="rounded-xl border border-[#22252C] bg-[#131417] p-5 space-y-4"
+                    className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#22252C] pb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-sm font-bold text-[#F1F3F5]">
+                          <span className="font-mono text-sm font-semibold text-[var(--text)]">
                             {ord.orderNumber}
                           </span>
-                          <span className="text-xs text-[#8E94A0]">·</span>
+                          <span className="text-xs text-[var(--muted)]">·</span>
                           <span className="text-xs font-medium text-[#D4D7DD]">
                             {ord.customerName}
                           </span>
-                          <span className="text-xs text-[#8E94A0]">({ord.customerPhone})</span>
+                          <span className="text-xs text-[var(--muted)]">({ord.customerPhone})</span>
                         </div>
-                        <p className="mt-0.5 text-xs text-[#8E94A0]">
+                        <p className="mt-0.5 text-xs text-[var(--muted)]">
                           {formatDateIN(ord.createdAt)} ·{' '}
                           {ord.fulfilmentType === 'delivery'
                             ? `Pan-India Home Delivery → ${ord.address?.line1}, ${ord.address?.city} (${ord.address?.pincode})`
@@ -1085,7 +1090,7 @@ export function StoreAdminPortal() {
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-base font-bold tabular-nums text-[#F1F3F5]">
+                        <span className="font-mono text-base font-semibold tabular-nums text-[var(--text)]">
                           {formatINR(ord.totalAmount)}
                         </span>
                         <Select
@@ -1102,11 +1107,7 @@ export function StoreAdminPortal() {
                           <option value="delivered">Delivered</option>
                           <option value="cancelled">Cancelled</option>
                         </Select>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setInvoiceOrder(ord)}
-                        >
+                        <Button size="sm" variant="outline" onClick={() => setInvoiceOrder(ord)}>
                           <Printer className="h-3.5 w-3.5" />
                           GST Invoice
                         </Button>
@@ -1119,7 +1120,7 @@ export function StoreAdminPortal() {
                           <span>
                             {item.name} × {item.quantity}
                           </span>
-                          <span className="font-mono tabular-nums text-[#F1F3F5]">
+                          <span className="font-mono tabular-nums text-[var(--text)]">
                             {formatINR(item.unitPrice * item.quantity)}
                           </span>
                         </div>
@@ -1135,7 +1136,7 @@ export function StoreAdminPortal() {
           {tab === 'bookings' && (
             <div className="space-y-4">
               {data.bookings.length === 0 ? (
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] py-14 text-center text-sm text-[#8E94A0]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] py-14 text-center text-sm text-[var(--muted)]">
                   No direct bookings received yet.
                 </div>
               ) : (
@@ -1147,16 +1148,16 @@ export function StoreAdminPortal() {
                   return (
                     <div
                       key={bk.id}
-                      className="rounded-xl border border-[#22252C] bg-[#131417] p-5 space-y-3"
+                      className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2 text-xs">
-                            <span className="font-mono font-bold text-[#F1F3F5]">
+                            <span className="font-mono font-semibold text-[var(--text)]">
                               {bk.bookingNumber}
                             </span>
                             <span className="text-[#525866]">·</span>
-                            <span className="inline-flex items-center gap-1 font-medium text-[#EF4444]">
+                            <span className="inline-flex items-center gap-1 font-medium text-[var(--accent)]">
                               <Truck className="h-3.5 w-3.5" />
                               {bk.fulfilmentType === 'delivery'
                                 ? 'Insured Home Delivery'
@@ -1167,12 +1168,12 @@ export function StoreAdminPortal() {
                               Target Date: {bk.preferredDate}
                             </span>
                           </div>
-                          <h3 className="text-sm font-semibold text-[#F1F3F5]">
+                          <h3 className="text-sm font-semibold text-[var(--text)]">
                             {bk.buildSummary}
                           </h3>
-                          <p className="text-xs text-[#9A9FA8]">
-                            Customer: <strong className="text-[#D4D7DD]">{bk.customerName}</strong> ·{' '}
-                            {bk.customerPhone} · {bk.customerEmail}
+                          <p className="text-xs text-[var(--muted)]">
+                            Customer: <strong className="text-[#D4D7DD]">{bk.customerName}</strong>{' '}
+                            · {bk.customerPhone} · {bk.customerEmail}
                           </p>
                           {bk.fulfilmentType === 'delivery' && bk.deliveryAddress && (
                             <p className="text-xs text-[#D4D7DD]">
@@ -1180,12 +1181,12 @@ export function StoreAdminPortal() {
                             </p>
                           )}
                           {bk.notes && (
-                            <p className="text-xs text-[#8E94A0]">Notes: {bk.notes}</p>
+                            <p className="text-xs text-[var(--muted)]">Notes: {bk.notes}</p>
                           )}
                         </div>
 
                         <div className="flex flex-col items-end gap-2">
-                          <span className="font-mono text-base font-bold tabular-nums text-[#F1F3F5]">
+                          <span className="font-mono text-base font-semibold tabular-nums text-[var(--text)]">
                             {formatINR(bk.estimatedTotal)}
                           </span>
                           <div className="flex flex-wrap items-center gap-2">
@@ -1193,7 +1194,7 @@ export function StoreAdminPortal() {
                               href={customerWaHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-2.5 text-xs text-[#F1F3F5] hover:bg-[#1A1C21]"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-2.5 text-xs text-[var(--text)] hover:bg-[#1A1C21]"
                             >
                               <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                               WhatsApp
@@ -1202,7 +1203,7 @@ export function StoreAdminPortal() {
                               href={getPhoneHref(bk.customerPhone)}
                               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-2.5 text-xs text-[#D4D7DD] hover:bg-[#1A1C21]"
                             >
-                              <Phone className="h-3.5 w-3.5 text-[#EF4444]" />
+                              <Phone className="h-3.5 w-3.5 text-[var(--accent)]" />
                               Call
                             </a>
                             <Select
@@ -1231,14 +1232,14 @@ export function StoreAdminPortal() {
           {tab === 'compatibility' && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-6">
-                <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5">
-                  <h2 className="font-display text-sm font-semibold text-[#F1F3F5]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <h2 className="font-display text-sm font-semibold text-[var(--text)]">
                     Chipset → Supported CPU Generations
                   </h2>
                   <div className="mt-3 divide-y divide-[#22252C] text-xs">
                     {Object.entries(data.referenceData.chipsetGenerations).map(([chip, gens]) => (
                       <div key={chip} className="flex items-center justify-between py-2.5">
-                        <span className="font-mono font-semibold text-[#EF4444]">{chip}</span>
+                        <span className="font-mono font-semibold text-[var(--accent)]">{chip}</span>
                         <span className="text-[#D4D7DD]">{gens.join(', ')}</span>
                       </div>
                     ))}
@@ -1247,9 +1248,9 @@ export function StoreAdminPortal() {
 
                 <form
                   onSubmit={handleAddChipsetRule}
-                  className="rounded-xl border border-[#22252C] bg-[#131417] p-5 space-y-3"
+                  className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3"
                 >
-                  <h3 className="font-display text-sm font-semibold text-[#F1F3F5]">
+                  <h3 className="font-display text-sm font-semibold text-[var(--text)]">
                     Add / Update Chipset Rule
                   </h3>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1272,23 +1273,23 @@ export function StoreAdminPortal() {
                 </form>
               </div>
 
-              <div className="rounded-xl border border-[#22252C] bg-[#131417] p-5 lg:col-span-6">
-                <h2 className="font-display text-sm font-semibold text-[#F1F3F5]">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 lg:col-span-6">
+                <h2 className="font-display text-sm font-semibold text-[var(--text)]">
                   GPU Benchmark FPS Tiers
                 </h2>
                 <div className="mt-3 space-y-3">
                   {data.referenceData.gpuFpsTiers.map((tier) => (
                     <div
                       key={tier.id}
-                      className="rounded-lg border border-[#22252C] bg-[#101114] p-3.5 text-xs"
+                      className="rounded-lg border border-[var(--line)] bg-[#101114] p-3.5 text-xs"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[#F1F3F5]">{tier.tierName}</span>
-                        <span className="font-mono text-[#8E94A0]">
+                        <span className="font-semibold text-[var(--text)]">{tier.tierName}</span>
+                        <span className="font-mono text-[var(--muted)]">
                           Score {tier.minBenchmark}–{tier.maxBenchmark}
                         </span>
                       </div>
-                      <p className="mt-1 text-[#9A9FA8]">
+                      <p className="mt-1 text-[var(--muted)]">
                         {tier.games.map((g) => `${g.game}: ${g.fps1440p}`).join(' · ')}
                       </p>
                     </div>
@@ -1302,13 +1303,13 @@ export function StoreAdminPortal() {
           {tab === 'settings' && (
             <form
               onSubmit={handleSaveSettings}
-              className="max-w-3xl rounded-xl border border-[#22252C] bg-[#131417] p-6 space-y-5"
+              className="max-w-3xl rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 space-y-5"
             >
               <div>
-                <h2 className="font-display text-lg font-bold text-[#F1F3F5]">
+                <h2 className="font-display text-lg font-semibold text-[var(--text)]">
                   GamingPcWala Showroom &amp; Delivery Settings
                 </h2>
-                <p className="mt-0.5 text-xs text-[#8E94A0]">
+                <p className="mt-0.5 text-xs text-[var(--muted)]">
                   Updates live phone numbers, WhatsApp quote routing, showroom address, GSTIN, and
                   assembly fee across the entire website.
                 </p>
@@ -1316,7 +1317,9 @@ export function StoreAdminPortal() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Store Name</label>
+                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
+                    Store Name
+                  </label>
                   <Input
                     required
                     value={settingsForm.name}
@@ -1453,14 +1456,12 @@ export function StoreAdminPortal() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-6 border-t border-[#22252C] pt-4 text-xs text-[#D4D7DD]">
+              <div className="flex flex-wrap gap-6 border-t border-[var(--line)] pt-4 text-xs text-[#D4D7DD]">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={settingsForm.razorpay}
-                    onChange={(e) =>
-                      setSettingsForm((s) => ({ ...s, razorpay: e.target.checked }))
-                    }
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, razorpay: e.target.checked }))}
                     className="h-4 w-4 accent-[#C81E2B]"
                   />
                   Enable Razorpay (UPI / Cards / Netbanking)
@@ -1567,7 +1568,7 @@ export function StoreAdminPortal() {
               className="font-mono text-xs"
             />
             {csvResult && (
-              <div className="rounded-lg border border-[#22252C] bg-[#101114] p-3 text-xs text-[#D4D7DD]">
+              <div className="rounded-lg border border-[var(--line)] bg-[#101114] p-3 text-xs text-[#D4D7DD]">
                 Imported: {csvResult.importedCount} · Updated: {csvResult.updatedCount} · Errors:{' '}
                 {csvResult.errorCount}
                 {csvResult.errors.length > 0 && (
@@ -1675,7 +1676,7 @@ export function StoreAdminPortal() {
                 <Input value={npSpecD} onChange={(e) => setNpSpecD(e.target.value)} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3 border-t border-[#22252C] pt-3">
+            <div className="grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
                   Initial Store Price (INR)
@@ -1738,7 +1739,11 @@ export function StoreAdminPortal() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Warranty</label>
-                <Input required value={pbWarranty} onChange={(e) => setPbWarranty(e.target.value)} />
+                <Input
+                  required
+                  value={pbWarranty}
+                  onChange={(e) => setPbWarranty(e.target.value)}
+                />
               </div>
             </div>
             <div>
@@ -1769,8 +1774,8 @@ export function StoreAdminPortal() {
                         }
                         className={`rounded-md border px-2.5 py-1 text-xs capitalize cursor-pointer ${
                           active
-                            ? 'border-[#C81E2B] bg-[#C81E2B]/15 text-[#F1F3F5]'
-                            : 'border-[#262930] bg-[#101114] text-[#9A9FA8]'
+                            ? 'border-[#C81E2B] bg-[#C81E2B]/15 text-[var(--text)]'
+                            : 'border-[#262930] bg-[#101114] text-[var(--muted)]'
                         }`}
                       >
                         {tag}
@@ -1784,7 +1789,7 @@ export function StoreAdminPortal() {
               <label className="mb-1.5 block text-xs font-medium text-[#D4D7DD]">
                 Included Components ({pbPartIds.length} selected)
               </label>
-              <div className="max-h-44 space-y-1 overflow-y-auto rounded-lg border border-[#22252C] bg-[#101114] p-3">
+              <div className="max-h-44 space-y-1 overflow-y-auto rounded-lg border border-[var(--line)] bg-[#101114] p-3">
                 {data?.globalParts
                   .filter((p) => p.category !== 'peripheral')
                   .map((p) => {
@@ -1804,7 +1809,7 @@ export function StoreAdminPortal() {
                           }
                           className="h-3.5 w-3.5 accent-[#C81E2B]"
                         />
-                        <span className="font-mono text-[10px] uppercase text-[#8E94A0]">
+                        <span className="font-mono text-[10px] uppercase text-[var(--muted)]">
                           {p.category}
                         </span>
                         <span className="truncate">{p.name}</span>
@@ -1828,19 +1833,19 @@ export function StoreAdminPortal() {
         >
           {invoiceOrder && data && (
             <div className="print-sheet space-y-4 text-xs text-[#D4D7DD]">
-              <div className="flex flex-wrap justify-between gap-4 border-b border-[#22252C] pb-4">
+              <div className="flex flex-wrap justify-between gap-4 border-b border-[var(--line)] pb-4">
                 <div>
-                  <p className="font-display text-base font-bold text-[#F1F3F5]">
+                  <p className="font-display text-base font-semibold text-[var(--text)]">
                     {data.store.name}
                   </p>
-                  <p className="mt-0.5 text-[#9A9FA8]">{data.store.address}</p>
-                  <p className="mt-0.5 font-mono text-[#9A9FA8]">
+                  <p className="mt-0.5 text-[var(--muted)]">{data.store.address}</p>
+                  <p className="mt-0.5 font-mono text-[var(--muted)]">
                     GSTIN: {data.store.gstNumber} · {data.store.phone}
                   </p>
                 </div>
                 <div className="text-right font-mono">
-                  <p className="font-bold text-[#F1F3F5]">{invoiceOrder.orderNumber}</p>
-                  <p className="text-[#9A9FA8]">{formatDateIN(invoiceOrder.createdAt)}</p>
+                  <p className="font-semibold text-[var(--text)]">{invoiceOrder.orderNumber}</p>
+                  <p className="text-[var(--muted)]">{formatDateIN(invoiceOrder.createdAt)}</p>
                   <p className="capitalize text-emerald-400">
                     Payment: {invoiceOrder.paymentStatus}
                   </p>
@@ -1848,23 +1853,25 @@ export function StoreAdminPortal() {
               </div>
 
               <div>
-                <p className="font-semibold text-[#F1F3F5]">Billed To: {invoiceOrder.customerName}</p>
-                <p className="text-[#9A9FA8]">
+                <p className="font-semibold text-[var(--text)]">
+                  Billed To: {invoiceOrder.customerName}
+                </p>
+                <p className="text-[var(--muted)]">
                   {invoiceOrder.customerEmail} · {invoiceOrder.customerPhone}
                 </p>
                 {invoiceOrder.fulfilmentType === 'delivery' && invoiceOrder.address ? (
-                  <p className="text-[#9A9FA8]">
+                  <p className="text-[var(--muted)]">
                     Ship To: {invoiceOrder.address.line1}, {invoiceOrder.address.city},{' '}
                     {invoiceOrder.address.state} — {invoiceOrder.address.pincode}
                   </p>
                 ) : (
-                  <p className="text-[#9A9FA8]">Fulfilment: Nehru Place Showroom Pickup</p>
+                  <p className="text-[var(--muted)]">Fulfilment: Nehru Place Showroom Pickup</p>
                 )}
               </div>
 
-              <div className="overflow-hidden rounded-lg border border-[#22252C]">
+              <div className="overflow-hidden rounded-lg border border-[var(--line)]">
                 <table className="w-full text-left">
-                  <thead className="bg-[#101114] text-[#8E94A0]">
+                  <thead className="bg-[#101114] text-[var(--muted)]">
                     <tr>
                       <th className="px-3 py-2">Description</th>
                       <th className="px-3 py-2 text-right">Qty</th>
@@ -1875,12 +1882,12 @@ export function StoreAdminPortal() {
                   <tbody className="divide-y divide-[#22252C]">
                     {invoiceOrder.items.map((item, idx) => (
                       <tr key={idx}>
-                        <td className="px-3 py-2 text-[#F1F3F5]">{item.name}</td>
+                        <td className="px-3 py-2 text-[var(--text)]">{item.name}</td>
                         <td className="px-3 py-2 text-right font-mono">{item.quantity}</td>
                         <td className="px-3 py-2 text-right font-mono">
                           {formatINR(item.unitPrice)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono font-semibold text-[#F1F3F5]">
+                        <td className="px-3 py-2 text-right font-mono font-semibold text-[var(--text)]">
                           {formatINR(item.unitPrice * item.quantity)}
                         </td>
                       </tr>
@@ -1893,12 +1900,12 @@ export function StoreAdminPortal() {
                 const taxable = Math.round(invoiceOrder.totalAmount / 1.18);
                 const gst = invoiceOrder.totalAmount - taxable;
                 return (
-                  <div className="space-y-1 border-t border-[#22252C] pt-3 text-right font-mono">
-                    <p className="text-[#9A9FA8]">Taxable Value: {formatINR(taxable)}</p>
-                    <p className="text-[#9A9FA8]">
+                  <div className="space-y-1 border-t border-[var(--line)] pt-3 text-right font-mono">
+                    <p className="text-[var(--muted)]">Taxable Value: {formatINR(taxable)}</p>
+                    <p className="text-[var(--muted)]">
                       GST @ 18% (CGST 9% + SGST 9% / IGST 18%): {formatINR(gst)}
                     </p>
-                    <p className="text-base font-bold text-[#F1F3F5]">
+                    <p className="text-base font-semibold text-[var(--text)]">
                       Grand Total: {formatINR(invoiceOrder.totalAmount)}
                     </p>
                   </div>

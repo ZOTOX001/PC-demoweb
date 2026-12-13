@@ -132,32 +132,32 @@ export function CheckoutView({ store }: { store: Store }) {
     <div>
       <main className="mx-auto max-w-[1220px] px-4 py-8 sm:px-6 lg:px-10">
         {confirmedOrder ? (
-          <div className="mx-auto max-w-2xl rounded-xl border border-[#22252C] bg-[#131417] p-8">
+          <div className="mx-auto max-w-2xl rounded-xl border border-[var(--line)] bg-[var(--surface)] p-8">
             <div className="flex items-center gap-3 text-emerald-400">
               <CheckCircle2 className="h-6 w-6" />
               <span className="text-sm font-semibold">Order Confirmed</span>
             </div>
-            <h1 className="mt-3 font-display text-2xl font-bold text-[#F1F3F5]">
+            <h1 className="mt-3 font-display text-2xl font-semibold text-[var(--text)]">
               Order {confirmedOrder.orderNumber} Placed with {store.name}
             </h1>
-            <p className="mt-2 text-sm text-[#9A9FA8]">
+            <p className="mt-2 text-sm text-[var(--muted)]">
               {confirmedOrder.fulfilmentType === 'pickup'
                 ? `Prepare for pickup at ${store.address}. We will notify you when your order is ready.`
                 : `Your order is scheduled for insured delivery to ${confirmedOrder.address?.line1}, ${confirmedOrder.address?.city}.`}
             </p>
 
-            <div className="mt-6 space-y-2 rounded-lg border border-[#22252C] bg-[#101114] p-5 text-sm">
+            <div className="mt-6 space-y-2 rounded-lg border border-[var(--line)] bg-[#101114] p-5 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#9A9FA8]">Payment Mode</span>
-                <span className="font-medium text-[#F1F3F5]">
+                <span className="text-[var(--muted)]">Payment Mode</span>
+                <span className="font-medium text-[var(--text)]">
                   {confirmedOrder.paymentMethod === 'razorpay'
                     ? `Razorpay Paid (${confirmedOrder.razorpayPaymentId})`
                     : 'Pay on Delivery / Pay at Showroom'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9A9FA8]">Total Amount (incl. GST)</span>
-                <span className="font-mono font-bold tabular-nums text-[#F1F3F5]">
+                <span className="text-[var(--muted)]">Total Amount (incl. GST)</span>
+                <span className="font-mono font-semibold tabular-nums text-[var(--text)]">
                   {formatINR(confirmedOrder.totalAmount)}
                 </span>
               </div>
@@ -177,7 +177,7 @@ export function CheckoutView({ store }: { store: Store }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#262930] bg-[#101114] px-4 text-xs font-medium text-[#F1F3F5] hover:bg-[#1A1C21]"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#262930] bg-[#101114] px-4 text-xs font-medium text-[var(--text)] hover:bg-[#1A1C21]"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                 Track via WhatsApp
@@ -185,11 +185,9 @@ export function CheckoutView({ store }: { store: Store }) {
             </div>
           </div>
         ) : storeItems.length === 0 ? (
-          <div className="rounded-xl border border-[#22252C] bg-[#131417] py-16 text-center">
-            <p className="text-base font-semibold text-[#F1F3F5]">
-              Your GamingPcWala bag is empty
-            </p>
-            <p className="mt-1 text-sm text-[#8E94A0]">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] py-16 text-center">
+            <h1 className="text-3xl font-semibold tracking-tight">Your cart is empty</h1>
+            <p className="mt-1 text-sm text-[var(--muted)]">
               Add parts, a signature prebuilt PC, or a custom build for pan-India home delivery or
               Nehru Place showroom pickup.
             </p>
@@ -208,13 +206,13 @@ export function CheckoutView({ store }: { store: Store }) {
         ) : (
           <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
-              <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6">
-                <h1 className="font-display text-xl font-bold text-[#F1F3F5]">
-                  Checkout · {store.name}
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+                <h1 className="font-display text-3xl tracking-tight font-semibold text-[var(--text)]">
+                  Checkout
                 </h1>
                 {!user && (
-                  <div className="mt-4 flex items-center justify-between rounded-lg border border-[#C81E2B]/40 bg-[#C81E2B]/10 p-3.5 text-xs text-[#F1F3F5]">
-                    <span>Sign in to save order history and track assembly progress.</span>
+                  <div className="mt-4 flex items-center justify-between rounded-lg border border-[#C81E2B]/40 bg-[#C81E2B]/10 p-3.5 text-xs text-[var(--text)]">
+                    <span>Sign in to place your order and track assembly.</span>
                     <Button size="sm" type="button" onClick={() => openAuthModal('login')}>
                       Sign In
                     </Button>
@@ -260,8 +258,8 @@ export function CheckoutView({ store }: { store: Store }) {
               </div>
 
               {/* Fulfilment Option */}
-              <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6">
-                <h2 className="font-display text-base font-semibold text-[#F1F3F5]">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+                <h2 className="font-display text-base font-semibold text-[var(--text)]">
                   Fulfilment Method
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -271,16 +269,17 @@ export function CheckoutView({ store }: { store: Store }) {
                     className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                       fulfilmentType === 'delivery'
                         ? 'border-[#C81E2B] bg-[#C81E2B]/10'
-                        : 'border-[#22252C] bg-[#101114] hover:border-[#343844]'
+                        : 'border-[var(--line)] bg-[#101114] hover:border-[#343844]'
                     }`}
                   >
-                    <Truck className="mt-0.5 h-4 w-4 text-[#EF4444] shrink-0" />
+                    <Truck className="mt-0.5 h-4 w-4 text-[var(--accent)] shrink-0" />
                     <div>
-                      <p className="text-sm font-semibold text-[#F1F3F5]">
+                      <p className="text-sm font-semibold text-[var(--text)]">
                         Pan-India Insured Home Delivery
                       </p>
-                      <p className="mt-0.5 text-xs text-[#9A9FA8]">
-                        Instapak foam-protected transit · {store.deliveryAreas.slice(0, 2).join(', ')}
+                      <p className="mt-0.5 text-xs text-[var(--muted)]">
+                        Instapak foam-protected transit ·{' '}
+                        {store.deliveryAreas.slice(0, 2).join(', ')}
                       </p>
                     </div>
                   </button>
@@ -291,15 +290,15 @@ export function CheckoutView({ store }: { store: Store }) {
                     className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                       fulfilmentType === 'pickup'
                         ? 'border-[#C81E2B] bg-[#C81E2B]/10'
-                        : 'border-[#22252C] bg-[#101114] hover:border-[#343844]'
+                        : 'border-[var(--line)] bg-[#101114] hover:border-[#343844]'
                     }`}
                   >
-                    <StoreIcon className="mt-0.5 h-4 w-4 text-[#EF4444] shrink-0" />
+                    <StoreIcon className="mt-0.5 h-4 w-4 text-[var(--accent)] shrink-0" />
                     <div>
-                      <p className="text-sm font-semibold text-[#F1F3F5]">
+                      <p className="text-sm font-semibold text-[var(--text)]">
                         Nehru Place Showroom Pickup
                       </p>
-                      <p className="mt-0.5 text-xs text-[#9A9FA8]">
+                      <p className="mt-0.5 text-xs text-[var(--muted)]">
                         Collect directly from Kusal Bazar, {store.city} · Free
                       </p>
                     </div>
@@ -307,9 +306,9 @@ export function CheckoutView({ store }: { store: Store }) {
                 </div>
 
                 {fulfilmentType === 'pickup' ? (
-                  <p className="mt-4 rounded-lg border border-[#22252C] bg-[#101114] p-3.5 text-xs text-[#9A9FA8]">
-                    Pickup Location: <strong className="text-[#F1F3F5]">{store.address}</strong> (
-                    {store.workingHours})
+                  <p className="mt-4 rounded-lg border border-[var(--line)] bg-[#101114] p-3.5 text-xs text-[var(--muted)]">
+                    Pickup Location: <strong className="text-[var(--text)]">{store.address}</strong>{' '}
+                    ({store.workingHours})
                   </p>
                 ) : (
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -351,8 +350,8 @@ export function CheckoutView({ store }: { store: Store }) {
               </div>
 
               {/* Payment Method */}
-              <div className="rounded-xl border border-[#22252C] bg-[#131417] p-6">
-                <h2 className="font-display text-base font-semibold text-[#F1F3F5]">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+                <h2 className="font-display text-base font-semibold text-[var(--text)]">
                   Payment Method (INR)
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -363,13 +362,13 @@ export function CheckoutView({ store }: { store: Store }) {
                       className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                         paymentMethod === 'razorpay'
                           ? 'border-[#C81E2B] bg-[#C81E2B]/10'
-                          : 'border-[#22252C] bg-[#101114] hover:border-[#343844]'
+                          : 'border-[var(--line)] bg-[#101114] hover:border-[#343844]'
                       }`}
                     >
-                      <CreditCard className="mt-0.5 h-4 w-4 text-[#EF4444] shrink-0" />
+                      <CreditCard className="mt-0.5 h-4 w-4 text-[var(--accent)] shrink-0" />
                       <div>
-                        <p className="text-sm font-semibold text-[#F1F3F5]">Razorpay (INR)</p>
-                        <p className="mt-0.5 text-xs text-[#9A9FA8]">
+                        <p className="text-sm font-semibold text-[var(--text)]">Razorpay (INR)</p>
+                        <p className="mt-0.5 text-xs text-[var(--muted)]">
                           UPI, Credit/Debit Card, Netbanking
                         </p>
                       </div>
@@ -382,15 +381,15 @@ export function CheckoutView({ store }: { store: Store }) {
                       className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                         paymentMethod === 'pay_at_store'
                           ? 'border-[#C81E2B] bg-[#C81E2B]/10'
-                          : 'border-[#22252C] bg-[#101114] hover:border-[#343844]'
+                          : 'border-[var(--line)] bg-[#101114] hover:border-[#343844]'
                       }`}
                     >
                       <ShieldCheck className="mt-0.5 h-4 w-4 text-emerald-400 shrink-0" />
                       <div>
-                        <p className="text-sm font-semibold text-[#F1F3F5]">
+                        <p className="text-sm font-semibold text-[var(--text)]">
                           Pay on Delivery / Pay at Showroom
                         </p>
-                        <p className="mt-0.5 text-xs text-[#9A9FA8]">
+                        <p className="mt-0.5 text-xs text-[var(--muted)]">
                           Reserve parts now, settle on dispatch confirmation or showroom pickup
                         </p>
                       </div>
@@ -402,42 +401,44 @@ export function CheckoutView({ store }: { store: Store }) {
 
             {/* Order Summary */}
             <div className="lg:col-span-5">
-              <div className="sticky top-24 rounded-xl border border-[#22252C] bg-[#131417] p-6">
-                <h2 className="font-display text-base font-semibold text-[#F1F3F5]">
+              <div className="sticky top-24 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+                <h2 className="font-display text-base font-semibold text-[var(--text)]">
                   Order Summary
                 </h2>
                 <div className="mt-4 divide-y divide-[#22252C]">
                   {storeItems.map((item) => (
                     <div key={item.id} className="flex justify-between gap-3 py-3 text-xs">
                       <div className="min-w-0">
-                        <p className="font-medium text-[#F1F3F5]">{item.name}</p>
-                        <p className="text-[#8E94A0]">Qty {item.quantity}</p>
+                        <p className="font-medium text-[var(--text)]">{item.name}</p>
+                        <p className="text-[var(--muted)]">Qty {item.quantity}</p>
                       </div>
-                      <span className="font-mono font-semibold tabular-nums text-[#F1F3F5] shrink-0">
+                      <span className="font-mono font-semibold tabular-nums text-[var(--text)] shrink-0">
                         {formatINR(item.unitPrice * item.quantity)}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-4 space-y-2 border-t border-[#22252C] pt-4 text-sm">
-                  <div className="flex justify-between text-[#9A9FA8]">
+                <div className="mt-4 space-y-2 border-t border-[var(--line)] pt-4 text-sm">
+                  <div className="flex justify-between text-[var(--muted)]">
                     <span>Parts / Systems Subtotal</span>
-                    <span className="font-mono tabular-nums text-[#D4D7DD]">{formatINR(subtotal)}</span>
+                    <span className="font-mono tabular-nums text-[#D4D7DD]">
+                      {formatINR(subtotal)}
+                    </span>
                   </div>
                   {assemblyFee > 0 && (
-                    <div className="flex justify-between text-[#9A9FA8]">
+                    <div className="flex justify-between text-[var(--muted)]">
                       <span>Store Assembly & Stress Test</span>
                       <span className="font-mono tabular-nums text-[#D4D7DD]">
                         {formatINR(assemblyFee)}
                       </span>
                     </div>
                   )}
-                  <div className="flex justify-between text-xs text-[#8E94A0]">
+                  <div className="flex justify-between text-xs text-[var(--muted)]">
                     <span>Included GST (18%)</span>
                     <span className="font-mono tabular-nums">{formatINR(gstIncluded)}</span>
                   </div>
-                  <div className="flex justify-between border-t border-[#22252C] pt-3 text-base font-bold text-[#F1F3F5]">
+                  <div className="flex justify-between border-t border-[var(--line)] pt-3 text-base font-semibold text-[var(--text)]">
                     <span>Total Payable</span>
                     <span className="font-mono tabular-nums">{formatINR(totalAmount)}</span>
                   </div>
@@ -451,7 +452,7 @@ export function CheckoutView({ store }: { store: Store }) {
                       : `Confirm Order (${formatINR(totalAmount)})`}
                 </Button>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#22252C] pt-4 text-xs text-[#9A9FA8]">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-4 text-xs text-[var(--muted)]">
                   <span>Need a custom GST quote?</span>
                   <div className="flex items-center gap-3">
                     <a
@@ -461,16 +462,16 @@ export function CheckoutView({ store }: { store: Store }) {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#F1F3F5] hover:text-[#EF4444]"
+                      className="inline-flex items-center gap-1 font-medium text-[var(--text)] hover:text-[var(--accent)]"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                       WhatsApp
                     </a>
                     <a
                       href={getPhoneHref(store.phone)}
-                      className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[#F1F3F5]"
+                      className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[var(--text)]"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#EF4444]" />
+                      <Phone className="h-3.5 w-3.5 text-[var(--accent)]" />
                       Call
                     </a>
                   </div>
@@ -487,15 +488,17 @@ export function CheckoutView({ store }: { store: Store }) {
             description="Complete payment in Indian Rupees (Sandbox Test Mode)."
           >
             <div className="space-y-4">
-              <div className="rounded-lg border border-[#22252C] bg-[#101114] p-4">
-                <p className="font-mono text-xs text-[#8E94A0]">Merchant GSTIN: {store.gstNumber}</p>
-                <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F1F3F5]">
+              <div className="rounded-lg border border-[var(--line)] bg-[#101114] p-4">
+                <p className="font-mono text-xs text-[var(--muted)]">
+                  Merchant GSTIN: {store.gstNumber}
+                </p>
+                <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[var(--text)]">
                   {formatINR(totalAmount)}
                 </p>
               </div>
-              <div className="space-y-2 text-xs text-[#9A9FA8]">
+              <div className="space-y-2 text-xs text-[var(--muted)]">
                 <p className="font-medium text-[#D4D7DD]">Selected Payment Rail</p>
-                <div className="rounded-lg border border-[#C81E2B]/40 bg-[#C81E2B]/10 p-3 text-[#F1F3F5]">
+                <div className="rounded-lg border border-[#C81E2B]/40 bg-[#C81E2B]/10 p-3 text-[var(--text)]">
                   UPI / Instant Card Authorization (Razorpay INR Test Mode)
                 </div>
               </div>
