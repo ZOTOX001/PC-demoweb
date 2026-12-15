@@ -43,6 +43,11 @@ export function DepartmentRail() {
   const toggle = useRef<HTMLButtonElement>(null);
   const openCart = useCartStore(s => s.setCartOpen);
   useEffect(() => {
+    const showCategories = () => setOpen(true);
+    window.addEventListener('store:open-categories', showCategories);
+    return () => window.removeEventListener('store:open-categories', showCategories);
+  }, []);
+  useEffect(() => {
     if (!open) return;
     function outside(event: PointerEvent) {
       if (!rail.current?.contains(event.target as Node)) setOpen(false);

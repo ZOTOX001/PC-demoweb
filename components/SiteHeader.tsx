@@ -130,9 +130,12 @@ export function SiteHeader() {
         </div>
       </div>
       {pathname === '/' && <nav className="hero-shortcuts" aria-label="Store sections">
-        {storefrontLinks.map(([url,label])=><Link key={url} href={url} className={url === '/builder' ? 'builder-nav-link' : undefined} aria-current={url === '/' ? 'page' : undefined}>
-          {url === '/builder' ? <><Wrench size={15} aria-hidden="true"/><span>{label}</span><small>Start building</small></> : label}
-        </Link>)}
+        <button className="hero-category-toggle" type="button" aria-label="Open all categories" aria-controls="rail-links" onClick={() => window.dispatchEvent(new Event('store:open-categories'))}><Menu size={18}/></button>
+        <div className="hero-shortcut-links">
+          {storefrontLinks.map(([url,label])=><Link key={url} href={url} className={url === '/builder' ? 'builder-nav-link' : undefined} aria-current={url === '/' ? 'page' : undefined}>
+            {url === '/builder' ? <><Wrench size={15} aria-hidden="true"/><span>{label}</span><small>Start building</small></> : label}
+          </Link>)}
+        </div>
         <span className="hero-trust-label">Trusted Brands &amp; Genuine Products</span>
       </nav>}
       {searching && (
