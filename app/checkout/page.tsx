@@ -5,7 +5,7 @@ import { getPrimaryStore, readDb } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Checkout | GamingPcWala',
+  title: 'Checkout | Brand Name',
   robots: { index: false, follow: false },
 };
 

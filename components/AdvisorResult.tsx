@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+﻿import { ContactLink } from './ContactLink';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowRight, Calendar, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
@@ -123,14 +124,14 @@ function BuildResult({
             Book delivery or pickup
           </Button>
           <div className="advisor-contact">
-            <a href={quote} target="_blank" rel="noreferrer">
+            <ContactLink href={quote} target="_blank" rel="noreferrer">
               <MessageCircle />
               WhatsApp quote
-            </a>
-            <a href={getPhoneHref(store.phone)}>
+            </ContactLink>
+            <ContactLink href={getPhoneHref(store.phone)}>
               <Phone />
               Call store
-            </a>
+            </ContactLink>
           </div>
         </div>
       </aside>

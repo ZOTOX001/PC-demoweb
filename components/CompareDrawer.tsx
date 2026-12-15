@@ -19,7 +19,7 @@ export function CompareDrawer() {
       >
         {entries.length === 0 ? (
           <p className="py-8 text-center text-sm text-[#9A9FA8]">
-            Select up to 3 components or prebuilt rigs from GamingPcWala to compare specs side by
+            Select up to 3 components or prebuilt rigs from Brand Name to compare specs side by
             side.
           </p>
         ) : (

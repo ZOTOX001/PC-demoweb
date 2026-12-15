@@ -6,16 +6,16 @@ import { buildAbsoluteUrl, DEFAULT_OG_IMAGE } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Signature Prebuilt Gaming PCs & Workstations | GamingPcWala',
+  title: 'Signature Prebuilt Gaming PCs & Workstations | Brand Name',
   description:
-    'Ready-to-ship custom gaming PCs, 4K editing rigs, and AI workstations assembled & stress-tested for 72 hours at GamingPcWala Nehru Place with insured pan-India home delivery.',
+    'Ready-to-ship custom gaming PCs, 4K editing rigs, and AI workstations assembled & stress-tested for 72 hours at Brand Name with insured pan-India home delivery.',
   alternates: {
     canonical: buildAbsoluteUrl('/prebuilts'),
   },
   openGraph: {
-    title: 'Signature Prebuilt Gaming PCs & Workstations | GamingPcWala',
+    title: 'Signature Prebuilt Gaming PCs & Workstations | Brand Name',
     description:
-      '72-hour burn-in tested gaming PCs & creator workstations delivered safely anywhere in India from Nehru Place, New Delhi.',
+      '72-hour burn-in tested gaming PCs & creator workstations delivered safely anywhere in India from our workshop.',
     url: buildAbsoluteUrl('/prebuilts'),
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },

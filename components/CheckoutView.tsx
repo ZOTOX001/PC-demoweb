@@ -1,5 +1,6 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import Link from 'next/link';
 import { useState } from 'react';
 import {
@@ -40,8 +41,8 @@ export function CheckoutView({ store }: { store: Store }) {
   );
   const [line1, setLine1] = useState(user?.addresses[0]?.line1 || '');
   const [city, setCity] = useState(user?.addresses[0]?.city || store.city);
-  const [stateName, setStateName] = useState(user?.addresses[0]?.state || 'Delhi');
-  const [pincode, setPincode] = useState(user?.addresses[0]?.pincode || '110019');
+  const [stateName, setStateName] = useState(user?.addresses[0]?.state || '');
+  const [pincode, setPincode] = useState(user?.addresses[0]?.pincode || '');
 
   const [placing, setPlacing] = useState(false);
   const [razorpayDialogOpen, setRazorpayDialogOpen] = useState(false);
@@ -170,9 +171,9 @@ export function CheckoutView({ store }: { store: Store }) {
               <Link href="/shop">
                 <Button variant="outline">Continue Shopping</Button>
               </Link>
-              <a
+              <ContactLink
                 href={buildWhatsAppUrl(
-                  `Hi GamingPcWala, I placed order ${confirmedOrder.orderNumber} (${formatINR(confirmedOrder.totalAmount)}). Please confirm dispatch updates.`,
+                  `Hello, I placed order ${confirmedOrder.orderNumber} (${formatINR(confirmedOrder.totalAmount)}). Please confirm dispatch updates.`,
                   store
                 )}
                 target="_blank"
@@ -181,7 +182,7 @@ export function CheckoutView({ store }: { store: Store }) {
               >
                 <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                 Track via WhatsApp
-              </a>
+              </ContactLink>
             </div>
           </div>
         ) : storeItems.length === 0 ? (
@@ -189,7 +190,7 @@ export function CheckoutView({ store }: { store: Store }) {
             <h1 className="text-3xl font-semibold tracking-tight">Your cart is empty</h1>
             <p className="mt-1 text-sm text-[var(--muted)]">
               Add parts, a signature prebuilt PC, or a custom build for pan-India home delivery or
-              Nehru Place showroom pickup.
+              showroom pickup.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link href="/shop">
@@ -228,7 +229,7 @@ export function CheckoutView({ store }: { store: Store }) {
                       required
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Arjun Nair"
+                      placeholder="Full name"
                     />
                   </div>
                   <div>
@@ -251,7 +252,7 @@ export function CheckoutView({ store }: { store: Store }) {
                       required
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
-                      placeholder="arjun@example.in"
+                      placeholder="customer@example.com"
                     />
                   </div>
                 </div>
@@ -296,10 +297,10 @@ export function CheckoutView({ store }: { store: Store }) {
                     <StoreIcon className="mt-0.5 h-4 w-4 text-[var(--accent)] shrink-0" />
                     <div>
                       <p className="text-sm font-semibold text-[var(--text)]">
-                        Nehru Place Showroom Pickup
+                        Showroom Pickup
                       </p>
                       <p className="mt-0.5 text-xs text-[var(--muted)]">
-                        Collect directly from Kusal Bazar, {store.city} · Free
+                        Collect directly from the showroom · Free
                       </p>
                     </div>
                   </button>
@@ -455,9 +456,9 @@ export function CheckoutView({ store }: { store: Store }) {
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-4 text-xs text-[var(--muted)]">
                   <span>Need a custom GST quote?</span>
                   <div className="flex items-center gap-3">
-                    <a
+                    <ContactLink
                       href={buildWhatsAppUrl(
-                        `Hi GamingPcWala, I'm checking out ${storeItems.map((i) => `${i.name} x${i.quantity}`).join(', ')} (${formatINR(totalAmount)}). Can you assist?`,
+                        `Hello, I'm checking out ${storeItems.map((i) => `${i.name} x${i.quantity}`).join(', ')} (${formatINR(totalAmount)}). Can you assist?`,
                         store
                       )}
                       target="_blank"
@@ -466,14 +467,14 @@ export function CheckoutView({ store }: { store: Store }) {
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                       WhatsApp
-                    </a>
-                    <a
+                    </ContactLink>
+                    <ContactLink
                       href={getPhoneHref(store.phone)}
                       className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[var(--text)]"
                     >
                       <Phone className="h-3.5 w-3.5 text-[var(--accent)]" />
                       Call
-                    </a>
+                    </ContactLink>
                   </div>
                 </div>
               </div>

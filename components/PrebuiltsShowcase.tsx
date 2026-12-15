@@ -1,5 +1,6 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -68,10 +69,10 @@ export function PrebuiltsShowcase({
 
   return (
     <>
-      <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
+      <main className="retail-catalog mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="workspace-heading flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-xs text-[var(--accent)]">Assembled in Nehru Place</p>
+            <p className="font-mono text-xs text-[var(--accent)]">Assembled in-store</p>
             <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
               Prebuilt PCs
             </h1>
@@ -82,9 +83,9 @@ export function PrebuiltsShowcase({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <a
+            <ContactLink
               href={buildWhatsAppUrl(
-                'Hi GamingPcWala, I want help choosing a prebuilt gaming PC for home delivery.',
+                'Hello, I want help choosing a prebuilt gaming PC for home delivery.',
                 store
               )}
               target="_blank"
@@ -93,14 +94,14 @@ export function PrebuiltsShowcase({
             >
               <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
               WhatsApp Quote
-            </a>
-            <a
+            </ContactLink>
+            <ContactLink
               href={getPhoneHref(store.phone)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[var(--text)] hover:border-[#3A3E48]"
             >
               <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
               {store.phone}
-            </a>
+            </ContactLink>
           </div>
         </div>
 
@@ -114,7 +115,7 @@ export function PrebuiltsShowcase({
                 onClick={() => setSelectedTag(tag)}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize whitespace-nowrap cursor-pointer transition-colors ${
                   selectedTag === tag
-                    ? 'bg-[#F1F3F5] text-[#0B0B0D]'
+                    ? 'bg-red-50 text-red-800'
                     : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
@@ -128,7 +129,7 @@ export function PrebuiltsShowcase({
         </div>
 
         {/* Prebuilt Cards */}
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="example-grid prebuilt-list mt-6">
           {filtered.map((pb) => {
             const compareId = `${store.slug}:prebuilt:${pb.id}`;
             const isCompared = compareEntries.some((e) => e.id === compareId);
@@ -148,7 +149,7 @@ export function PrebuiltsShowcase({
               >
                 <Link
                   href={`/product/${pb.id}?type=prebuilt`}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#242424]"
+                  className="relative prebuilt-cover w-full overflow-hidden bg-white"
                 >
                   <Image
                     src={pb.images[0] || '/images/gaming-rig-studio.jpg'}
@@ -159,13 +160,13 @@ export function PrebuiltsShowcase({
                   />
                 </Link>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-3">
                   <div>
                     <div className="flex items-center justify-between text-xs text-[var(--muted)]">
                       <span className="font-mono text-xs ">
                         {pb.useCaseTags.map((t) => (t === 'ai_ml' ? 'AI/ML' : t)).join(' · ')}
                       </span>
-                      <span className="font-mono tabular-nums text-emerald-400">
+                      <span className="font-mono tabular-nums text-emerald-700">
                         {pb.stock > 0 ? `${pb.stock} ready` : 'Out of stock'}
                       </span>
                     </div>
@@ -180,7 +181,7 @@ export function PrebuiltsShowcase({
                       {pb.description}
                     </p>
 
-                    <BuildSheet lines={pb.partsDetail.map((part) => ({ part }))} />
+                    <details className="prebuilt-specs"><summary>Specifications</summary><BuildSheet lines={pb.partsDetail.map((part) => ({ part }))} /></details>
                   </div>
 
                   <div className="mt-6 border-t border-[var(--line)] pt-4 space-y-3">
@@ -231,11 +232,11 @@ export function PrebuiltsShowcase({
                             quantity: 1,
                           });
                           setCartOpen(true);
-                          toast.success(`Added ${pb.name} to bag`);
+                          toast.success(`Added ${pb.name} to cart`);
                         }}
                       >
                         <ShoppingBag className="h-3.5 w-3.5" />
-                        Add to Bag
+                        Add to cart
                       </Button>
                       <Button size="sm" variant="dark" onClick={() => setBookingPrebuilt(pb)}>
                         <Calendar className="h-3.5 w-3.5" />
@@ -247,12 +248,12 @@ export function PrebuiltsShowcase({
                       <button
                         type="button"
                         onClick={() => handleCustomizeInBuilder(pb)}
-                        className="inline-flex items-center gap-1 font-medium text-[#D4D7DD] hover:text-[var(--accent)] cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1 font-medium text-[var(--text)] hover:text-[var(--accent)] cursor-pointer transition-colors"
                       >
                         <Wrench className="h-3 w-3" />
                         Customize in Builder
                       </button>
-                      <a
+                      <ContactLink
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -260,7 +261,7 @@ export function PrebuiltsShowcase({
                       >
                         <MessageCircle className="h-3 w-3 text-[var(--accent)]" />
                         WhatsApp Quote
-                      </a>
+                      </ContactLink>
                     </div>
                   </div>
                 </div>

@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
 
     const isRazorpay = input.paymentMethod === 'razorpay';
     const now = new Date().toISOString();
-    const orderNumber = `GPW-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderNumber = `PC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const newOrder: Order = {
       id: `ord-${crypto.randomUUID().slice(0, 8)}`,

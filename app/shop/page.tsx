@@ -6,16 +6,16 @@ import { buildAbsoluteUrl, buildStoreJsonLd, DEFAULT_OG_IMAGE } from '@/lib/seo'
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Shop Genuine PC Components | GamingPcWala Nehru Place',
+  title: 'Shop Genuine PC Components | Brand Name',
   description:
-    'Browse live in-stock GPUs, CPUs, motherboards, DDR5 RAM, NVMe SSDs, PSUs, and cooling at GamingPcWala Nehru Place, New Delhi. GST invoice & insured pan-India home delivery.',
+    'Browse live in-stock GPUs, CPUs, motherboards, DDR5 RAM, NVMe SSDs, PSUs, and cooling at the store. GST invoice & insured pan-India home delivery.',
   alternates: {
     canonical: buildAbsoluteUrl('/shop'),
   },
   openGraph: {
-    title: 'Shop Genuine PC Components | GamingPcWala',
+    title: 'Shop Genuine PC Components | Brand Name',
     description:
-      'Live Nehru Place pricing on RTX GPUs, Ryzen & Intel CPUs, motherboards, RAM, and SSDs with insured pan-India home delivery.',
+      'Live store pricing on RTX GPUs, Ryzen & Intel CPUs, motherboards, RAM, and SSDs with insured pan-India home delivery.',
     url: buildAbsoluteUrl('/shop'),
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },
@@ -43,6 +43,7 @@ export default async function ShopPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <StorefrontCatalog
+        key={JSON.stringify([category, q])}
         store={store}
         initialItems={items}
         initialReviews={reviews}

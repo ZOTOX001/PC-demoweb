@@ -11,6 +11,7 @@ import {
 } from '@/lib/seo';
 import './globals.css';
 import './storefront.css';
+import './retail.css';
 
 const dmSans = localFont({
   src: './fonts/dm-sans.woff2',
@@ -23,9 +24,9 @@ const jetbrainsMono = localFont({
   variable: '--font-jetbrains-mono',
 });
 const siteUrl = getSiteUrl();
-const rootTitle = 'GamingPcWala – Custom Gaming PCs in Delhi & Pan-India';
+const rootTitle = 'Brand Name – Custom Gaming PCs with Pan-India Delivery';
 const rootDescription =
-  'Build verified custom gaming PCs, buy components, or order prebuilt rigs from GamingPcWala in Nehru Place, New Delhi with insured pan-India delivery.';
+  'Build verified custom gaming PCs, buy components, or order prebuilt rigs from the store with insured pan-India delivery.';
 
 export const viewport: Viewport = {
   themeColor: '#0B0B0D',
@@ -34,17 +35,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: rootTitle,
-    template: '%s | GamingPcWala',
-  },
+  title: rootTitle,
   description: rootDescription,
   applicationName: SITE_NAME,
   keywords: [
-    'GamingPcWala',
+    'Brand Name',
     'custom gaming PC India',
-    'custom PC builder Delhi',
-    'Nehru Place gaming PC',
+    'custom PC builder',
+    'custom gaming PC',
     'prebuilt gaming PC India',
     'PC components online India',
     'RTX gaming PC India',
@@ -75,7 +73,7 @@ export const metadata: Metadata = {
         url: buildAbsoluteUrl(DEFAULT_OG_IMAGE),
         width: 1600,
         height: 900,
-        alt: 'GamingPcWala flagship matte carbon custom gaming PC built in New Delhi',
+        alt: 'Gaming desk with a desktop PC and illuminated peripherals',
       },
     ],
   },

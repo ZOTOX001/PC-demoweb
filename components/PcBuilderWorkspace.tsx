@@ -1,5 +1,6 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -301,13 +302,13 @@ export function PcBuilderWorkspace({
   const whatsappBuildHref = useMemo(() => {
     if (selectedList.length === 0) {
       return buildWhatsAppUrl(
-        `Hi GamingPcWala, I want help planning a custom PC build for home delivery.`,
+        `Hello, I want help planning a custom PC build for home delivery.`,
         store
       );
     }
     return buildWhatsAppUrl(
       buildCustomPcQuoteMessage({
-        buildName: buildName || 'Custom GamingPcWala PC',
+        buildName: buildName || 'Custom PC',
         parts: selectedList.map((entry) => ({
           category: entry.slot,
           name: entry.item.part.name,
@@ -753,7 +754,7 @@ export function PcBuilderWorkspace({
                   </div>
                 )}
                 <div className="grid grid-cols-2 gap-2">
-                  <a
+                  <ContactLink
                     href={whatsappBuildHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -761,14 +762,14 @@ export function PcBuilderWorkspace({
                   >
                     <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                     WhatsApp quote
-                  </a>
-                  <a
+                  </ContactLink>
+                  <ContactLink
                     href={getPhoneHref(store.phone)}
                     className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[#D4D7DD] hover:border-[#343844] hover:bg-[#1A1C21] transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5 text-[var(--accent)]" />
                     Call the store
-                  </a>
+                  </ContactLink>
                 </div>
 
                 {hasParts && (
@@ -886,7 +887,7 @@ export function PcBuilderWorkspace({
           open={bookingOpen}
           onOpenChange={setBookingOpen}
           store={store}
-          itemTitle={buildName || 'Custom GamingPcWala PC'}
+          itemTitle={buildName || 'Custom PC'}
           buildSummary={buildBookingSummary}
           partIds={selectedList.map((x) => x.item.part.id)}
           estimatedTotal={grandTotal}

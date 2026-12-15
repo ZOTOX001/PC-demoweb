@@ -63,15 +63,6 @@
 .site-row {
   min-height: 64px;
 }
-.wordmark {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-.wordmark svg {
-  width: 32px;
-  color: var(--accent);
-}
 .site-row nav {
   gap: clamp(16px, 2vw, 32px);
 }
@@ -436,13 +427,6 @@
   .site-row {
     min-height: 60px;
   }
-  .wordmark {
-    font-size: 17px;
-    gap: 4px;
-  }
-  .wordmark svg {
-    width: 24px;
-  }
   .site-actions {
     gap: 0;
   }
@@ -520,9 +504,6 @@
   }
 }
 @media (max-width: 375px) {
-  .wordmark svg {
-    display: none;
-  }
   .site-actions > * {
     min-width: 32px;
   }

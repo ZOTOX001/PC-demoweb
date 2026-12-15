@@ -1,15 +1,15 @@
 import { Part, PrebuiltPC, Review, Store } from './types';
 
-export const SITE_NAME = 'GamingPcWala';
-export const DEFAULT_STORE_SLUG = 'gamingpcwala';
-export const DEFAULT_OG_IMAGE = '/images/hero-studio.jpg';
+export const SITE_NAME = 'Brand Name';
+export const DEFAULT_STORE_SLUG = 'demo-store';
+export const DEFAULT_OG_IMAGE = '/photos/gaming-room.jpg';
 
 export function getSiteUrl(): string {
   const envUrl = process.env.APP_URL?.trim();
   if (envUrl && envUrl !== 'MY_APP_URL' && /^https?:\/\//i.test(envUrl)) {
     return envUrl.replace(/\/+$/, '');
   }
-  return 'https://gamingpcwala.in';
+  return 'http://localhost:3001';
 }
 
 export function buildAbsoluteUrl(path: string): string {
@@ -25,25 +25,14 @@ export function buildRootJsonLd() {
       '@context': 'https://schema.org',
       '@type': 'ComputerStore',
       '@id': `${siteUrl}/#store`,
-      name: 'GamingPcWala',
+      name: 'Brand Name',
       url: siteUrl,
       image: buildAbsoluteUrl(DEFAULT_OG_IMAGE),
-      logo: buildAbsoluteUrl('/images/workstation-studio.jpg'),
       description:
-        'Custom gaming PCs, creator workstations, prebuilt rigs, and genuine PC components built in Nehru Place, New Delhi with insured pan-India home delivery.',
-      telephone: '+91-99900-11431',
-      email: 'sales@gamingpcwala.in',
+        'Custom gaming PCs, creator workstations, prebuilt rigs, and genuine PC components built to order with insured pan-India home delivery.',
       priceRange: '₹₹₹',
       currenciesAccepted: 'INR',
       paymentAccepted: 'Razorpay UPI, Credit Card, Debit Card, NetBanking, Cash on Delivery, Pay at Store',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'G-8, Ground Floor, Kusal Bazar, 33-34 Nehru Place',
-        addressLocality: 'New Delhi',
-        addressRegion: 'DL',
-        postalCode: '110019',
-        addressCountry: 'IN',
-      },
       areaServed: {
         '@type': 'Country',
         name: 'India',
@@ -61,7 +50,7 @@ export function buildRootJsonLd() {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
-      name: 'GamingPcWala',
+      name: 'Brand Name',
       url: siteUrl,
       potentialAction: {
         '@type': 'SearchAction',
@@ -91,15 +80,13 @@ export function buildStoreJsonLd(store: Store, reviews: Review[]) {
       url: siteUrl,
       image: buildAbsoluteUrl(store.bannerImage || DEFAULT_OG_IMAGE),
       description: store.tagline,
-      telephone: store.phone,
+      telephone: store.phone || undefined,
       email: store.email,
       currenciesAccepted: 'INR',
       address: {
         '@type': 'PostalAddress',
         streetAddress: store.address,
-        addressLocality: store.city,
-        addressRegion: 'DL',
-        postalCode: '110019',
+        addressLocality: store.city || undefined,
         addressCountry: 'IN',
       },
       areaServed: {
@@ -120,7 +107,7 @@ export function buildStoreJsonLd(store: Store, reviews: Review[]) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'GamingPcWala', item: siteUrl },
+        { '@type': 'ListItem', position: 1, name: 'Brand Name', item: siteUrl },
         { '@type': 'ListItem', position: 2, name: 'Shop Components', item: shopUrl },
       ],
     },
@@ -193,7 +180,7 @@ export function buildProductJsonLd(params: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'GamingPcWala', item: siteUrl },
+        { '@type': 'ListItem', position: 1, name: 'Brand Name', item: siteUrl },
         {
           '@type': 'ListItem',
           position: 2,

@@ -1,5 +1,6 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import { HardwareImage } from './HardwareImage';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -139,7 +140,7 @@ export function StorefrontCatalog({
       }
       setReviews((prev) => [data.review, ...prev]);
       setReviewComment('');
-      toast.success('Thank you for reviewing GamingPcWala');
+      toast.success('Thank you for reviewing Brand Name');
     } catch {
       toast.error('Network error submitting review');
     } finally {
@@ -161,13 +162,13 @@ export function StorefrontCatalog({
   ];
 
   const generalWaUrl = buildWhatsAppUrl(
-    'Hi GamingPcWala, I am browsing PC components on your website and need a bulk/part quote for home delivery.',
+    'Hello, I am browsing PC components on your website and need a bulk/part quote for home delivery.',
     store
   );
 
   return (
     <>
-      <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
+      <main className="retail-catalog mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         {/* Compact Single-Brand Catalog Header */}
         <div className="workspace-heading flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -181,7 +182,7 @@ export function StorefrontCatalog({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <a
+            <ContactLink
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -189,14 +190,14 @@ export function StorefrontCatalog({
             >
               <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
               Ask for a quote
-            </a>
-            <a
+            </ContactLink>
+            <ContactLink
               href={getPhoneHref(store.phone)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[var(--text)] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors whitespace-nowrap"
             >
               <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
               {store.phone}
-            </a>
+            </ContactLink>
             <Link href="/builder">
               <Button size="sm" variant="primary">
                 <Wrench className="h-3.5 w-3.5" />
@@ -217,7 +218,7 @@ export function StorefrontCatalog({
                 onClick={() => setCategory(cat)}
                 className={`rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   category === cat
-                    ? 'border-[#57575a] bg-[#303032] text-[var(--text)]'
+                    ? 'border-red-700 bg-red-50 text-red-800'
                     : 'border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[#343844] hover:text-[var(--text)]'
                 }`}
               >
@@ -284,7 +285,7 @@ export function StorefrontCatalog({
         {/* Product Grid */}
         {filteredItems.length === 0 ? (
           <div className="mt-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] py-16 text-center">
-            <p className="text-sm font-medium text-[#D4D7DD]">
+            <p className="text-sm font-medium text-[var(--text)]">
               No components match your current filters.
             </p>
             <Button
@@ -303,7 +304,7 @@ export function StorefrontCatalog({
             </Button>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="catalog-product-grid mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredItems.map((item) => {
               const wishKey = `${store.id}:part:${item.part.id}`;
               const isWishlisted = user?.wishlist.includes(wishKey);
@@ -326,7 +327,7 @@ export function StorefrontCatalog({
                   <Link
                     href={`/product/${item.part.id}`}
                     aria-label={item.part.name}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#242424]"
+                    className="catalog-photo relative w-full overflow-hidden bg-white"
                   >
                     <HardwareImage
                       src={item.part.image}
@@ -335,7 +336,7 @@ export function StorefrontCatalog({
                     />
                   </Link>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
                         <span>
@@ -343,7 +344,7 @@ export function StorefrontCatalog({
                         </span>
                         <span
                           className={`font-mono tabular-nums ${
-                            item.inventory.stockQty > 0 ? 'text-emerald-400' : 'text-[#F87171]'
+                            item.inventory.stockQty > 0 ? 'text-emerald-700' : 'text-red-700'
                           }`}
                         >
                           {item.inventory.stockQty > 0
@@ -373,7 +374,7 @@ export function StorefrontCatalog({
                         </span>
                       </div>
 
-                      <div className="mt-3 flex items-center gap-2">
+                      <div className="catalog-card-actions mt-3 flex flex-wrap items-center gap-2">
                         <Button
                           size="sm"
                           variant="dark"
@@ -393,20 +394,20 @@ export function StorefrontCatalog({
                               sku: item.inventory.sku,
                             });
                             setCartOpen(true);
-                            toast.success(`Added ${item.part.model} to bag`);
+                            toast.success(`Added ${item.part.model} to cart`);
                           }}
                         >
-                          Add to Bag
+                          Add to cart
                         </Button>
-                        <a
+                        <ContactLink
                           href={waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`WhatsApp quote for ${item.part.model}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262930] bg-[#101114] text-[#D4D7DD] hover:border-[#C81E2B] hover:text-[var(--accent)] transition-colors"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262930] bg-[var(--surface)] text-[var(--text)] hover:border-[#C81E2B] hover:text-[var(--accent)] transition-colors"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
-                        </a>
+                        </ContactLink>
                         <Button
                           size="icon"
                           variant="outline"
@@ -446,11 +447,11 @@ export function StorefrontCatalog({
         )}
 
         {/* Customer Reviews */}
-        <section className="mt-16 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
+        <section id="write-review" className="mt-16 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-xl font-semibold text-[var(--text)]">
-                Verified GamingPcWala Buyer Reviews
+                Store reviews
               </h2>
               <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums text-[var(--text)]">
                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
@@ -485,7 +486,7 @@ export function StorefrontCatalog({
               </h3>
               <form onSubmit={handleSubmitStoreReview} className="mt-4 space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Rating</label>
+                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">Rating</label>
                   <Select
                     value={String(reviewRating)}
                     onChange={(e) => setReviewRating(Number(e.target.value))}
@@ -498,7 +499,7 @@ export function StorefrontCatalog({
                   </Select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
+                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">
                     Your Experience
                   </label>
                   <Textarea

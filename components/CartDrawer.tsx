@@ -18,13 +18,13 @@ export function CartDrawer() {
   return (
     <Dialog open={cartOpen} onOpenChange={setCartOpen}>
       <SheetContent
-        title="Shopping Bag"
-        description="Fulfilled directly by GamingPcWala Nehru Place with insured pan-India home delivery or showroom pickup."
+        title="Shopping cart"
+        description="Fulfilled directly by Brand Name with insured pan-India home delivery or showroom pickup."
       >
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <ShoppingBag className="h-10 w-10 text-[#3A3E49]" />
-            <p className="mt-3 text-sm font-medium text-[#F1F3F5]">Your bag is empty</p>
+            <p className="mt-3 text-sm font-medium text-[#F1F3F5]">Your cart is empty</p>
             <p className="mt-1 text-xs text-[#9A9FA8]">
               Explore genuine PC components, signature prebuilt rigs, or build your custom PC.
             </p>

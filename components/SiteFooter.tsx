@@ -1,23 +1,22 @@
+import { ContactLink } from './ContactLink';
+import { BrandMark } from './BrandMark';
 import Link from 'next/link';
 import { Clock, MapPin, MessageCircle, Phone, ShieldCheck, Truck } from 'lucide-react';
 import { Store } from '@/lib/types';
 import {
   buildWhatsAppUrl,
-  DEFAULT_PHONE_DISPLAY,
-  DEFAULT_SECONDARY_PHONE,
   getPhoneHref,
 } from '@/lib/whatsapp';
 
 export function SiteFooter({ store }: { store?: Store | null }) {
-  const primaryPhone = store?.phone || DEFAULT_PHONE_DISPLAY;
-  const secondaryPhone = store?.secondaryPhone || DEFAULT_SECONDARY_PHONE;
-  const address =
-    store?.address || 'G-8, Ground Floor, Kusal Bazar, 33-34 Nehru Place, New Delhi, Delhi 110019';
+  const primaryPhone = store?.phone;
+  const secondaryPhone = store?.secondaryPhone;
+  const address = store?.address || 'Store showroom';
   const workingHours = store?.workingHours || 'Mon–Sat · 10:30 AM – 8:00 PM IST';
-  const gstNumber = store?.gstNumber || '07AABCG4821K1Z5';
+  const gstNumber = store?.gstNumber;
 
   const waHref = buildWhatsAppUrl(
-    'Hi GamingPcWala, I want to inquire about a custom gaming PC / components and home delivery.',
+    'Hello, I want to inquire about a custom gaming PC / components and home delivery.',
     store
   );
 
@@ -25,16 +24,16 @@ export function SiteFooter({ store }: { store?: Store | null }) {
     <footer className="no-print mt-20 border-t border-[var(--line)] bg-[var(--rail)]">
       <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Brand & Nehru Place Showroom */}
+          {/* Brand & Showroom */}
           <div className="space-y-4 md:col-span-5">
             <Link
               href="/"
               className="font-display text-xl font-semibold tracking-tight text-[var(--text)]"
             >
-              GamingPcWala
+              <BrandMark />
             </Link>
             <p className="max-w-md text-sm leading-relaxed text-[var(--muted)]">
-              Visit our Nehru Place workshop for custom PCs, component upgrades and help choosing
+              Visit our workshop for custom PCs, component upgrades and help choosing
               parts.
             </p>
             <div className="space-y-2 pt-1 text-xs text-[var(--muted)]">
@@ -91,11 +90,17 @@ export function SiteFooter({ store }: { store?: Store | null }) {
               Instant Build Quotes & Support
             </h3>
             <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
-              Need live component pricing, a custom build quotation, or pan-India home delivery
-              confirmation? Talk directly with our Nehru Place build engineers.
+              {waHref || primaryPhone
+                ? 'Contact the build team for current pricing and delivery estimates.'
+                : 'Choose your parts and get an itemized estimate for your build.'}
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
-              <a
+              {!waHref && !primaryPhone && (
+                <Link href="/builder" className="text-sm underline underline-offset-4">
+                  Get a build estimate
+                </Link>
+              )}
+              <ContactLink
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -103,24 +108,24 @@ export function SiteFooter({ store }: { store?: Store | null }) {
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp Quote
-              </a>
-              <a
+              </ContactLink>
+              <ContactLink
                 href={getPhoneHref(primaryPhone)}
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#262930] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--text)] hover:border-[#3A3E48] hover:bg-[#1A1C21] transition-colors whitespace-nowrap font-mono tabular-nums"
               >
                 <Phone className="h-3.5 w-3.5 text-[var(--accent)]" />
                 {primaryPhone}
-              </a>
+              </ContactLink>
             </div>
             {secondaryPhone && (
               <p className="mt-2.5 text-xs text-[var(--muted)]">
                 Alternate Desk:{' '}
-                <a
+                <ContactLink
                   href={getPhoneHref(secondaryPhone)}
                   className="font-mono tabular-nums text-[#D4D7DD] hover:text-[var(--text)]"
                 >
                   {secondaryPhone}
-                </a>
+                </ContactLink>
               </p>
             )}
           </div>
@@ -128,11 +133,11 @@ export function SiteFooter({ store }: { store?: Store | null }) {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6 text-xs text-[var(--muted)]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>© {new Date().getFullYear()} GamingPcWala · All prices in INR</span>
+            <span>© {new Date().getFullYear()} Brand Name · All prices in INR</span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1 text-[var(--muted)]">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-              GST Invoiced ({gstNumber})
+              GST invoiced{gstNumber && ` (${gstNumber})`}
             </span>
           </div>
           <div className="flex items-center gap-5">

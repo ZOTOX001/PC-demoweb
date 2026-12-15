@@ -1,18 +1,13 @@
 ﻿'use client';
 
+import { BrandMark } from './BrandMark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Scale, ShoppingBag, User, Search, Menu, X } from 'lucide-react';
+import { Scale, ShoppingBag, User, Search, Menu, X, Wrench } from 'lucide-react';
 import { useState } from 'react';
 import { useAuthStore, useCartStore, useCompareStore } from '@/lib/store';
 
-const links = [
-  ['/', 'Home'],
-  ['/shop', 'Components'],
-  ['/prebuilts', 'Prebuilt PCs'],
-  ['/builder', 'PC Builder'],
-  ['/find-my-pc', 'Find My PC'],
-] as const;
+import { storefrontLinks } from '@/lib/storefront-links';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -33,6 +28,7 @@ export function SiteHeader() {
         }
       }}
     >
+      <div className="store-strip"><div className="shell"><span>Demo storefront</span><Link href="/account">Track an order <span aria-hidden>↗</span></Link></div></div>
       <div className="site-row">
         <Link
           onClick={() => {
@@ -40,33 +36,33 @@ export function SiteHeader() {
             setSearching(false);
           }}
           href="/"
-          className="wordmark"
-          aria-label="GamingPcWala home"
+          aria-label="[Your Brand] demo home"
         >
-          <svg viewBox="0 0 42 36" width="39" fill="currentColor" aria-hidden>
-            <path d="M11 2H42L36 10H16L10 26H25L27 21H18L21 14H38L30 34H5L0 27Z" />
-          </svg>
-          <span>
-            Gaming<span>PC</span>Wala
-          </span>
+          <BrandMark />
         </Link>
-        <nav id="main-navigation" data-open={menuOpen} aria-label="Main">
-          {links.map(([url, label]) => (
+        <form role="search" action="/shop" className="desktop-search">
+          <input aria-label="Search the catalogue" name="q" required maxLength={100} placeholder="Search graphics cards, processors, and more" />
+          <button aria-label="Search catalogue"><Search size={19} /></button>
+        </form>
+        <nav id="main-navigation" data-open={menuOpen} aria-label="Main" className={pathname === '/' ? 'home-header-navigation' : undefined}>
+          {storefrontLinks.map(([url, label]) => (
             <Link
               key={url}
               href={url}
+              className={url === '/builder' ? 'builder-nav-link' : undefined}
               aria-current={pathname === url ? 'page' : undefined}
               onClick={() => {
                 setMenuOpen(false);
                 setSearching(false);
               }}
             >
-              {label}
+              {url === '/builder' ? <><Wrench size={15} aria-hidden="true"/><span>{label}</span><small>Start building</small></> : label}
             </Link>
           ))}
         </nav>
         <div className="site-actions">
           <button
+            className="mobile-search-toggle"
             aria-label="Search components"
             aria-expanded={searching}
             onClick={() => {
@@ -119,7 +115,7 @@ export function SiteHeader() {
               <span>Sign in</span>
             </button>
           )}
-          <button
+          {pathname !== '/' && <button
             aria-controls="main-navigation"
             className="menu-button"
             aria-label="Menu"
@@ -130,9 +126,15 @@ export function SiteHeader() {
             }}
           >
             {menuOpen ? <X /> : <Menu />}
-          </button>
+          </button>}
         </div>
       </div>
+      {pathname === '/' && <nav className="hero-shortcuts" aria-label="Store sections">
+        {storefrontLinks.map(([url,label])=><Link key={url} href={url} className={url === '/builder' ? 'builder-nav-link' : undefined} aria-current={url === '/' ? 'page' : undefined}>
+          {url === '/builder' ? <><Wrench size={15} aria-hidden="true"/><span>{label}</span><small>Start building</small></> : label}
+        </Link>)}
+        <span className="hero-trust-label">Trusted Brands &amp; Genuine Products</span>
+      </nav>}
       {searching && (
         <form role="search" action="/shop" className="site-search">
           <input

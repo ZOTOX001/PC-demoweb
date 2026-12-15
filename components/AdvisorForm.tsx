@@ -29,7 +29,7 @@ export function AdvisorPhoto() {
   return (
     <div className="advisor-photo">
       <Image
-        src="/images/assembly-bench.png"
+        src="/photos/gaming-room.jpg"
         alt=""
         fill
         sizes="(max-width: 800px) 0px, 560px"

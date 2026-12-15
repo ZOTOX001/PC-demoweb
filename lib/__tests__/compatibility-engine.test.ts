@@ -21,7 +21,7 @@ const apexStoreItems: StorePartItem[] = seed.inventory
   .filter((i) => i.storeId === 'store-gamingpcwala')
   .map((inventory) => ({ inventory, part: partById(inventory.partId) }));
 
-describe('GamingPcWala Compatibility Engine', () => {
+describe('Brand Name Compatibility Engine', () => {
   it('approves a complete, well-matched AM5 DDR5 build', () => {
     const build: SelectedPartsMap = {
       cpu: partById('cpu-r5-7600'),

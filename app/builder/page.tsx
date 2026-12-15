@@ -6,16 +6,16 @@ import { buildAbsoluteUrl, DEFAULT_OG_IMAGE } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Custom PC Builder (Live Compatibility) | GamingPcWala',
+  title: 'Custom PC Builder (Live Compatibility) | Brand Name',
   description:
-    'Build your custom gaming PC or workstation with live 10-rule hardware compatibility checks, estimated FPS, Nehru Place pricing, and pan-India insured delivery.',
+    'Build your custom gaming PC or workstation with live 10-rule hardware compatibility checks, estimated FPS, store pricing, and pan-India insured delivery.',
   alternates: {
     canonical: buildAbsoluteUrl('/builder'),
   },
   openGraph: {
-    title: 'Custom PC Builder | GamingPcWala Nehru Place',
+    title: 'Custom PC Builder | Brand Name',
     description:
-      'Pick compatible in-stock PC parts, check wattage & FPS, and book insured pan-India home delivery or Nehru Place pickup.',
+      'Pick compatible in-stock PC parts, check wattage & FPS, and book insured pan-India home delivery or showroom pickup.',
     url: buildAbsoluteUrl('/builder'),
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },

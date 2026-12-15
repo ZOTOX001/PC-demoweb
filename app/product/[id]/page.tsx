@@ -21,14 +21,14 @@ export async function generateMetadata({
 
   if (type === 'prebuilt') {
     const pb = getStorePrebuilts(store.id, true).find((p) => p.id === id);
-    if (!pb) return { title: 'System Not Found | GamingPcWala' };
+    if (!pb) return { title: 'System Not Found | Brand Name' };
     const canonical = buildAbsoluteUrl(`/product/${id}?type=prebuilt`);
     return {
-      title: `${pb.name} (${formatINR(pb.price)}) | GamingPcWala`,
-      description: `${pb.description} Assembled & stress-tested at GamingPcWala Nehru Place with insured pan-India home delivery.`,
+      title: `${pb.name} (${formatINR(pb.price)}) | Brand Name`,
+      description: `${pb.description} Assembled & stress-tested at Brand Name with insured pan-India home delivery.`,
       alternates: { canonical },
       openGraph: {
-        title: `${pb.name} | GamingPcWala`,
+        title: `${pb.name} | Brand Name`,
         description: pb.description,
         url: canonical,
         images: [{ url: pb.images[0] || DEFAULT_OG_IMAGE }],
@@ -37,14 +37,14 @@ export async function generateMetadata({
   }
 
   const item = getStoreInventoryJoined(store.id).find((i) => i.part.id === id);
-  if (!item) return { title: 'Component Not Found | GamingPcWala' };
+  if (!item) return { title: 'Component Not Found | Brand Name' };
   const canonical = buildAbsoluteUrl(`/product/${id}`);
   return {
-    title: `${item.part.name} (${formatINR(item.inventory.price)}) | GamingPcWala`,
-    description: `${item.part.description} Genuine brand warranty & GST invoice from GamingPcWala Nehru Place with pan-India delivery.`,
+    title: `${item.part.name} (${formatINR(item.inventory.price)}) | Brand Name`,
+    description: `${item.part.description} Genuine brand warranty & GST invoice from Brand Name with pan-India delivery.`,
     alternates: { canonical },
     openGraph: {
-      title: `${item.part.name} | GamingPcWala`,
+      title: `${item.part.name} | Brand Name`,
       description: item.part.description,
       url: canonical,
       images: [{ url: item.part.image || DEFAULT_OG_IMAGE }],

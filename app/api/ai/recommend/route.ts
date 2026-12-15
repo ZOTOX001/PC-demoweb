@@ -193,7 +193,7 @@ ${(input.messages || []).map((m) => `${m.role.toUpperCase()}: ${m.content}`).joi
       ? `3. Produce EXACTLY 1 best-match custom PC build in "options" with tier "Best Match" calibrated closely to the customer's stated INR budget and use case.`
       : `3. Produce ${RECOMMENDATION_COUNT} distinct tiers in "options" (such as "Budget Saver", "Best Value", and "Best Performance") calibrated around the customer's stated INR budget.`;
 
-  const systemInstruction = `You are a friendly, beginner-accessible PC specialist for the computer hardware store "${store.name}" in ${store.city}, India.
+  const systemInstruction = `You are a friendly, beginner-accessible PC specialist for the computer hardware store "${store.name}" in ${[store.city, 'India'].filter(Boolean).join(', ')}.
 Your job is to recommend ${RECOMMENDATION_COUNT} custom PC build${RECOMMENDATION_COUNT > 1 ? 's' : ''} strictly from the store's LIVE IN-STOCK INVENTORY provided below.
 
 CRITICAL RULES:

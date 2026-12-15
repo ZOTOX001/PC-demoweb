@@ -8,16 +8,16 @@ import { useAuthStore } from '@/lib/store';
 
 const DEMO_ACCOUNTS = [
   {
-    label: 'Customer (Arjun)',
+    label: 'Demo Customer',
     subtitle: 'Orders, builds & delivery tracking',
-    email: 'arjun@example.in',
+    email: 'customer@example.com',
     pass: 'customer1234',
     redirect: '/account',
   },
   {
-    label: 'GamingPcWala Admin',
+    label: 'Store Admin',
     subtitle: 'Inventory, orders, bookings & settings',
-    email: 'admin@gamingpcwala.in',
+    email: 'admin@example.com',
     pass: 'admin1234',
     redirect: '/admin',
   },
@@ -104,7 +104,7 @@ export function AuthModal() {
         return;
       }
       setSession(data.token, data.user, data.store);
-      toast.success(`Welcome to GamingPcWala, ${data.user.name}`);
+      toast.success(`Welcome to Brand Name, ${data.user.name}`);
     } catch {
       toast.error('Network error during registration');
     } finally {
@@ -117,10 +117,10 @@ export function AuthModal() {
       <DialogContent
         title={
           authModalTab === 'login'
-            ? 'Sign in to GamingPcWala'
-            : 'Create your GamingPcWala account'
+            ? 'Sign in to Brand Name'
+            : 'Create your Brand Name account'
         }
-        description="Save custom PC builds, track pan-India deliveries, or access GamingPcWala Store Admin."
+        description="Save custom PC builds, track pan-India deliveries, or access Store Admin."
       >
         <div className="mb-5 grid grid-cols-2 gap-1 rounded-lg bg-[#0B0B0D] p-1 border border-[#22252C]">
           <button
@@ -204,7 +204,7 @@ export function AuthModal() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Priya Sharma"
+                  placeholder="Full name"
                 />
               </div>
               <div>
@@ -226,7 +226,7 @@ export function AuthModal() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="priya@example.in"
+                  placeholder="you@example.com"
                 />
               </div>
               <div>

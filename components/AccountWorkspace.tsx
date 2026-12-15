@@ -12,7 +12,7 @@ import { authHeaders, useAuthStore, useBuilderStore } from '@/lib/store';
 import { Booking, Build, Order, Store } from '@/lib/types';
 
 export function AccountWorkspace({ stores }: { stores: Store[] }) {
-  const primaryStore = stores.find((s) => s.slug === 'gamingpcwala') || stores[0];
+  const primaryStore = stores.find((s) => s.slug === 'demo-store') || stores[0];
   const router = useRouter();
   const { user, token, openAuthModal, logout, updateUser } = useAuthStore();
   const { loadBuildPreset } = useBuilderStore();
@@ -26,8 +26,8 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
   // New Address state
   const [addrLabel, setAddrLabel] = useState('Home');
   const [addrLine1, setAddrLine1] = useState('');
-  const [addrCity, setAddrCity] = useState('New Delhi');
-  const [addrState, setAddrState] = useState('Delhi');
+  const [addrCity, setAddrCity] = useState('');
+  const [addrState, setAddrState] = useState('');
   const [addrPin, setAddrPin] = useState('');
 
   const storeById = new Map(stores.map((s) => [s.id, s]));
@@ -122,7 +122,7 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
           </h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
             Sign in to track orders, manage saved PC builds, view delivery &amp; showroom bookings,
-            and manage shipping addresses at GamingPcWala.
+            and manage shipping addresses at Brand Name.
           </p>
           <Button className="mt-6" onClick={() => openAuthModal('login')}>
             Sign In to Your Account
@@ -289,7 +289,7 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
                 ) : (
                   builds.map((b) => {
                     const st = storeById.get(b.storeId);
-                    const slug = st?.slug || 'gamingpcwala';
+                    const slug = st?.slug || 'demo-store';
                     return (
                       <div
                         key={b.id}
@@ -370,7 +370,7 @@ export function AccountWorkspace({ stores }: { stores: Store[] }) {
                               <Truck className="h-3 w-3 text-[var(--accent)]" />
                               {bk.fulfilmentType === 'delivery'
                                 ? 'Insured Home Delivery'
-                                : 'Nehru Place Showroom Pickup'}
+                                : 'Showroom Pickup'}
                             </span>{' '}
                             · Preferred Date:{' '}
                             <span className="font-mono text-[#D4D7DD]">{bk.preferredDate}</span>

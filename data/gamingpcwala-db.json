@@ -2,18 +2,18 @@
   "stores": [
     {
       "id": "store-gamingpcwala",
-      "name": "GamingPcWala",
-      "slug": "gamingpcwala",
-      "tagline": "Custom Gaming PCs, Creator Workstations & Genuine Components · Nehru Place, New Delhi · Pan-India Insured Home Delivery",
-      "logo": "/images/workstation-studio.jpg",
-      "bannerImage": "/images/hero-studio.jpg",
-      "address": "G-8, Ground Floor, Kusal Bazar, 33-34 Nehru Place, New Delhi, Delhi 110019",
-      "city": "New Delhi",
-      "phone": "+91 99900 11431",
-      "secondaryPhone": "+91 78383 92893",
-      "whatsappNumber": "919990011431",
-      "email": "sales@gamingpcwala.in",
-      "gstNumber": "07AABCG4821K1Z5",
+      "name": "Brand Name",
+      "slug": "demo-store",
+      "tagline": "Custom Gaming PCs, Creator Workstations & Genuine Components · Pan-India Insured Home Delivery",
+      "logo": "/photos/desktop.jpg",
+      "bannerImage": "/photos/gaming-room.jpg",
+      "address": "Store showroom",
+      "city": "",
+      "phone": "",
+      "secondaryPhone": "",
+      "whatsappNumber": "",
+      "email": "sales@example.com",
+      "gstNumber": "",
       "ownerId": "user-super-admin",
       "status": "active",
       "plan": "monthly",
@@ -22,7 +22,7 @@
       "workingHours": "Mon–Sat · 10:30 AM – 8:00 PM IST",
       "deliveryAreas": [
         "Pan-India Insured Home Delivery",
-        "Delhi NCR Same-Day Express",
+        "Local delivery",
         "Mumbai",
         "Bengaluru",
         "Hyderabad",
@@ -40,9 +40,9 @@
   "users": [
     {
       "id": "user-super-admin",
-      "name": "GamingPcWala Admin",
-      "email": "admin@gamingpcwala.in",
-      "phone": "+91 99900 11431",
+      "name": "Store Admin",
+      "email": "admin@example.com",
+      "phone": "",
       "passwordHash": "833652b5431edcd5897fc40e78ae8f4a:8af748a6015e16767f9622e7e733d4bb6ea5c238e53559e92836c40387ad4dd0448d2521d5c3e7f35468235461f228489b67812143803398c14931e8a1c73417",
       "role": "super_admin",
       "storeId": "store-gamingpcwala",
@@ -52,18 +52,18 @@
     },
     {
       "id": "user-customer-arjun",
-      "name": "Arjun Nair",
-      "email": "arjun@example.in",
-      "phone": "+91 99001 55421",
+      "name": "Demo Customer",
+      "email": "customer@example.com",
+      "phone": "",
       "passwordHash": "6c9708695c66117fcac24377d3b52da1:1caf5bf36ab59018a2b7a78de8f7a7eb3b759ed0e9d9d291bd163a4249228e62f5b9826d6998ddba157e44f49998ca66ee791caa703245d4e816064c5e3d2fff",
       "role": "customer",
       "addresses": [
         {
           "id": "addr-1",
           "label": "Home",
-          "fullName": "Arjun Nair",
-          "phone": "+91 99001 55421",
-          "line1": "B-42, Greater Kailash Part 1",
+          "fullName": "Demo Customer",
+          "phone": "",
+          "line1": "Example Street",
           "city": "New Delhi",
           "state": "Delhi",
           "pincode": "110048"
@@ -1413,7 +1413,7 @@
       "partId": "cpu-r5-5600",
       "price": 11499,
       "stockQty": 2,
-      "sku": "GPW-CPU-101",
+      "sku": "PC-CPU-101",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1424,7 +1424,7 @@
       "partId": "cpu-r7-5700x",
       "price": 15999,
       "stockQty": 9,
-      "sku": "GPW-CPU-102",
+      "sku": "PC-CPU-102",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1435,7 +1435,7 @@
       "partId": "cpu-r5-8500g",
       "price": 14499,
       "stockQty": 10,
-      "sku": "GPW-CPU-103",
+      "sku": "PC-CPU-103",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1446,7 +1446,7 @@
       "partId": "cpu-r5-7600",
       "price": 18499,
       "stockQty": 11,
-      "sku": "GPW-CPU-104",
+      "sku": "PC-CPU-104",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1457,7 +1457,7 @@
       "partId": "cpu-r7-7700x",
       "price": 28999,
       "stockQty": 12,
-      "sku": "GPW-CPU-105",
+      "sku": "PC-CPU-105",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1468,7 +1468,7 @@
       "partId": "cpu-r7-7800x3d",
       "price": 38999,
       "stockQty": 13,
-      "sku": "GPW-CPU-106",
+      "sku": "PC-CPU-106",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1479,7 +1479,7 @@
       "partId": "cpu-r9-7950x",
       "price": 52999,
       "stockQty": 14,
-      "sku": "GPW-CPU-107",
+      "sku": "PC-CPU-107",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1490,7 +1490,7 @@
       "partId": "cpu-i5-12400f",
       "price": 9899,
       "stockQty": 4,
-      "sku": "GPW-CPU-108",
+      "sku": "PC-CPU-108",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1501,7 +1501,7 @@
       "partId": "cpu-i5-13400",
       "price": 17499,
       "stockQty": 16,
-      "sku": "GPW-CPU-109",
+      "sku": "PC-CPU-109",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1512,7 +1512,7 @@
       "partId": "cpu-i5-14600k",
       "price": 27999,
       "stockQty": 17,
-      "sku": "GPW-CPU-110",
+      "sku": "PC-CPU-110",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1523,7 +1523,7 @@
       "partId": "cpu-i7-14700k",
       "price": 37499,
       "stockQty": 18,
-      "sku": "GPW-CPU-111",
+      "sku": "PC-CPU-111",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1534,7 +1534,7 @@
       "partId": "mobo-b550m-pro-vdh",
       "price": 9699,
       "stockQty": 2,
-      "sku": "GPW-MOT-112",
+      "sku": "PC-MOT-112",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1545,7 +1545,7 @@
       "partId": "mobo-b650m-pro-rs",
       "price": 14999,
       "stockQty": 20,
-      "sku": "GPW-MOT-113",
+      "sku": "PC-MOT-113",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1556,7 +1556,7 @@
       "partId": "mobo-b650-tomahawk",
       "price": 20999,
       "stockQty": 21,
-      "sku": "GPW-MOT-114",
+      "sku": "PC-MOT-114",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1567,7 +1567,7 @@
       "partId": "mobo-x670e-steel-legend",
       "price": 29499,
       "stockQty": 4,
-      "sku": "GPW-MOT-115",
+      "sku": "PC-MOT-115",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1578,7 +1578,7 @@
       "partId": "mobo-b650i-edge",
       "price": 22499,
       "stockQty": 9,
-      "sku": "GPW-MOT-116",
+      "sku": "PC-MOT-116",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1589,7 +1589,7 @@
       "partId": "mobo-b760m-ds3h-ddr4",
       "price": 11499,
       "stockQty": 10,
-      "sku": "GPW-MOT-117",
+      "sku": "PC-MOT-117",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1600,7 +1600,7 @@
       "partId": "mobo-b760-tomahawk-ddr5",
       "price": 19499,
       "stockQty": 11,
-      "sku": "GPW-MOT-118",
+      "sku": "PC-MOT-118",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1611,7 +1611,7 @@
       "partId": "mobo-z790-aorus-elite",
       "price": 26999,
       "stockQty": 12,
-      "sku": "GPW-MOT-119",
+      "sku": "PC-MOT-119",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1622,7 +1622,7 @@
       "partId": "ram-ddr4-16-3200",
       "price": 3499,
       "stockQty": 13,
-      "sku": "GPW-RAM-120",
+      "sku": "PC-RAM-120",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1633,7 +1633,7 @@
       "partId": "ram-ddr4-32-3600",
       "price": 6499,
       "stockQty": 14,
-      "sku": "GPW-RAM-121",
+      "sku": "PC-RAM-121",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1644,7 +1644,7 @@
       "partId": "ram-ddr5-16-5200",
       "price": 4499,
       "stockQty": 4,
-      "sku": "GPW-RAM-122",
+      "sku": "PC-RAM-122",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1655,7 +1655,7 @@
       "partId": "ram-ddr5-32-5600",
       "price": 8999,
       "stockQty": 2,
-      "sku": "GPW-RAM-123",
+      "sku": "PC-RAM-123",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1666,7 +1666,7 @@
       "partId": "ram-ddr5-32-6000",
       "price": 10499,
       "stockQty": 17,
-      "sku": "GPW-RAM-124",
+      "sku": "PC-RAM-124",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1677,7 +1677,7 @@
       "partId": "ram-ddr5-64-6000",
       "price": 19999,
       "stockQty": 18,
-      "sku": "GPW-RAM-125",
+      "sku": "PC-RAM-125",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1688,7 +1688,7 @@
       "partId": "ram-ddr5-128-5200",
       "price": 39499,
       "stockQty": 19,
-      "sku": "GPW-RAM-126",
+      "sku": "PC-RAM-126",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1699,7 +1699,7 @@
       "partId": "gpu-rx6600",
       "price": 19499,
       "stockQty": 20,
-      "sku": "GPW-GPU-127",
+      "sku": "PC-GPU-127",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1710,7 +1710,7 @@
       "partId": "gpu-rtx3060-12g",
       "price": 24999,
       "stockQty": 21,
-      "sku": "GPW-GPU-128",
+      "sku": "PC-GPU-128",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1721,7 +1721,7 @@
       "partId": "gpu-rtx4060",
       "price": 28499,
       "stockQty": 4,
-      "sku": "GPW-GPU-129",
+      "sku": "PC-GPU-129",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1732,7 +1732,7 @@
       "partId": "gpu-rtx4060ti-16g",
       "price": 43999,
       "stockQty": 9,
-      "sku": "GPW-GPU-130",
+      "sku": "PC-GPU-130",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1743,7 +1743,7 @@
       "partId": "gpu-rx7700xt",
       "price": 41999,
       "stockQty": 10,
-      "sku": "GPW-GPU-131",
+      "sku": "PC-GPU-131",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1754,7 +1754,7 @@
       "partId": "gpu-rx7800xt",
       "price": 49999,
       "stockQty": 11,
-      "sku": "GPW-GPU-132",
+      "sku": "PC-GPU-132",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1765,7 +1765,7 @@
       "partId": "gpu-rtx4070-super",
       "price": 59999,
       "stockQty": 12,
-      "sku": "GPW-GPU-133",
+      "sku": "PC-GPU-133",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1776,7 +1776,7 @@
       "partId": "gpu-rtx4070ti-super",
       "price": 79999,
       "stockQty": 2,
-      "sku": "GPW-GPU-134",
+      "sku": "PC-GPU-134",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1787,7 +1787,7 @@
       "partId": "gpu-rtx4080-super",
       "price": 102999,
       "stockQty": 14,
-      "sku": "GPW-GPU-135",
+      "sku": "PC-GPU-135",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1798,7 +1798,7 @@
       "partId": "gpu-rtx4090",
       "price": 174999,
       "stockQty": 4,
-      "sku": "GPW-GPU-136",
+      "sku": "PC-GPU-136",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1809,7 +1809,7 @@
       "partId": "sto-nvme-500-sn580",
       "price": 3499,
       "stockQty": 16,
-      "sku": "GPW-STO-137",
+      "sku": "PC-STO-137",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1820,7 +1820,7 @@
       "partId": "sto-nvme-1tb-sn770",
       "price": 5999,
       "stockQty": 17,
-      "sku": "GPW-STO-138",
+      "sku": "PC-STO-138",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1831,7 +1831,7 @@
       "partId": "sto-nvme-1tb-990pro",
       "price": 9299,
       "stockQty": 18,
-      "sku": "GPW-STO-139",
+      "sku": "PC-STO-139",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1842,7 +1842,7 @@
       "partId": "sto-nvme-2tb-t500",
       "price": 13499,
       "stockQty": 19,
-      "sku": "GPW-STO-140",
+      "sku": "PC-STO-140",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1853,7 +1853,7 @@
       "partId": "sto-nvme-4tb-sn850x",
       "price": 27999,
       "stockQty": 20,
-      "sku": "GPW-STO-141",
+      "sku": "PC-STO-141",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1864,7 +1864,7 @@
       "partId": "sto-sata-1tb-mx500",
       "price": 6499,
       "stockQty": 21,
-      "sku": "GPW-STO-142",
+      "sku": "PC-STO-142",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1875,7 +1875,7 @@
       "partId": "sto-hdd-2tb-barracuda",
       "price": 5199,
       "stockQty": 4,
-      "sku": "GPW-STO-143",
+      "sku": "PC-STO-143",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1886,7 +1886,7 @@
       "partId": "psu-450-bronze",
       "price": 3199,
       "stockQty": 9,
-      "sku": "GPW-PSU-144",
+      "sku": "PC-PSU-144",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1897,7 +1897,7 @@
       "partId": "psu-550-bronze",
       "price": 3999,
       "stockQty": 2,
-      "sku": "GPW-PSU-145",
+      "sku": "PC-PSU-145",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1908,7 +1908,7 @@
       "partId": "psu-650-gold",
       "price": 7499,
       "stockQty": 11,
-      "sku": "GPW-PSU-146",
+      "sku": "PC-PSU-146",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1919,7 +1919,7 @@
       "partId": "psu-750-gold-atx3",
       "price": 9499,
       "stockQty": 12,
-      "sku": "GPW-PSU-147",
+      "sku": "PC-PSU-147",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1930,7 +1930,7 @@
       "partId": "psu-850-gold-atx3",
       "price": 11499,
       "stockQty": 13,
-      "sku": "GPW-PSU-148",
+      "sku": "PC-PSU-148",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1941,7 +1941,7 @@
       "partId": "psu-1000-plat",
       "price": 18499,
       "stockQty": 14,
-      "sku": "GPW-PSU-149",
+      "sku": "PC-PSU-149",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1952,7 +1952,7 @@
       "partId": "psu-1200-plat",
       "price": 23999,
       "stockQty": 4,
-      "sku": "GPW-PSU-150",
+      "sku": "PC-PSU-150",
       "warranty": "5 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1963,7 +1963,7 @@
       "partId": "case-nr200p",
       "price": 7999,
       "stockQty": 16,
-      "sku": "GPW-CAS-151",
+      "sku": "PC-CAS-151",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1974,7 +1974,7 @@
       "partId": "case-lianli-a3",
       "price": 6999,
       "stockQty": 17,
-      "sku": "GPW-CAS-152",
+      "sku": "PC-CAS-152",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1985,7 +1985,7 @@
       "partId": "case-nzxt-h5-flow",
       "price": 8299,
       "stockQty": 18,
-      "sku": "GPW-CAS-153",
+      "sku": "PC-CAS-153",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -1996,7 +1996,7 @@
       "partId": "case-corsair-4000d",
       "price": 6799,
       "stockQty": 19,
-      "sku": "GPW-CAS-154",
+      "sku": "PC-CAS-154",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2007,7 +2007,7 @@
       "partId": "case-fractal-north",
       "price": 9999,
       "stockQty": 20,
-      "sku": "GPW-CAS-155",
+      "sku": "PC-CAS-155",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2018,7 +2018,7 @@
       "partId": "case-lianli-lancool3",
       "price": 13499,
       "stockQty": 2,
-      "sku": "GPW-CAS-156",
+      "sku": "PC-CAS-156",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2029,7 +2029,7 @@
       "partId": "cool-ak400",
       "price": 2499,
       "stockQty": 4,
-      "sku": "GPW-COO-157",
+      "sku": "PC-COO-157",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2040,7 +2040,7 @@
       "partId": "cool-nh-u12s",
       "price": 6499,
       "stockQty": 9,
-      "sku": "GPW-COO-158",
+      "sku": "PC-COO-158",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2051,7 +2051,7 @@
       "partId": "cool-ak620",
       "price": 5499,
       "stockQty": 10,
-      "sku": "GPW-COO-159",
+      "sku": "PC-COO-159",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2062,7 +2062,7 @@
       "partId": "cool-nh-d15",
       "price": 9499,
       "stockQty": 11,
-      "sku": "GPW-COO-160",
+      "sku": "PC-COO-160",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2073,7 +2073,7 @@
       "partId": "cool-aio-240",
       "price": 7499,
       "stockQty": 12,
-      "sku": "GPW-COO-161",
+      "sku": "PC-COO-161",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2084,7 +2084,7 @@
       "partId": "cool-aio-360",
       "price": 10499,
       "stockQty": 13,
-      "sku": "GPW-COO-162",
+      "sku": "PC-COO-162",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2095,7 +2095,7 @@
       "partId": "per-mon-24-165",
       "price": 11999,
       "stockQty": 14,
-      "sku": "GPW-PER-163",
+      "sku": "PC-PER-163",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2106,7 +2106,7 @@
       "partId": "per-mon-27-1440",
       "price": 23499,
       "stockQty": 4,
-      "sku": "GPW-PER-164",
+      "sku": "PC-PER-164",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2117,7 +2117,7 @@
       "partId": "per-mon-27-4k",
       "price": 49999,
       "stockQty": 16,
-      "sku": "GPW-PER-165",
+      "sku": "PC-PER-165",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2128,7 +2128,7 @@
       "partId": "per-kb-tkl",
       "price": 8999,
       "stockQty": 17,
-      "sku": "GPW-PER-166",
+      "sku": "PC-PER-166",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2139,7 +2139,7 @@
       "partId": "per-mouse-pro",
       "price": 2999,
       "stockQty": 2,
-      "sku": "GPW-PER-167",
+      "sku": "PC-PER-167",
       "warranty": "3 Years Brand Warranty",
       "isActive": true,
       "updatedAt": "2026-02-10T09:00:00.000Z"
@@ -2149,12 +2149,12 @@
     {
       "id": "pb-gpw-carbon-s1",
       "storeId": "store-gamingpcwala",
-      "name": "GamingPcWala Carbon S1 — Study & Dev Rig",
+      "name": "Carbon S1 — Study & Dev Rig",
       "images": [
-        "/images/workstation-studio.jpg",
-        "/images/cpu-mobo-studio.jpg"
+        "/photos/black-tower.jpg",
+        "/photos/graphics-card.jpg"
       ],
-      "description": "Low-noise AM5 desktop with Radeon 740M graphics, 16GB DDR5, and a 1TB Gen4 NVMe SSD—assembled in Nehru Place with an open PCIe x16 slot ready for a discrete GPU upgrade.",
+      "description": "Low-noise AM5 desktop with Radeon 740M graphics, 16GB DDR5, and a 1TB Gen4 NVMe SSD—assembled in-store with an open PCIe x16 slot ready for a discrete GPU upgrade.",
       "partIds": [
         "cpu-r5-8500g",
         "mobo-b650m-pro-rs",
@@ -2170,17 +2170,17 @@
         "office"
       ],
       "stock": 6,
-      "warranty": "1 Year GamingPcWala Support + 3 Year Brand Warranties",
+      "warranty": "1 Year Store Support + 3 Year Brand Warranties",
       "isActive": true,
       "createdAt": "2026-02-10T09:00:00.000Z"
     },
     {
       "id": "pb-gpw-pulse-1080",
       "storeId": "store-gamingpcwala",
-      "name": "GamingPcWala Pulse 1080 — Esports Gaming Rig",
+      "name": "Pulse 1080 — Esports Gaming Rig",
       "images": [
-        "/images/gaming-rig-studio.jpg",
-        "/images/gpu-studio.jpg"
+        "/photos/desktop.jpg",
+        "/photos/graphics-card.jpg"
       ],
       "description": "Focused 1080p high-refresh gaming rig pairing Core i5-12400F with NVIDIA RTX 4060 8GB, 16GB DDR4, and 1TB Gen4 NVMe in a high-airflow Corsair 4000D chassis.",
       "partIds": [
@@ -2199,19 +2199,19 @@
         "coding"
       ],
       "stock": 5,
-      "warranty": "1 Year GamingPcWala Support + Brand Warranties",
+      "warranty": "1 Year Store Support + Brand Warranties",
       "isActive": true,
       "createdAt": "2026-02-10T09:00:00.000Z"
     },
     {
       "id": "pb-gpw-obsidian-m2",
       "storeId": "store-gamingpcwala",
-      "name": "GamingPcWala Obsidian M2 — 1440p Gaming Rig",
+      "name": "Obsidian M2 — 1440p Gaming Rig",
       "images": [
-        "/images/gaming-rig-studio.jpg",
-        "/images/gpu-studio.jpg"
+        "/photos/gaming-station.jpg",
+        "/photos/graphics-card.jpg"
       ],
-      "description": "Ryzen 5 7600 paired with an RTX 4070 Super 12GB, 32GB DDR5-6000 CL30, and 1TB Gen4 NVMe. Stress-tested on our Nehru Place bench and foam-packed for pan-India home delivery.",
+      "description": "Ryzen 5 7600 paired with an RTX 4070 Super 12GB, 32GB DDR5-6000 CL30, and 1TB Gen4 NVMe. Stress-tested on our workbench and foam-packed for pan-India home delivery.",
       "partIds": [
         "cpu-r5-7600",
         "mobo-b650-tomahawk",
@@ -2229,17 +2229,17 @@
         "coding"
       ],
       "stock": 4,
-      "warranty": "1 Year Priority Delhi Bench Support + 3–5 Year Brand Warranties",
+      "warranty": "1 Year Priority Workshop Support + 3–5 Year Brand Warranties",
       "isActive": true,
       "createdAt": "2026-02-10T09:00:00.000Z"
     },
     {
       "id": "pb-gpw-vector-pro",
       "storeId": "store-gamingpcwala",
-      "name": "GamingPcWala Vector Pro — Creator & 1440p Ultra",
+      "name": "Vector Pro — Creator & 1440p Ultra",
       "images": [
-        "/images/workstation-studio.jpg",
-        "/images/cpu-mobo-studio.jpg"
+        "/photos/desktop.jpg",
+        "/photos/graphics-card.jpg"
       ],
       "description": "Core i5-14600K 14-core creator tower with RTX 4070 Ti Super 16GB, 32GB DDR5, dual-tower DeepCool AK620 cooling, and 2TB Gen4 NVMe for Premiere Pro and 1440p ultra.",
       "partIds": [
@@ -2259,17 +2259,17 @@
         "ai_ml"
       ],
       "stock": 3,
-      "warranty": "1 Year Priority GamingPcWala Support + Brand Warranties",
+      "warranty": "1 Year Priority Store Support + Brand Warranties",
       "isActive": true,
       "createdAt": "2026-02-10T09:00:00.000Z"
     },
     {
       "id": "pb-gpw-monolith-x9",
       "storeId": "store-gamingpcwala",
-      "name": "GamingPcWala Monolith X9 — 4K & AI Flagship",
+      "name": "Monolith X9 — 4K & AI Flagship",
       "images": [
-        "/images/hero-studio.jpg",
-        "/images/gpu-studio.jpg"
+        "/photos/gaming-room.jpg",
+        "/photos/graphics-card.jpg"
       ],
       "description": "Ryzen 9 7950X and RTX 4090 24GB flagship tower with 64GB DDR5, 2TB Crucial T500 NVMe, 360mm liquid cooling, and 1000W Platinum power—shipped insured nationwide in custom foam.",
       "partIds": [
@@ -2323,17 +2323,17 @@
   "orders": [
     {
       "id": "ord-demo-1001",
-      "orderNumber": "GPW-2026-1001",
+      "orderNumber": "PC-2026-1001",
       "userId": "user-customer-arjun",
       "storeId": "store-gamingpcwala",
-      "customerName": "Arjun Nair",
-      "customerEmail": "arjun@example.in",
-      "customerPhone": "+91 99001 55421",
+      "customerName": "Demo Customer",
+      "customerEmail": "customer@example.com",
+      "customerPhone": "",
       "items": [
         {
           "itemType": "prebuilt",
           "refId": "pb-gpw-obsidian-m2",
-          "name": "GamingPcWala Obsidian M2 — 1440p Gaming Rig",
+          "name": "Obsidian M2 — 1440p Gaming Rig",
           "quantity": 1,
           "unitPrice": 134999
         }
@@ -2352,9 +2352,9 @@
       "address": {
         "id": "addr-1",
         "label": "Home",
-        "fullName": "Arjun Nair",
-        "phone": "+91 99001 55421",
-        "line1": "B-42, Greater Kailash Part 1",
+        "fullName": "Demo Customer",
+        "phone": "",
+        "line1": "Example Street",
         "city": "New Delhi",
         "state": "Delhi",
         "pincode": "110048"
@@ -2368,7 +2368,7 @@
         },
         {
           "status": "confirmed",
-          "note": "Stock verified at GamingPcWala Kusal Bazar, Nehru Place",
+          "note": "Stock verified at the showroom",
           "timestamp": "2026-02-04T11:00:00.000Z"
         },
         {
@@ -2387,12 +2387,12 @@
     },
     {
       "id": "ord-demo-1002",
-      "orderNumber": "GPW-2026-1002",
+      "orderNumber": "PC-2026-1002",
       "userId": "user-customer-arjun",
       "storeId": "store-gamingpcwala",
-      "customerName": "Arjun Nair",
-      "customerEmail": "arjun@example.in",
-      "customerPhone": "+91 99001 55421",
+      "customerName": "Demo Customer",
+      "customerEmail": "customer@example.com",
+      "customerPhone": "",
       "items": [
         {
           "itemType": "part",
@@ -2400,7 +2400,7 @@
           "name": "Keychron K8 Pro Mechanical Wireless Keyboard",
           "quantity": 1,
           "unitPrice": 8999,
-          "sku": "GPW-PER-160"
+          "sku": "PC-PER-160"
         }
       ],
       "type": "parts",
@@ -2421,7 +2421,7 @@
         },
         {
           "status": "confirmed",
-          "note": "Reserved at G-8 Kusal Bazar, Nehru Place counter",
+          "note": "Reserved at the pickup counter",
           "timestamp": "2026-02-07T10:00:00.000Z"
         }
       ],
@@ -2436,9 +2436,9 @@
       "userId": "user-customer-arjun",
       "storeId": "store-gamingpcwala",
       "buildId": "build-sample-1",
-      "customerName": "Arjun Nair",
-      "customerPhone": "+91 99001 55421",
-      "customerEmail": "arjun@example.in",
+      "customerName": "Demo Customer",
+      "customerPhone": "",
+      "customerEmail": "customer@example.com",
       "buildSummary": "Ryzen 5 7600 + RTX 4070 Super + 32GB DDR5 (8 parts)",
       "partIds": [
         "cpu-r5-7600",
@@ -2452,7 +2452,7 @@
       ],
       "estimatedTotal": 131791,
       "fulfilmentType": "delivery",
-      "deliveryAddress": "B-42, Greater Kailash Part 1, New Delhi, Delhi 110048",
+      "deliveryAddress": "Example Street, New Delhi, Delhi 110048",
       "preferredDate": "2026-12-14",
       "notes": "Clean cable routing, EXPO profile enabled, and foam-packed home delivery.",
       "status": "confirmed",
@@ -2466,9 +2466,9 @@
       "targetType": "store",
       "targetId": "store-gamingpcwala",
       "userId": "user-customer-arjun",
-      "userName": "Arjun Nair · Mumbai",
+      "userName": "Demo customer",
       "rating": 5,
-      "comment": "Ordered my custom RTX 4070 Super rig to Mumbai from GamingPcWala Nehru Place. Arrived in expanding-foam packaging with GPU locked in place, zero transit play, and 63°C under full load.",
+      "comment": "Ordered my custom RTX 4070 Super rig to Mumbai from Brand Name. Arrived in expanding-foam packaging with GPU locked in place, zero transit play, and 63°C under full load.",
       "createdAt": "2026-02-06T16:00:00.000Z"
     },
     {
@@ -2477,7 +2477,7 @@
       "targetType": "part",
       "targetId": "gpu-rtx4070-super",
       "userId": "user-customer-arjun",
-      "userName": "Arjun Nair",
+      "userName": "Demo Customer",
       "rating": 5,
       "comment": "Matte ProArt shroud with zero distracting RGB. Holds under 66°C during 1440p sessions and Blender cycles.",
       "createdAt": "2026-02-07T08:40:00.000Z"
@@ -2488,7 +2488,7 @@
       "targetType": "store",
       "targetId": "store-gamingpcwala",
       "userId": "user-customer-arjun",
-      "userName": "Siddharth Verma · Bengaluru",
+      "userName": "Demo reviewer",
       "rating": 5,
       "comment": "Shared my PC Builder list on WhatsApp, got a revised quote in 10 minutes, and received the assembled 4K editing workstation in Bengaluru in 4 days with full GST invoice and original part boxes.",
       "createdAt": "2026-02-08T18:20:00.000Z"
@@ -2499,9 +2499,9 @@
       "targetType": "store",
       "targetId": "store-gamingpcwala",
       "userId": "user-customer-arjun",
-      "userName": "Karan Malhotra · New Delhi",
+      "userName": "Demo builder",
       "rating": 5,
-      "comment": "Visited their Kusal Bazar showroom in Nehru Place to pick up my Ryzen 7800X3D build. Spotless cable management, XMP tuned, and live benchmark test right at the counter.",
+      "comment": "Visited their showroom to pick up my Ryzen 7800X3D build. Spotless cable management, XMP tuned, and live benchmark test right at the counter.",
       "createdAt": "2026-02-09T12:15:00.000Z"
     }
   ],

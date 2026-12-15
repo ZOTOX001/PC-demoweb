@@ -1,5 +1,5 @@
 {
-  "name": "PCForge",
+  "name": "Brand Name",
   "description": "Multi-store e-commerce and custom PC builder platform with deterministic compatibility checking, live build capabilities, and AI need-based PC recommendations.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

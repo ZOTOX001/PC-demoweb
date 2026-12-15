@@ -7,16 +7,16 @@ import { buildAbsoluteUrl, DEFAULT_OG_IMAGE } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Find My PC — Hardware Advisor | GamingPcWala',
+  title: 'Find My PC — Hardware Advisor | Brand Name',
   description:
-    'Tell GamingPcWala your budget and games or software. Get a compatibility-verified in-stock PC recommendation with real Nehru Place pricing and insured pan-India delivery.',
+    'Tell Brand Name your budget and games or software. Get a compatibility-verified in-stock PC recommendation with real store pricing and insured pan-India delivery.',
   alternates: {
     canonical: buildAbsoluteUrl('/find-my-pc'),
   },
   openGraph: {
-    title: 'Find My PC — Hardware Advisor | GamingPcWala',
+    title: 'Find My PC — Hardware Advisor | Brand Name',
     description:
-      'Get an instant compatibility-checked PC recommendation from GamingPcWala live Nehru Place stock.',
+      'Get an instant compatibility-checked PC recommendation from Brand Name live inventory.',
     url: buildAbsoluteUrl('/find-my-pc'),
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },

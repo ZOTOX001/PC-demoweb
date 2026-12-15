@@ -6,7 +6,7 @@ import { BuildSheet } from '../../components/BuildSheet';
 import { createSeedDatabase } from '../seed-data';
 import { formatINR } from '../format';
 
-it('uses a processor illustration instead of the shared motherboard placeholder', () => {
+it('uses a representative processor photo instead of the shared motherboard placeholder', () => {
   const html = renderToStaticMarkup(
     React.createElement(HardwareImage, {
       category: 'cpu',
@@ -14,7 +14,7 @@ it('uses a processor illustration instead of the shared motherboard placeholder'
       alt: 'Processor',
     })
   );
-  expect(html).toContain('CPU illustration');
+  expect(html).toContain('Representative CPU photo');
   expect(html).not.toContain('cpu-mobo-studio');
 });
 it('keeps seller-supplied component photographs', () => {

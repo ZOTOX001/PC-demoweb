@@ -1,9 +1,15 @@
 'use client';
 
-import { HardwareImage } from './HardwareImage';
+import { useState } from 'react';
+import { ShowroomDetails } from './ShowroomDetails';
+import { ShopJournal } from './ShopJournal';
+import { PartsCounter } from './PartsCounter';
+import { StorePromotions } from './StorePromotions';
+import { ContactLink } from './ContactLink';
+import { CategoryShelf } from './CategoryShelf';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, MapPin, MessageCircle, Phone, Star, Truck } from 'lucide-react';
+import { ArrowRight, ShieldCheck, MapPin, Truck, Wrench, MessageCircle } from 'lucide-react';
 
 import { toast } from 'sonner';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -11,8 +17,8 @@ import { Button } from '@/components/ui/primitives';
 import { BuildSheet } from './BuildSheet';
 import { formatINR } from '@/lib/format';
 import { useCartStore } from '@/lib/store';
-import { Part, PrebuiltPC, Review, Store } from '@/lib/types';
-import { buildProductQuoteMessage, buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
+import { Part, PrebuiltPC, Review, Store, StorePartItem } from '@/lib/types';
+import { buildProductQuoteMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export interface FlagshipPrebuiltItem extends PrebuiltPC {
   partsDetail: Part[];
@@ -23,124 +29,75 @@ export interface CategorySummaryCard {
   label: string;
   count: number;
   startingPrice: number;
+  preview: { id: string; model: string; price: number }[];
 }
 
 export function HomeHub({
   store,
   featuredPrebuilts,
   categoryCards,
+  counterItems,
+  brands,
   reviews,
 }: {
   store: Store;
   featuredPrebuilts: FlagshipPrebuiltItem[];
   categoryCards: CategorySummaryCard[];
+  counterItems: StorePartItem[];
+  brands: string[];
   reviews: Review[];
 }) {
   const { addItem, setCartOpen } = useCartStore();
 
-  const avgRating =
-    reviews.length > 0
-      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-      : '5.0';
-
-  const heroWaHref = buildWhatsAppUrl(
-    'Hi GamingPcWala, I want a custom gaming PC quote and home delivery details.',
-    store
-  );
+  const maximumBudget = Math.max(25000, ...featuredPrebuilts.map(pc => Math.ceil(pc.price / 5000) * 5000));
+  const [budget, setBudget] = useState(maximumBudget);
+  const [showAllBuilds, setShowAllBuilds] = useState(false);
+  const matchingBuilds = featuredPrebuilts.filter(pc => pc.price <= budget).sort((a, b) => a.price - b.price);
 
   return (
     <>
       <main className="home">
-        <section className="showroom">
-          <div className="tower">
-            <Image
-              src="/images/assembly-bench.png"
-              alt="Open gaming PC on an assembly bench"
-              fill
-              sizes="(max-width: 760px) 200vw, 100vw"
-              priority
-              quality={90}
-            />
-          </div>
-          <div className="shell">
-            <div className="kicker">
-              <MapPin />
-              Nehru Place, New Delhi
-            </div>
-            <h1>
-              Build a gaming PC
-              <br />
-              around any part
-            </h1>
-            <p>
-              Start with a processor, graphics card or any part you like. We’ll show you what fits
-              and what’s in stock.
-            </p>
-            <div className="hero-actions">
-              <Link href="/builder">
-                Build my PC <ArrowRight size={19} />
-              </Link>
-              <Link href="/find-my-pc">Find my PC</Link>
-            </div>
-          </div>
-        </section>
-        <div className="benefits">
-          <div className="shell">
-            <span>
-              <ShieldCheck />
-              Live compatibility checks
-            </span>
-            <span>
-              <Truck />
-              Insured delivery across India
-            </span>
-            <a href={heroWaHref} target="_blank" rel="noreferrer">
-              <MessageCircle />
-              Chat on WhatsApp
-            </a>
-            <a href={getPhoneHref(store.phone)}>
-              <Phone />
-              Call the store
-            </a>
-          </div>
+        <StorePromotions />
+        <div className="benefits home-benefit-marquee" aria-label="Store features">
+          <div className="shell benefit-window"><div className="benefit-track">{[0,1].map(copy=><div className="benefit-set" key={copy} aria-hidden={copy===1}>
+            <span><ShieldCheck /> Compatibility checked in the builder</span>
+            <span><Truck /> Pan-India delivery options</span>
+            <span><MapPin /> Showroom pickup available</span>
+            <span><Wrench /> PC build guidance</span>
+          </div>)}</div></div>
         </div>
         <div className="shell">
-          <section className="parts">
+          <section className="parts" id="departments">
             <div className="section-title">
-              <h2>Shop components</h2>
+              <h2>Shop Computer Parts &amp; Gaming PC Components</h2>
               <Link href="/shop">
                 All parts <ArrowRight size={16} />
               </Link>
             </div>
-            <div className="category-grid">
-              {categoryCards
-                .filter((cat) => cat.count)
-                .map((cat) => {
-                  return (
-                    <Link key={cat.category} href={'/shop?category=' + cat.category}>
-                      <HardwareImage category={cat.category} alt="" />
-                      <span>
-                        <strong>{cat.label}</strong>
-                        <small>From {formatINR(cat.startingPrice)}</small>
-                      </span>
-                    </Link>
-                  );
-                })}
-            </div>
+            <p className="components-intro">Most buyers don’t need every part; they need the right parts for their setup. Choose a category to compare compatible components, check current stock and find a sensible upgrade.</p>
+            <CategoryShelf categories={categoryCards} />
           </section>
-          {/* Section 2: Signature Prebuilt PCs */}
+          <PartsCounter items={counterItems} store={store} reviews={reviews} />
           {featuredPrebuilts.length > 0 && (
-            <section className="mt-16">
+            <details className="featured-pcs build-browser mt-8">
+              <summary>Browse example PCs by budget</summary>
               <div className="section-title">
-                <h2>Ready-to-ship PCs</h2>
+                <h2>Example configurations</h2>
                 <Link href="/prebuilts">
                   View all
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-                {featuredPrebuilts.map((pb) => {
+              <div className="budget-bar">
+                <label htmlFor="build-budget">Shop by budget <strong>{formatINR(budget)}</strong></label>
+                <input id="build-budget" type="range" min={Math.min(25000, maximumBudget - 5000)} max={maximumBudget} step={5000}
+                  value={budget} aria-valuetext={formatINR(budget)} onChange={event => setBudget(Number(event.target.value))} />
+                <span aria-live="polite">{matchingBuilds.length} {matchingBuilds.length === 1 ? 'PC' : 'PCs'} in range</span>
+              </div>
+              {!matchingBuilds.length && <p className="budget-empty">Increase your budget to see an in-stock PC, or <Link href="/builder">price a custom build</Link>.</p>}
+              <div className="example-grid mt-4">
+                {matchingBuilds.slice(0, showAllBuilds ? undefined : 2).map((pb) => {
                   const waUrl = buildWhatsAppUrl(
                     buildProductQuoteMessage({
                       title: pb.name,
@@ -156,7 +113,7 @@ export function HomeHub({
                     >
                       <Link
                         href={`/product/${pb.id}?type=prebuilt`}
-                        className="relative aspect-[16/10] w-full overflow-hidden bg-[#242424]"
+                        className="prebuilt-cover relative w-full overflow-hidden bg-[#242424]"
                       >
                         <Image
                           src={pb.images[0] || '/images/gaming-rig-studio.jpg'}
@@ -187,7 +144,7 @@ export function HomeHub({
                             {pb.description}
                           </p>
 
-                          <BuildSheet lines={pb.partsDetail.map((part) => ({ part }))} />
+                          <details className="prebuilt-specs"><summary>View build specifications</summary><BuildSheet lines={pb.partsDetail.map((part) => ({ part }))} /></details>
                         </div>
 
                         <div className="mt-5 border-t border-[var(--line)] pt-4">
@@ -200,7 +157,7 @@ export function HomeHub({
                                 Incl. 18% GST · Pan-India Delivery
                               </p>
                             </div>
-                            <a
+                            <ContactLink
                               href={waUrl}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -209,7 +166,7 @@ export function HomeHub({
                             >
                               <MessageCircle className="h-3 w-3 text-[var(--accent)]" />
                               Quote
-                            </a>
+                            </ContactLink>
                           </div>
 
                           <div className="mt-3 flex items-center gap-2">
@@ -231,7 +188,7 @@ export function HomeHub({
                                   quantity: 1,
                                 });
                                 setCartOpen(true);
-                                toast.success(`Added ${pb.name} to bag`);
+                                toast.success(`Added ${pb.name} to cart`);
                               }}
                             >
                               Add to cart
@@ -246,75 +203,21 @@ export function HomeHub({
                   );
                 })}
               </div>
-            </section>
+              {matchingBuilds.length > 2 && <button className="show-builds" onClick={() => setShowAllBuilds(!showAllBuilds)}>
+                {showAllBuilds ? 'Show fewer PCs' : `Show all ${matchingBuilds.length} matching PCs`}
+              </button>}
+            </details>
           )}
 
           {/* Section 4: Engineering Standards & Verified Pan-India Reviews */}
-          <section className="mt-16 border-t border-[var(--line)] pt-12">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              <div className="space-y-3">
-                <h3 className="font-display text-base font-semibold text-[var(--text)]">
-                  Parts that work together
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--muted)]">
-                  Start from any part—GPU, CPU, motherboard, or case. Socket, DDR generation, GPU
-                  length, cooler clearance, M.2 slots, and 30% PSU headroom are verified live.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <h3 className="font-display text-base font-semibold text-[var(--text)]">
-                  Delivery across India
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--muted)]">
-                  Order parts or complete assembled rigs from anywhere in India. Every PC ships in
-                  expanding internal foam with full transit insurance, GST invoice, and original
-                  boxes.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <h3 className="font-display text-base font-semibold text-[var(--text)]">
-                  Help from the workshop
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--muted)]">
-                  Ask the team at Kusal Bazar about BIOS updates, memory settings and cable routing.
-                  Call or message us on WhatsApp.
-                </p>
-              </div>
+          <section className="store-information mt-16 border-t border-[var(--line)] pt-12">
+            <div className="build-guides">
+              <Link href="/builder"><div><small>Custom PC builder</small><h2>Choose your own parts.</h2><span>Configure a build <ArrowRight size={15}/></span></div></Link>
+              <Link href="/find-my-pc"><div><small>Guided PC finder</small><h2>Start with your games.</h2><span>Find my PC <ArrowRight size={15}/></span></div></Link>
             </div>
 
-            {reviews.length > 0 && (
-              <div className="mt-12">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-                  <h2 className="font-display text-xl font-semibold text-[var(--text)]">
-                    Customer reviews
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-[#D4D7DD]">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    {avgRating} / 5 ({reviews.length} reviews)
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-                  {reviews.slice(0, 3).map((rev) => (
-                    <div
-                      key={rev.id}
-                      className="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
-                    >
-                      <p className="text-sm leading-relaxed text-[#D4D7DD]">
-                        &ldquo;{rev.comment}&rdquo;
-                      </p>
-                      <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3 text-xs">
-                        <span className="font-medium text-[var(--text)]">{rev.userName}</span>
-                        <span className="font-mono tabular-nums text-amber-400">
-                          {rev.rating}.0 / 5
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <ShopJournal brands={brands} />
+            <ShowroomDetails store={store} reviews={reviews.filter(review => review.targetType === 'store')} />
           </section>
         </div>
       </main>

@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
           partId: newPart.id,
           price: Math.round(initialPrice),
           stockQty: Math.max(0, Math.round(initialStock)),
-          sku: body.initialSku || `GPW-${newPart.id.slice(-6).toUpperCase()}`,
+          sku: body.initialSku || `PC-${newPart.id.slice(-6).toUpperCase()}`,
           warranty: body.initialWarranty || '3 Years Brand Warranty',
           isActive: true,
           updatedAt: now,

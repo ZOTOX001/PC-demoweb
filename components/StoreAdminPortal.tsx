@@ -1,6 +1,8 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import Link from 'next/link';
+import { BrandMark } from './BrandMark';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -71,9 +73,9 @@ type AdminTab =
   | 'settings';
 
 const SAMPLE_CSV = `partId,price,stockQty,sku,warranty
-cpu-r5-7600,18900,12,GPW-R5-7600,3 Years AMD India Warranty
-gpu-rtx4070s,59500,6,GPW-4070S,3 Years Brand Warranty
-ram-ddr5-32-6000,9800,16,GPW-DDR5-32,Limited Lifetime Warranty`;
+cpu-r5-7600,18900,12,PC-R5-7600,3 Years AMD India Warranty
+gpu-rtx4070s,59500,6,PC-4070S,3 Years Brand Warranty
+ram-ddr5-32-6000,9800,16,PC-DDR5-32,Limited Lifetime Warranty`;
 
 export function StoreAdminPortal() {
   const { user, token, openAuthModal } = useAuthStore();
@@ -165,7 +167,7 @@ export function StoreAdminPortal() {
       const res = await fetch('/api/seller/overview', { headers: authHeaders() });
       const json = await res.json();
       if (!res.ok) {
-        toast.error(json.error || 'Could not load GamingPcWala Admin data');
+        toast.error(json.error || 'Could not load Store Admin data');
         return;
       }
       setData(json);
@@ -246,7 +248,7 @@ export function StoreAdminPortal() {
       setInvPartId(unlisted?.id || data?.globalParts[0]?.id || '');
       setInvPrice('15000');
       setInvStock('6');
-      setInvSku(`GPW-${Math.random().toString(36).slice(2, 7).toUpperCase()}`);
+      setInvSku(`PC-${Math.random().toString(36).slice(2, 7).toUpperCase()}`);
       setInvWarranty('3 Years Brand Warranty');
       setInvActive(true);
     }
@@ -615,7 +617,7 @@ export function StoreAdminPortal() {
       toast.error(json.error || 'Could not save store settings');
       return;
     }
-    toast.success('GamingPcWala store settings saved');
+    toast.success('Brand Name store settings saved');
     void fetchOverview();
   }
 
@@ -624,10 +626,10 @@ export function StoreAdminPortal() {
       <main className="mx-auto max-w-xl px-4 py-20 text-center">
         <ShieldCheck className="mx-auto h-10 w-10 text-[var(--accent)]" />
         <h1 className="mt-4 font-display text-2xl font-semibold text-[var(--text)]">
-          GamingPcWala Store Admin
+          Store Admin
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Sign in with your GamingPcWala admin account to manage live inventory, prebuilt PCs,
+          Sign in with your Brand Name admin account to manage live inventory, prebuilt PCs,
           pan-India orders, home-delivery bookings, GST invoices, and showroom settings.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -663,7 +665,7 @@ export function StoreAdminPortal() {
         <div>
           <p className="font-mono text-xs text-[var(--accent)]">Store management</p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-            {data?.store.name || 'GamingPcWala'} Store Admin
+            {data?.store.name || 'Brand Name'} Store Admin
           </h1>
           <p className="mt-1 text-xs text-[var(--muted)]">
             Signed in as {user.name} · {user.email}
@@ -1001,7 +1003,7 @@ export function StoreAdminPortal() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-[var(--muted)]">
-                  Signature GamingPcWala prebuilt rigs featured on the Homepage &amp; Prebuilt PCs
+                  Signature Brand Name prebuilt rigs featured on the Homepage &amp; Prebuilt PCs
                   showcase.
                 </p>
                 <Button size="sm" variant="primary" onClick={() => openPrebuiltModal()}>
@@ -1086,7 +1088,7 @@ export function StoreAdminPortal() {
                           {formatDateIN(ord.createdAt)} ·{' '}
                           {ord.fulfilmentType === 'delivery'
                             ? `Pan-India Home Delivery → ${ord.address?.line1}, ${ord.address?.city} (${ord.address?.pincode})`
-                            : 'Nehru Place Showroom Pickup'}
+                            : 'Showroom Pickup'}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -1142,7 +1144,7 @@ export function StoreAdminPortal() {
               ) : (
                 data.bookings.map((bk) => {
                   const customerWaHref = buildWhatsAppUrl(
-                    `Hi ${bk.customerName}, this is GamingPcWala Nehru Place regarding your booking ${bk.bookingNumber} (${bk.buildSummary}).`,
+                    `Hi ${bk.customerName}, this is Brand Name regarding your booking ${bk.bookingNumber} (${bk.buildSummary}).`,
                     { phone: bk.customerPhone, whatsappNumber: bk.customerPhone }
                   );
                   return (
@@ -1161,7 +1163,7 @@ export function StoreAdminPortal() {
                               <Truck className="h-3.5 w-3.5" />
                               {bk.fulfilmentType === 'delivery'
                                 ? 'Insured Home Delivery'
-                                : 'Nehru Place Showroom Pickup'}
+                                : 'Showroom Pickup'}
                             </span>
                             <span className="text-[#525866]">·</span>
                             <span className="font-mono text-[#D4D7DD]">
@@ -1190,7 +1192,7 @@ export function StoreAdminPortal() {
                             {formatINR(bk.estimatedTotal)}
                           </span>
                           <div className="flex flex-wrap items-center gap-2">
-                            <a
+                            <ContactLink
                               href={customerWaHref}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -1198,14 +1200,14 @@ export function StoreAdminPortal() {
                             >
                               <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                               WhatsApp
-                            </a>
-                            <a
+                            </ContactLink>
+                            <ContactLink
                               href={getPhoneHref(bk.customerPhone)}
                               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-2.5 text-xs text-[#D4D7DD] hover:bg-[#1A1C21]"
                             >
                               <Phone className="h-3.5 w-3.5 text-[var(--accent)]" />
                               Call
-                            </a>
+                            </ContactLink>
                             <Select
                               value={bk.status}
                               onChange={(e) =>
@@ -1307,7 +1309,7 @@ export function StoreAdminPortal() {
             >
               <div>
                 <h2 className="font-display text-lg font-semibold text-[var(--text)]">
-                  GamingPcWala Showroom &amp; Delivery Settings
+                  Brand Name Showroom &amp; Delivery Settings
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--muted)]">
                   Updates live phone numbers, WhatsApp quote routing, showroom address, GSTIN, and
@@ -1344,7 +1346,7 @@ export function StoreAdminPortal() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
-                    Nehru Place Showroom Address
+                    Showroom Address
                   </label>
                   <Input
                     required
@@ -1382,7 +1384,7 @@ export function StoreAdminPortal() {
                     onChange={(e) =>
                       setSettingsForm((s) => ({ ...s, whatsappNumber: e.target.value }))
                     }
-                    placeholder="919990011431"
+                    placeholder="Country code and number"
                   />
                 </div>
                 <div>
@@ -1489,7 +1491,7 @@ export function StoreAdminPortal() {
 
       {/* Inventory Upsert Modal */}
       <Dialog open={invModalOpen} onOpenChange={setInvModalOpen}>
-        <DialogContent title="Update GamingPcWala Inventory">
+        <DialogContent title="Update Brand Name Inventory">
           <form onSubmit={handleSaveInventory} className="space-y-4">
             <div>
               <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Hardware Part</label>
@@ -1708,7 +1710,7 @@ export function StoreAdminPortal() {
       {/* Prebuilt PC Create/Edit Modal */}
       <Dialog open={pbModalOpen} onOpenChange={setPbModalOpen}>
         <DialogContent
-          title={pbEditId ? 'Edit Prebuilt PC' : 'Create GamingPcWala Prebuilt PC'}
+          title={pbEditId ? 'Edit Prebuilt PC' : 'Create Brand Name Prebuilt PC'}
           className="max-w-2xl"
         >
           <form onSubmit={handleSavePrebuilt} className="space-y-4">
@@ -1836,11 +1838,11 @@ export function StoreAdminPortal() {
               <div className="flex flex-wrap justify-between gap-4 border-b border-[var(--line)] pb-4">
                 <div>
                   <p className="font-display text-base font-semibold text-[var(--text)]">
-                    {data.store.name}
+                    <BrandMark />
                   </p>
                   <p className="mt-0.5 text-[var(--muted)]">{data.store.address}</p>
                   <p className="mt-0.5 font-mono text-[var(--muted)]">
-                    GSTIN: {data.store.gstNumber} · {data.store.phone}
+                    {[data.store.gstNumber && `GSTIN: ${data.store.gstNumber}`, data.store.phone].filter(Boolean).join(' · ')}
                   </p>
                 </div>
                 <div className="text-right font-mono">
@@ -1865,7 +1867,7 @@ export function StoreAdminPortal() {
                     {invoiceOrder.address.state} — {invoiceOrder.address.pincode}
                   </p>
                 ) : (
-                  <p className="text-[var(--muted)]">Fulfilment: Nehru Place Showroom Pickup</p>
+                  <p className="text-[var(--muted)]">Fulfilment: Showroom Pickup</p>
                 )}
               </div>
 

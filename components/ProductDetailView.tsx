@@ -1,5 +1,6 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import { HardwareImage } from './HardwareImage';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -94,7 +95,7 @@ export function ProductDetailView({
       sku: partItem?.inventory.sku,
     });
     setCartOpen(true);
-    toast.success(`Added ${title} to bag`);
+    toast.success(`Added ${title} to cart`);
   }
 
   function handleLoadInBuilder() {
@@ -179,7 +180,7 @@ export function ProductDetailView({
 
   return (
     <>
-      <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
+      <main className="retail-catalog mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href={isPrebuilt ? '/prebuilts' : '/shop'}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] transition-colors"
@@ -191,7 +192,7 @@ export function ProductDetailView({
         {/* Contiguous Purchase Module */}
         <section className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="lg:sticky lg:top-24 relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--line)] bg-[#242424]">
+            <div className="lg:sticky lg:top-24 relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--line)] bg-white">
               <HardwareImage
                 src={image}
                 category={partItem?.part.category ?? 'prebuilt'}
@@ -224,7 +225,7 @@ export function ProductDetailView({
                 </div>
                 <span
                   className={`font-mono text-xs font-medium tabular-nums ${
-                    stock > 0 ? 'text-emerald-400' : 'text-[#F87171]'
+                    stock > 0 ? 'text-emerald-700' : 'text-red-700'
                   }`}
                 >
                   {stock > 0 ? `${stock} units in stock` : 'Out of stock'}
@@ -234,12 +235,12 @@ export function ProductDetailView({
               <div className="mt-5 space-y-2.5 text-xs text-[var(--muted)]">
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-[var(--accent)] shrink-0" />
-                  <span className="text-[#D4D7DD]">
-                    Insured Pan-India Home Delivery · Delhi NCR Same-Day Dispatch
+                  <span className="text-[var(--text)]">
+                    Insured Pan-India Home Delivery
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                  <ShieldCheck className="h-4 w-4 text-emerald-700 shrink-0" />
                   <span>{warranty} · Official GST Tax Invoice</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -269,7 +270,7 @@ export function ProductDetailView({
                   disabled={stock <= 0}
                   onClick={handleAddToCart}
                 >
-                  Add to Bag
+                  Add to cart
                 </Button>
 
                 <Button
@@ -291,22 +292,22 @@ export function ProductDetailView({
                     {prebuilt ? 'Customize' : 'Build with This'}
                   </Button>
                 )}
-                <a
+                <ContactLink
                   href={waQuoteHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
                   WhatsApp Quote
-                </a>
-                <a
+                </ContactLink>
+                <ContactLink
                   href={getPhoneHref(store.phone)}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[#101114] px-3 font-mono text-xs tabular-nums text-[#D4D7DD] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3 font-mono text-xs tabular-nums text-[var(--text)] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
                   Call Showroom
-                </a>
+                </ContactLink>
               </div>
 
               <div className="mt-4 flex items-center gap-5 border-t border-[var(--line)] pt-4 text-xs font-medium text-[var(--muted)]">
@@ -353,7 +354,7 @@ export function ProductDetailView({
                   <tbody className="divide-y divide-[#22252C]">
                     {prebuilt.partsDetail.map((p) => (
                       <tr key={p.id}>
-                        <td className="w-36 bg-[#101114] px-4 py-3 text-xs font-medium text-[var(--muted)]">
+                        <td className="w-36 bg-[var(--surface)] px-4 py-3 text-xs font-medium text-[var(--muted)]">
                           {CATEGORY_SHORT_LABELS[p.category]}
                         </td>
                         <td className="px-4 py-3 font-medium text-[var(--text)]">
@@ -374,7 +375,7 @@ export function ProductDetailView({
                     {Object.entries(partItem!.part.specs as unknown as Record<string, unknown>).map(
                       ([k, v]) => (
                         <tr key={k}>
-                          <td className="w-48 bg-[#101114] px-4 py-3 text-xs font-medium capitalize text-[var(--muted)]">
+                          <td className="w-48 bg-[var(--surface)] px-4 py-3 text-xs font-medium capitalize text-[var(--muted)]">
                             {k.replace(/([A-Z])/g, ' $1')}
                           </td>
                           <td className="px-4 py-3 font-mono text-xs tabular-nums text-[var(--text)]">
@@ -405,7 +406,7 @@ export function ProductDetailView({
                 className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-semibold text-[#D4D7DD]">Rate this product</span>
+                  <span className="text-xs font-semibold text-[var(--text)]">Rate this product</span>
                   <Select
                     value={String(rating)}
                     onChange={(e) => setRating(Number(e.target.value))}

@@ -1,28 +1,25 @@
 import { formatINR } from './format';
 import { Store } from './types';
 
-export const DEFAULT_PHONE_DISPLAY = '+91 99900 11431';
-export const DEFAULT_SECONDARY_PHONE = '+91 78383 92893';
-export const DEFAULT_WHATSAPP_DIGITS = '919990011431';
-
 export function getWhatsAppDigits(store?: Pick<Store, 'whatsappNumber' | 'phone'> | null): string {
-  const raw = store?.whatsappNumber || store?.phone || DEFAULT_WHATSAPP_DIGITS;
+  const raw = store?.whatsappNumber || store?.phone || '';
   const digits = raw.replace(/[^0-9]/g, '');
   if (digits.length === 10) return `91${digits}`;
-  return digits || DEFAULT_WHATSAPP_DIGITS;
+  return digits;
 }
 
-export function getPhoneHref(phone?: string): string {
-  const raw = phone || DEFAULT_PHONE_DISPLAY;
-  const cleaned = raw.replace(/[^0-9+]/g, '');
+export function getPhoneHref(phone?: string): string | undefined {
+  const cleaned = phone?.replace(/[^0-9+]/g, '');
+  if (!cleaned) return undefined;
   return `tel:${cleaned.startsWith('+') ? cleaned : `+${cleaned}`}`;
 }
 
 export function buildWhatsAppUrl(
   message: string,
   store?: Pick<Store, 'whatsappNumber' | 'phone'> | null
-): string {
+): string | undefined {
   const digits = getWhatsAppDigits(store);
+  if (!digits) return undefined;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
@@ -35,7 +32,7 @@ export function buildProductQuoteMessage(params: {
   const kind = params.isPrebuilt ? 'Prebuilt PC' : 'PC Component';
   const skuPart = params.sku ? ` (SKU: ${params.sku})` : '';
   return [
-    `Hi GamingPcWala, I'd like a quote & delivery confirmation for this ${kind}:`,
+    `Hello, I'd like a quote & delivery confirmation for this ${kind}:`,
     `${params.title}${skuPart}`,
     `Listed Price: ${formatINR(params.price)} (incl. GST)`,
     `Please share availability and home delivery timeline.`,
@@ -50,7 +47,7 @@ export function buildCustomPcQuoteMessage(params: {
   grandTotal: number;
 }): string {
   const lines = [
-    `Hi GamingPcWala, please share your best quote & delivery timeline for my custom PC build:`,
+    `Hello, please share your best quote & delivery timeline for my custom PC build:`,
     `Build: ${params.buildName}`,
     '',
     ...params.parts.map(
@@ -61,7 +58,7 @@ export function buildCustomPcQuoteMessage(params: {
       : []),
     '',
     `Estimated Total: ${formatINR(params.grandTotal)} (incl. GST)`,
-    `Fulfilment: Insured Pan-India Home Delivery / Nehru Place Pickup`,
+    `Fulfilment: Insured Pan-India Home Delivery / Showroom Pickup`,
   ];
   return lines.join('\n');
 }

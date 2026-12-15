@@ -1429,19 +1429,19 @@ export function createSeedDatabase(): DatabaseSchema {
   const stores: Store[] = [
     {
       id: 'store-gamingpcwala',
-      name: 'GamingPcWala',
-      slug: 'gamingpcwala',
+      name: 'Brand Name',
+      slug: 'demo-store',
       tagline:
-        'Custom Gaming PCs, Creator Workstations & Genuine Components · Nehru Place, New Delhi · Pan-India Insured Home Delivery',
-      logo: '/images/workstation-studio.jpg',
-      bannerImage: '/images/hero-studio.jpg',
-      address: 'G-8, Ground Floor, Kusal Bazar, 33-34 Nehru Place, New Delhi, Delhi 110019',
-      city: 'New Delhi',
-      phone: '+91 99900 11431',
-      secondaryPhone: '+91 78383 92893',
-      whatsappNumber: '919990011431',
-      email: 'sales@gamingpcwala.in',
-      gstNumber: '07AABCG4821K1Z5',
+        'Custom Gaming PCs, Creator Workstations & Genuine Components · Pan-India Insured Home Delivery',
+      logo: '/photos/desktop.jpg',
+      bannerImage: '/photos/gaming-room.jpg',
+      address: 'Store showroom',
+      city: '',
+      phone: '',
+      secondaryPhone: '',
+      whatsappNumber: '',
+      email: 'sales@example.com',
+      gstNumber: '',
       ownerId: 'user-super-admin',
       status: 'active',
       plan: 'monthly',
@@ -1450,7 +1450,7 @@ export function createSeedDatabase(): DatabaseSchema {
       workingHours: 'Mon–Sat · 10:30 AM – 8:00 PM IST',
       deliveryAreas: [
         'Pan-India Insured Home Delivery',
-        'Delhi NCR Same-Day Express',
+        'Local delivery',
         'Mumbai',
         'Bengaluru',
         'Hyderabad',
@@ -1466,9 +1466,9 @@ export function createSeedDatabase(): DatabaseSchema {
   const users = [
     {
       id: 'user-super-admin',
-      name: 'GamingPcWala Admin',
-      email: 'admin@gamingpcwala.in',
-      phone: '+91 99900 11431',
+      name: 'Store Admin',
+      email: 'admin@example.com',
+      phone: '',
       passwordHash: hashPassword('admin1234'),
       role: 'super_admin' as const,
       storeId: 'store-gamingpcwala',
@@ -1478,18 +1478,18 @@ export function createSeedDatabase(): DatabaseSchema {
     },
     {
       id: 'user-customer-arjun',
-      name: 'Arjun Nair',
-      email: 'arjun@example.in',
-      phone: '+91 99001 55421',
+      name: 'Demo Customer',
+      email: 'customer@example.com',
+      phone: '',
       passwordHash: hashPassword('customer1234'),
       role: 'customer' as const,
       addresses: [
         {
           id: 'addr-1',
           label: 'Home',
-          fullName: 'Arjun Nair',
-          phone: '+91 99001 55421',
-          line1: 'B-42, Greater Kailash Part 1',
+          fullName: 'Demo Customer',
+          phone: '',
+          line1: 'Example Street',
           city: 'New Delhi',
           state: 'Delhi',
           pincode: '110048',
@@ -1503,7 +1503,7 @@ export function createSeedDatabase(): DatabaseSchema {
   const parts = makeParts();
   const inventory: StoreInventory[] = [];
 
-  // GamingPcWala stocks all 61 genuine components at Nehru Place direct pricing with pan-India home delivery
+  // Brand Name stocks all 61 genuine components at store pricing with pan-India home delivery
   parts.forEach((part, idx) => {
     const basePrice = BASE_PRICES[part.id] ?? 9999;
     const stockQty = idx % 11 === 0 ? 2 : idx % 7 === 0 ? 4 : 8 + (idx % 14);
@@ -1513,7 +1513,7 @@ export function createSeedDatabase(): DatabaseSchema {
       partId: part.id,
       price: basePrice,
       stockQty,
-      sku: `GPW-${part.category.slice(0, 3).toUpperCase()}-${String(idx + 101)}`,
+      sku: `PC-${part.category.slice(0, 3).toUpperCase()}-${String(idx + 101)}`,
       warranty:
         part.category === 'psu' || part.category === 'ram'
           ? '5 Years Brand Warranty'
@@ -1527,10 +1527,10 @@ export function createSeedDatabase(): DatabaseSchema {
     {
       id: 'pb-gpw-carbon-s1',
       storeId: 'store-gamingpcwala',
-      name: 'GamingPcWala Carbon S1 — Study & Dev Rig',
-      images: ['/images/workstation-studio.jpg', '/images/cpu-mobo-studio.jpg'],
+      name: 'Carbon S1 — Study & Dev Rig',
+      images: ['/photos/black-tower.jpg', '/photos/graphics-card.jpg'],
       description:
-        'Low-noise AM5 desktop with Radeon 740M graphics, 16GB DDR5, and a 1TB Gen4 NVMe SSD—assembled in Nehru Place with an open PCIe x16 slot ready for a discrete GPU upgrade.',
+        'Low-noise AM5 desktop with Radeon 740M graphics, 16GB DDR5, and a 1TB Gen4 NVMe SSD—assembled in-store with an open PCIe x16 slot ready for a discrete GPU upgrade.',
       partIds: [
         'cpu-r5-8500g',
         'mobo-b650m-pro-rs',
@@ -1542,15 +1542,15 @@ export function createSeedDatabase(): DatabaseSchema {
       price: 49999,
       useCaseTags: ['student', 'coding', 'office'],
       stock: 6,
-      warranty: '1 Year GamingPcWala Support + 3 Year Brand Warranties',
+      warranty: '1 Year Store Support + 3 Year Brand Warranties',
       isActive: true,
       createdAt: now,
     },
     {
       id: 'pb-gpw-pulse-1080',
       storeId: 'store-gamingpcwala',
-      name: 'GamingPcWala Pulse 1080 — Esports Gaming Rig',
-      images: ['/images/gaming-rig-studio.jpg', '/images/gpu-studio.jpg'],
+      name: 'Pulse 1080 — Esports Gaming Rig',
+      images: ['/photos/desktop.jpg', '/photos/graphics-card.jpg'],
       description:
         'Focused 1080p high-refresh gaming rig pairing Core i5-12400F with NVIDIA RTX 4060 8GB, 16GB DDR4, and 1TB Gen4 NVMe in a high-airflow Corsair 4000D chassis.',
       partIds: [
@@ -1565,17 +1565,17 @@ export function createSeedDatabase(): DatabaseSchema {
       price: 69999,
       useCaseTags: ['gaming', 'student', 'coding'],
       stock: 5,
-      warranty: '1 Year GamingPcWala Support + Brand Warranties',
+      warranty: '1 Year Store Support + Brand Warranties',
       isActive: true,
       createdAt: now,
     },
     {
       id: 'pb-gpw-obsidian-m2',
       storeId: 'store-gamingpcwala',
-      name: 'GamingPcWala Obsidian M2 — 1440p Gaming Rig',
-      images: ['/images/gaming-rig-studio.jpg', '/images/gpu-studio.jpg'],
+      name: 'Obsidian M2 — 1440p Gaming Rig',
+      images: ['/photos/gaming-station.jpg', '/photos/graphics-card.jpg'],
       description:
-        'Ryzen 5 7600 paired with an RTX 4070 Super 12GB, 32GB DDR5-6000 CL30, and 1TB Gen4 NVMe. Stress-tested on our Nehru Place bench and foam-packed for pan-India home delivery.',
+        'Ryzen 5 7600 paired with an RTX 4070 Super 12GB, 32GB DDR5-6000 CL30, and 1TB Gen4 NVMe. Stress-tested on our workbench and foam-packed for pan-India home delivery.',
       partIds: [
         'cpu-r5-7600',
         'mobo-b650-tomahawk',
@@ -1589,15 +1589,15 @@ export function createSeedDatabase(): DatabaseSchema {
       price: 134999,
       useCaseTags: ['gaming', 'editing', 'coding'],
       stock: 4,
-      warranty: '1 Year Priority Delhi Bench Support + 3–5 Year Brand Warranties',
+      warranty: '1 Year Priority Workshop Support + 3–5 Year Brand Warranties',
       isActive: true,
       createdAt: now,
     },
     {
       id: 'pb-gpw-vector-pro',
       storeId: 'store-gamingpcwala',
-      name: 'GamingPcWala Vector Pro — Creator & 1440p Ultra',
-      images: ['/images/workstation-studio.jpg', '/images/cpu-mobo-studio.jpg'],
+      name: 'Vector Pro — Creator & 1440p Ultra',
+      images: ['/photos/desktop.jpg', '/photos/graphics-card.jpg'],
       description:
         'Core i5-14600K 14-core creator tower with RTX 4070 Ti Super 16GB, 32GB DDR5, dual-tower DeepCool AK620 cooling, and 2TB Gen4 NVMe for Premiere Pro and 1440p ultra.',
       partIds: [
@@ -1613,15 +1613,15 @@ export function createSeedDatabase(): DatabaseSchema {
       price: 179999,
       useCaseTags: ['editing', 'gaming', 'ai_ml'],
       stock: 3,
-      warranty: '1 Year Priority GamingPcWala Support + Brand Warranties',
+      warranty: '1 Year Priority Store Support + Brand Warranties',
       isActive: true,
       createdAt: now,
     },
     {
       id: 'pb-gpw-monolith-x9',
       storeId: 'store-gamingpcwala',
-      name: 'GamingPcWala Monolith X9 — 4K & AI Flagship',
-      images: ['/images/hero-studio.jpg', '/images/gpu-studio.jpg'],
+      name: 'Monolith X9 — 4K & AI Flagship',
+      images: ['/photos/gaming-room.jpg', '/photos/graphics-card.jpg'],
       description:
         'Ryzen 9 7950X and RTX 4090 24GB flagship tower with 64GB DDR5, 2TB Crucial T500 NVMe, 360mm liquid cooling, and 1000W Platinum power—shipped insured nationwide in custom foam.',
       partIds: [
@@ -1671,17 +1671,17 @@ export function createSeedDatabase(): DatabaseSchema {
   const orders = [
     {
       id: 'ord-demo-1001',
-      orderNumber: 'GPW-2026-1001',
+      orderNumber: 'PC-2026-1001',
       userId: 'user-customer-arjun',
       storeId: 'store-gamingpcwala',
-      customerName: 'Arjun Nair',
-      customerEmail: 'arjun@example.in',
-      customerPhone: '+91 99001 55421',
+      customerName: 'Demo Customer',
+      customerEmail: 'customer@example.com',
+      customerPhone: '',
       items: [
         {
           itemType: 'prebuilt' as const,
           refId: 'pb-gpw-obsidian-m2',
-          name: 'GamingPcWala Obsidian M2 — 1440p Gaming Rig',
+          name: 'Obsidian M2 — 1440p Gaming Rig',
           quantity: 1,
           unitPrice: 134999,
         },
@@ -1700,9 +1700,9 @@ export function createSeedDatabase(): DatabaseSchema {
       address: {
         id: 'addr-1',
         label: 'Home',
-        fullName: 'Arjun Nair',
-        phone: '+91 99001 55421',
-        line1: 'B-42, Greater Kailash Part 1',
+        fullName: 'Demo Customer',
+        phone: '',
+        line1: 'Example Street',
         city: 'New Delhi',
         state: 'Delhi',
         pincode: '110048',
@@ -1710,7 +1710,7 @@ export function createSeedDatabase(): DatabaseSchema {
       status: 'ready' as const,
       statusHistory: [
         { status: 'placed' as const, note: 'Order received via Razorpay (INR)', timestamp: '2026-02-04T10:15:00.000Z' },
-        { status: 'confirmed' as const, note: 'Stock verified at GamingPcWala Kusal Bazar, Nehru Place', timestamp: '2026-02-04T11:00:00.000Z' },
+        { status: 'confirmed' as const, note: 'Stock verified at the showroom', timestamp: '2026-02-04T11:00:00.000Z' },
         { status: 'assembling' as const, note: 'BIOS updated, EXPO enabled, 72h thermal burn-in passed', timestamp: '2026-02-05T14:30:00.000Z' },
         { status: 'ready' as const, note: 'Foam-locked and scheduled for insured home delivery', timestamp: '2026-02-06T12:00:00.000Z' },
       ],
@@ -1719,12 +1719,12 @@ export function createSeedDatabase(): DatabaseSchema {
     },
     {
       id: 'ord-demo-1002',
-      orderNumber: 'GPW-2026-1002',
+      orderNumber: 'PC-2026-1002',
       userId: 'user-customer-arjun',
       storeId: 'store-gamingpcwala',
-      customerName: 'Arjun Nair',
-      customerEmail: 'arjun@example.in',
-      customerPhone: '+91 99001 55421',
+      customerName: 'Demo Customer',
+      customerEmail: 'customer@example.com',
+      customerPhone: '',
       items: [
         {
           itemType: 'part' as const,
@@ -1732,7 +1732,7 @@ export function createSeedDatabase(): DatabaseSchema {
           name: 'Keychron K8 Pro Mechanical Wireless Keyboard',
           quantity: 1,
           unitPrice: 8999,
-          sku: 'GPW-PER-160',
+          sku: 'PC-PER-160',
         },
       ],
       type: 'parts' as const,
@@ -1747,7 +1747,7 @@ export function createSeedDatabase(): DatabaseSchema {
       status: 'confirmed' as const,
       statusHistory: [
         { status: 'placed' as const, note: 'Order placed with Pay at Showroom', timestamp: '2026-02-07T09:10:00.000Z' },
-        { status: 'confirmed' as const, note: 'Reserved at G-8 Kusal Bazar, Nehru Place counter', timestamp: '2026-02-07T10:00:00.000Z' },
+        { status: 'confirmed' as const, note: 'Reserved at the pickup counter', timestamp: '2026-02-07T10:00:00.000Z' },
       ],
       createdAt: '2026-02-07T09:10:00.000Z',
       updatedAt: '2026-02-07T10:00:00.000Z',
@@ -1761,9 +1761,9 @@ export function createSeedDatabase(): DatabaseSchema {
       userId: 'user-customer-arjun',
       storeId: 'store-gamingpcwala',
       buildId: 'build-sample-1',
-      customerName: 'Arjun Nair',
-      customerPhone: '+91 99001 55421',
-      customerEmail: 'arjun@example.in',
+      customerName: 'Demo Customer',
+      customerPhone: '',
+      customerEmail: 'customer@example.com',
       buildSummary: 'Ryzen 5 7600 + RTX 4070 Super + 32GB DDR5 (8 parts)',
       partIds: [
         'cpu-r5-7600',
@@ -1777,7 +1777,7 @@ export function createSeedDatabase(): DatabaseSchema {
       ],
       estimatedTotal: 131791,
       fulfilmentType: 'delivery' as const,
-      deliveryAddress: 'B-42, Greater Kailash Part 1, New Delhi, Delhi 110048',
+      deliveryAddress: 'Example Street, New Delhi, Delhi 110048',
       preferredDate: '2026-12-14',
       notes: 'Clean cable routing, EXPO profile enabled, and foam-packed home delivery.',
       status: 'confirmed' as const,
@@ -1792,10 +1792,10 @@ export function createSeedDatabase(): DatabaseSchema {
       targetType: 'store' as const,
       targetId: 'store-gamingpcwala',
       userId: 'user-customer-arjun',
-      userName: 'Arjun Nair · Mumbai',
+      userName: 'Demo customer',
       rating: 5,
       comment:
-        'Ordered my custom RTX 4070 Super rig to Mumbai from GamingPcWala Nehru Place. Arrived in expanding-foam packaging with GPU locked in place, zero transit play, and 63°C under full load.',
+        'Ordered my custom RTX 4070 Super rig to Mumbai from Brand Name. Arrived in expanding-foam packaging with GPU locked in place, zero transit play, and 63°C under full load.',
       createdAt: '2026-02-06T16:00:00.000Z',
     },
     {
@@ -1804,7 +1804,7 @@ export function createSeedDatabase(): DatabaseSchema {
       targetType: 'part' as const,
       targetId: 'gpu-rtx4070-super',
       userId: 'user-customer-arjun',
-      userName: 'Arjun Nair',
+      userName: 'Demo Customer',
       rating: 5,
       comment:
         'Matte ProArt shroud with zero distracting RGB. Holds under 66°C during 1440p sessions and Blender cycles.',
@@ -1816,7 +1816,7 @@ export function createSeedDatabase(): DatabaseSchema {
       targetType: 'store' as const,
       targetId: 'store-gamingpcwala',
       userId: 'user-customer-arjun',
-      userName: 'Siddharth Verma · Bengaluru',
+      userName: 'Demo reviewer',
       rating: 5,
       comment:
         'Shared my PC Builder list on WhatsApp, got a revised quote in 10 minutes, and received the assembled 4K editing workstation in Bengaluru in 4 days with full GST invoice and original part boxes.',
@@ -1828,10 +1828,10 @@ export function createSeedDatabase(): DatabaseSchema {
       targetType: 'store' as const,
       targetId: 'store-gamingpcwala',
       userId: 'user-customer-arjun',
-      userName: 'Karan Malhotra · New Delhi',
+      userName: 'Demo builder',
       rating: 5,
       comment:
-        'Visited their Kusal Bazar showroom in Nehru Place to pick up my Ryzen 7800X3D build. Spotless cable management, XMP tuned, and live benchmark test right at the counter.',
+        'Visited their showroom to pick up my Ryzen 7800X3D build. Spotless cable management, XMP tuned, and live benchmark test right at the counter.',
       createdAt: '2026-02-09T12:15:00.000Z',
     },
   ];

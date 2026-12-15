@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     const now = new Date().toISOString();
     const userId = `user-${crypto.randomUUID().slice(0, 8)}`;
 
-    // Single-brand GamingPcWala storefront: public sign-ups always create customer accounts
+    // Single-brand Brand Name storefront: public sign-ups always create customer accounts
     const newUser: User = {
       id: userId,
       name: input.name,

@@ -10,8 +10,6 @@ const categories = [
   ['ram', 'Memory'],
   ['storage', 'Storage'],
   ['case', 'Cases'],
-  ['psu', 'Power supplies'],
-  ['cooler', 'Cooling'],
 ] as const;
 
 export default function HomePage() {
@@ -26,7 +24,6 @@ export default function HomePage() {
 
   const featuredPrebuilts = getStorePrebuilts(store.id, true)
     .filter((p) => p.stock > 0)
-    .slice(0, 3)
     .map((pb) => ({
       ...pb,
       partsDetail: pb.partIds
@@ -43,6 +40,7 @@ export default function HomePage() {
       label,
       count: matching.length,
       startingPrice,
+      preview: matching.slice(0, 2).map(({ part, inventory }) => ({ id: part.id, model: part.model, price: inventory.price })),
     };
   });
 
@@ -53,8 +51,13 @@ export default function HomePage() {
   return (
     <HomeHub
       store={store}
+      brands={[...new Set(storeInventory.map(item => item.part.brand))].sort()}
       featuredPrebuilts={featuredPrebuilts}
       categoryCards={categoryCards}
+      counterItems={categories.flatMap(([category]) =>
+        storeInventory.filter(item => item.part.category === category)
+          .sort((a, b) => a.inventory.price - b.inventory.price).slice(0, 4)
+      )}
       reviews={reviews}
     />
   );

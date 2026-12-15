@@ -1,5 +1,6 @@
 'use client';
 
+import { ContactLink } from './ContactLink';
 import Link from 'next/link';
 import { useState } from 'react';
 import { CheckCircle2, MapPin, MessageCircle, Phone, Store as StoreIcon, Truck } from 'lucide-react';
@@ -87,7 +88,7 @@ export function DirectBookingDialog({
         return;
       }
       setConfirmed(data.booking);
-      toast.success(`Booking ${data.booking.bookingNumber} confirmed with GamingPcWala`);
+      toast.success(`Booking ${data.booking.bookingNumber} confirmed with Brand Name`);
     } catch {
       toast.error('Network error while submitting booking');
     } finally {
@@ -98,13 +99,13 @@ export function DirectBookingDialog({
   const confirmedWaHref = confirmed
     ? buildWhatsAppUrl(
         [
-          `Hi GamingPcWala, I just booked ${confirmed.bookingNumber} on your website:`,
+          `Hello, I just booked ${confirmed.bookingNumber} on your website:`,
           `Item/Build: ${confirmed.buildSummary}`,
           `Estimated Total: ${formatINR(confirmed.estimatedTotal)} (incl. GST)`,
           `Fulfilment: ${
             confirmed.fulfilmentType === 'delivery'
               ? `Insured Home Delivery to ${confirmed.deliveryAddress}`
-              : 'Nehru Place Showroom Pickup'
+              : 'Showroom Pickup'
           }`,
           `Preferred Date: ${confirmed.preferredDate}`,
           `Name: ${confirmed.customerName} (${confirmed.customerPhone})`,
@@ -119,8 +120,8 @@ export function DirectBookingDialog({
         title={confirmed ? `Booking ${confirmed.bookingNumber} Confirmed` : `Book ${itemTitle}`}
         description={
           confirmed
-            ? 'Our Nehru Place team has reserved your hardware and will call/WhatsApp you shortly.'
-            : 'Reserve your parts or complete PC directly for insured pan-India home delivery or Nehru Place showroom pickup.'
+            ? 'Our store team has reserved your hardware and will call/WhatsApp you shortly.'
+            : 'Reserve your parts or complete PC directly for insured pan-India home delivery or showroom pickup.'
         }
         className="max-w-lg"
       >
@@ -143,7 +144,7 @@ export function DirectBookingDialog({
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              <a
+              <ContactLink
                 href={confirmedWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -151,14 +152,14 @@ export function DirectBookingDialog({
               >
                 <MessageCircle className="h-4 w-4" />
                 Fast-Track on WhatsApp
-              </a>
-              <a
+              </ContactLink>
+              <ContactLink
                 href={getPhoneHref(store.phone)}
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#262930] bg-[#101114] px-4 text-xs font-medium text-[#F1F3F5] hover:bg-[#1A1C21]"
               >
                 <Phone className="h-3.5 w-3.5 text-[#EF4444]" />
                 Call Desk
-              </a>
+              </ContactLink>
             </div>
 
             <div className="flex items-center justify-between pt-2 text-xs">
@@ -209,7 +210,7 @@ export function DirectBookingDialog({
                 <StoreIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
                 <div>
                   <p className="text-xs font-semibold text-[#F1F3F5]">Showroom Pickup</p>
-                  <p className="mt-0.5 text-[11px] text-[#8E94A0]">Nehru Place, Delhi</p>
+                  <p className="mt-0.5 text-[11px] text-[#8E94A0]">Store showroom</p>
                 </div>
               </button>
             </div>
@@ -307,7 +308,7 @@ export function DirectBookingDialog({
                 ? 'Confirming Booking...'
                 : fulfilmentType === 'delivery'
                   ? 'Confirm Home Delivery Booking'
-                  : 'Confirm Nehru Place Pickup Booking'}
+                  : 'Confirm Showroom Pickup Booking'}
             </Button>
           </form>
         )}

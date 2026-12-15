@@ -63,15 +63,15 @@ export function resetSeedDb(): DatabaseSchema {
   return seeded;
 }
 
-// Single-brand GamingPcWala store repository helpers
+// Single-brand Brand Name store repository helpers
 export function getPrimaryStore() {
   const db = readDb();
-  return db.stores.find((s) => s.slug === 'gamingpcwala') || db.stores[0];
+  return db.stores.find((s) => s.slug === 'demo-store') || db.stores[0];
 }
 
 export function getStoreBySlug(slug: string) {
   const db = readDb();
-  const normalized = slug === 'apex-silicon' ? 'gamingpcwala' : slug;
+  const normalized = slug === 'apex-silicon' ? 'demo-store' : slug;
   return db.stores.find((s) => s.slug === normalized) || db.stores[0] || null;
 }
 
