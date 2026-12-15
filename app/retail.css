@@ -691,6 +691,19 @@ body:has(.retail-catalog) { background:#f5f5f3; }
  .site-row { width:calc(100% - 12px); }
  .hero-shortcuts { padding-left:6px; padding-right:18px; }
 }
+.brands-more { margin-top:9px; }
+.brands-more > summary { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border:1px solid #dfc4c6; border-radius:7px; background:#fff; color:#a9232d; cursor:pointer; font-size:12px; font-weight:700; list-style:none; }
+.brands-more > summary::-webkit-details-marker { display:none; }
+.brands-more > summary:hover { border-color:#bd333b; background:#fff7f7; }
+.brands-more-close { display:none; }
+.brands-more[open] .brands-more-open { display:none; }
+.brands-more[open] .brands-more-close { display:inline; }
+.brands-more > .brand-grid { margin-top:8px; }
+@media(min-width:761px) {
+ body { padding-left:0 !important; }
+ .site-row,.store-strip .shell { width:100%; max-width:none; margin-inline:0; padding-inline:clamp(16px,2vw,32px); }
+ .hero-shortcuts { width:100%; padding-inline:clamp(16px,2vw,32px); }
+}
 @media(prefers-reduced-motion:reduce) {
  .benefit-track { animation:none; }
  .benefit-set[aria-hidden="true"] { display:none; }
