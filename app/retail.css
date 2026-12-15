@@ -681,6 +681,8 @@ body:has(.retail-catalog) { background:#f5f5f3; }
  .hero-shortcuts::-webkit-scrollbar-track { background:#f1eeee; }
  .hero-shortcuts::-webkit-scrollbar-thumb { border-radius:3px; background:#c82b36; }
  .category-collection .section-title > a { flex:none; width:max-content; white-space:nowrap; }
+ .parts .section-title { flex-direction:column; align-items:flex-start; gap:8px; }
+ .parts .section-title > a { align-self:flex-end; flex:none; width:max-content; white-space:nowrap; padding:6px 10px; border:1px solid #e2c8ca; border-radius:7px; background:#fff; }
 }
 @media(prefers-reduced-motion:reduce) {
  .benefit-track { animation:none; }
