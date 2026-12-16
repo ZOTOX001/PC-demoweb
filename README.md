@@ -4,9 +4,9 @@ A demo hardware storefront and custom gaming PC builder built with the Next.js A
 
 ## Key Capabilities
 
-- **Demo storefront** with live INR stock counts, prebuilt systems, customer reviews, wishlists, side-by-side comparison (up to 3 items), and Razorpay / Pay-at-Store checkout.
+- **Demo storefront** with indicative prices, prebuilt systems, reviews, wishlists, comparison, and a quotation basket.
 - **Deterministic PC Builder & Compatibility Engine (`/store/[slug]/builder`)**: Pure TypeScript engine (`lib/compatibility-engine.ts`) with automated Vitest unit tests checking CPU↔Motherboard sockets & chipset generations, DDR4/DDR5 RAM slots & max capacity, Motherboard/GPU/Cooler case clearances, PSU wattage (+30% headroom) & GPU power connectors, M.2/SATA port limits, and non-blocking iGPU/cooler advisories. Includes live FPS estimates, workload ratings, bottleneck alerts, upgrade notes, budget optimizer, shareable URLs, PDF export, and pickup bookings.
-- **Guided PC Finder (`/store/[slug]/find-my-pc`)**: Uses Gemini via `@google/genai` on the server, with one retry on transient errors. Supports both Guided Form and Free-Text Chat modes, strictly constrained to live in-stock store inventory, validated through the Compatibility Engine, and priced exclusively from real store rates.
+- **Guided PC Finder (`/store/[slug]/find-my-pc`)**: Uses Gemini via `@google/genai` on the server, with one retry on transient errors. Supports both Guided Form and Free-Text Chat modes, uses listed components with indicative prices and validates recommendations through the Compatibility Engine.
 - **Seller Studio (`/seller`)**: Store-scoped analytics, low-stock alerts, inventory CRUD, bulk CSV import with per-row error reporting, mandatory-spec catalog part creation, prebuilt PC management, order status progression, printable GST tax invoices, pickup bookings, and store settings.
 - **Super Admin Console (`/admin`)**: Store approval/suspension, subscription plan management, global parts catalog duplicate merger, and live compatibility reference data matrices.
 
@@ -34,7 +34,7 @@ Add a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
 Open /find-my-pc and try both a guided gaming request and a chat with a budget. Confirm that a recommendation opens in the builder. When Gemini is unavailable or produces no usable build, the page labels local matches. Local chat uses keywords and common Indian budget formats such as 85k and 1.2 lakh. It cannot evaluate individual game requirements. Custom recommendations must fit the budget including assembly. The builder receives the selected parts, assembly choice and budget.
 
-For the demo on this machine, run `npm run dev -- --hostname localhost --port 3001`. Keep it local. Before public deployment replace the tracked JSON database and demo logins, configure persistent sessions, and verify payment completion on the server. The current checkout simulates payment.
+For the demo on this machine, run `npm run dev -- --hostname localhost --port 3001`. Configure the business WhatsApp number in Admin → Settings. On a hosted demo, set `BUSINESS_WHATSAPP_NUMBER` with its country code as the fallback. Public quote forms open WhatsApp without sign-in or payment. Admin writes use the existing JSON database and require a writable, persistent filesystem. Replace demo credentials before exposing the admin dashboard publicly.
 
 ## Environment Variables
 

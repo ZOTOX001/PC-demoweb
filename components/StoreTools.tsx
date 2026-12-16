@@ -3,9 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Cpu, Headphones, Home, LayoutGrid, Send, ShoppingBag } from 'lucide-react';
+import { Bot, Cpu, Headphones, MessageCircle, Home, LayoutGrid, Send, Compass } from 'lucide-react';
 import { Dialog, DialogContent, DialogTrigger } from './ui/primitives';
-import { useCartStore } from '@/lib/store';
 import { buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 import type { Store } from '@/lib/types';
 
@@ -13,13 +12,14 @@ const destinations = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/shop', label: 'Shop', icon: LayoutGrid },
   { href: '/builder', label: 'Build a PC', icon: Cpu },
+  { href: '/find-my-pc', label: 'Find My PC', icon: Compass },
 ];
 const answers = [
-  { match: /order|track|deliver|ship|pickup/i, text: 'Choose delivery or showroom pickup at checkout. You can follow an existing order from your account.', href: '/account', action: 'View my orders' },
+  { match: /order|track|deliver|ship|pickup/i, text: 'Ask the store about delivery or showroom pickup in your quotation.', href: '/quote', action: 'Request a quote' },
   { match: /compatib|build|fit|socket/i, text: 'Start with a part you already have in mind. The builder checks the other parts as you add them and shows the total.', href: '/builder', action: 'Open PC builder' },
-  { match: /prebuilt|pre-built|assembled|ready/i, text: 'Browse complete PCs with their parts list, price and stock shown together.', href: '/prebuilts', action: 'See complete PCs' },
+  { match: /prebuilt|pre-built|assembled|ready/i, text: 'Browse complete PCs with their parts list, specifications and indicative pricing.', href: '/prebuilts', action: 'See complete PCs' },
   { match: /budget|recommend|choose|gaming|games|price|cost|\d/i, text: 'Tell the PC finder your budget and the games or software you use. It can suggest a build from store inventory.', href: '/find-my-pc', action: 'Find a PC for me' },
-  { match: /part|upgrade|graphic|gpu|cpu|ram|ssd/i, text: 'Use the component shop to filter by category, compare options and check stock.', href: '/shop', action: 'Browse parts' },
+  { match: /part|upgrade|graphic|gpu|cpu|ram|ssd/i, text: 'Use the component shop to filter by category, compare options and request current pricing.', href: '/shop', action: 'Browse parts' },
 ];
 type ChatEntry = { question: string; text: string; href?: string; action?: string };
 
@@ -77,19 +77,20 @@ function ContactDesk() {
   </div>;
 }
 
-export function StoreTools() {
+export function StoreTools({ store }: { store?: Store }) {
   const pathname = usePathname();
+  const whatsapp = buildWhatsAppUrl("Hello, I’d like to enquire about a PC quotation.", store);
   const [panel, setPanel] = useState<'chat' | 'contact' | null>(null);
-  const items = useCartStore(state => state.items);
-  const setCartOpen = useCartStore(state => state.setCartOpen);
-  const count = items.reduce((sum, item) => sum + item.quantity, 0);
   useEffect(() => setPanel(null), [pathname]);
   return <div className="no-print">
     <nav aria-label="Mobile shopping" className="mobile-dock">
       {destinations.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}><Icon />{label}</Link>)}
-      <button onClick={() => setCartOpen(true)}><ShoppingBag />Cart{count > 0 && <b>{count}</b>}</button>
     </nav>
     <div className="help-tools">
+      <Link className="help-launch whatsapp-enquiry" aria-label="WhatsApp enquiry"
+        href={whatsapp || '/quote'} target={whatsapp ? '_blank' : undefined} rel={whatsapp ? 'noreferrer' : undefined}>
+        <MessageCircle size={19} /><span>WhatsApp</span>
+      </Link>
       {(['contact', 'chat'] as const).map(kind => <Dialog key={kind} open={panel === kind} onOpenChange={open => setPanel(open ? kind : null)}>
         <DialogTrigger asChild><button className={'help-launch ' + kind} aria-label={kind === 'chat' ? 'Open demo AI help chat' : 'Contact the store'}>
           {kind === 'chat' ? <Bot /> : <Headphones />}<span>{kind === 'chat' ? 'Ask AI' : 'Enquiry'}</span>

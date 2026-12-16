@@ -144,8 +144,10 @@ export function validateSpecsForCategory(category: string, specs: unknown) {
 
 export const inventoryUpsertSchema = z.object({
   partId: z.string().trim().min(1),
-  price: z.coerce.number().int().min(100).max(2000000),
-  stockQty: z.coerce.number().int().min(0).max(10000),
+  partName: z.string().trim().min(2).max(180).optional(),
+  partDescription: z.string().trim().max(1200).optional(),
+  price: z.coerce.number().int().min(0).max(2000000).default(0),
+  stockQty: z.coerce.number().int().min(0).max(10000).default(0),
   sku: z.string().trim().min(2).max(50),
   warranty: z.string().trim().min(2).max(80).default('3 Years Manufacturer Warranty'),
   isActive: z.boolean().default(true),
@@ -156,11 +158,11 @@ export const prebuiltSchema = z.object({
   description: z.string().trim().min(10).max(800),
   images: z.array(z.string().trim().min(1)).min(1),
   partIds: z.array(z.string().trim().min(1)).min(3),
-  price: z.coerce.number().int().min(10000).max(3000000),
+  price: z.coerce.number().int().min(0).max(3000000).default(0),
   useCaseTags: z
     .array(z.enum(['gaming', 'editing', 'office', 'student', 'coding', 'ai_ml']))
     .min(1),
-  stock: z.coerce.number().int().min(0).max(500),
+  stock: z.coerce.number().int().min(0).max(500).default(0),
   warranty: z
     .string()
     .trim()

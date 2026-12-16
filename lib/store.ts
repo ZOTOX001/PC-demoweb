@@ -63,6 +63,7 @@ export interface CartItem {
   assemblyRequested?: boolean;
   assemblyFee?: number;
   buildPartIds?: string[];
+  hasUnpricedParts?: boolean;
   buildPartNames?: string[];
 }
 

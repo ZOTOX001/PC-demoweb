@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { readDb } from '@/lib/db';
+import { readDb, withBusinessWhatsApp } from '@/lib/db';
 
 export async function GET() {
   const db = readDb();
@@ -25,7 +25,7 @@ export async function GET() {
           : 4.8;
 
       return {
-        ...store,
+        ...withBusinessWhatsApp(store),
         stats: {
           partsInStock: invCount,
           prebuiltsAvailable: prebuiltCount,

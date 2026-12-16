@@ -1,11 +1,12 @@
-﻿import { Check, HelpCircle, Plus, Trash2 } from 'lucide-react';
+import { Check, HelpCircle, Plus, Trash2 } from 'lucide-react';
 import { HardwareImage } from './HardwareImage';
 import { Button, SimpleTooltip } from './ui/primitives';
 import { buildSlots, slotHint, selectedItems, type BuildSlot } from '@/lib/builderGuide';
 import type { SelectedPartsMap } from '@/lib/compatibility-engine';
 import type { StorePartItem } from '@/lib/types';
 import type { Choice } from './PartPicker';
-import { formatINR, JARGON_GLOSSARY } from '@/lib/format';
+import { indicativePrice } from '@/lib/quotation';
+import { JARGON_GLOSSARY } from '@/lib/format';
 
 type Props = {
   parts: SelectedPartsMap;
@@ -29,7 +30,7 @@ export function BuilderParts({
   onRemove,
 }: Props) {
   return (
-    <section aria-label="Components" className="builder-parts">
+    <section id="builder-components" aria-label="Components" className="builder-parts">
       {buildSlots.map((row) => {
         const { slot, label } = row;
         const selected = selectedItems(slot, parts);
@@ -65,7 +66,7 @@ export function BuilderParts({
                 return (
                   <div key={part.id + index} className="part-selected">
                     <span>{part.model}</span>
-                    <strong>{formatINR(product.inventory.price)}</strong>
+                    <strong>{indicativePrice(product.inventory.price)}</strong>
                     <button
                       type="button"
                       className="no-print"
@@ -78,7 +79,7 @@ export function BuilderParts({
                 );
               })}
               {selected.some((part) => conflicts.has(part.id)) && (
-                <p className="part-problem">Check this selection before ordering</p>
+                <p className="part-problem">Check this selection before requesting a quote</p>
               )}
             </div>
             <div className="part-actions no-print">
@@ -86,11 +87,11 @@ export function BuilderParts({
                 <div>
                   <strong>
                     {available.length
-                      ? 'From ' + formatINR(available[0].item.inventory.price)
+                      ? indicativePrice(available[0].item.inventory.price)
                       : 'No matches'}
                   </strong>
                   <small>
-                    {available.length} {hasParts ? 'compatible' : 'in stock'}
+                    {available.length} {hasParts ? 'compatible' : 'listed'}
                   </small>
                 </div>
               )}

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Find My PC — Hardware Advisor | Brand Name',
   description:
-    'Tell Brand Name your budget and games or software. Get a compatibility-verified in-stock PC recommendation with real store pricing and insured pan-India delivery.',
+    'Tell Brand Name your budget and games or software. Get a compatibility-verified catalogue PC recommendation with indicative pricing and insured pan-India delivery.',
   alternates: {
     canonical: buildAbsoluteUrl('/find-my-pc'),
   },

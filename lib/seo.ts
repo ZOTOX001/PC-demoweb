@@ -132,8 +132,6 @@ export function buildProductJsonLd(params: {
   const image = buildAbsoluteUrl(
     part ? part.part.image : prebuilt!.images[0] || DEFAULT_OG_IMAGE
   );
-  const price = part ? part.price : prebuilt!.price;
-  const inStock = part ? part.stockQty > 0 : prebuilt!.stock > 0;
   const brand = part ? part.part.brand : store.name;
   const avgRating =
     reviews.length > 0
@@ -151,20 +149,6 @@ export function buildProductJsonLd(params: {
       brand: {
         '@type': 'Brand',
         name: brand,
-      },
-      offers: {
-        '@type': 'Offer',
-        url: productUrl,
-        priceCurrency: 'INR',
-        price: String(price),
-        availability: inStock
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/OutOfStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        seller: {
-          '@type': 'Organization',
-          name: store.name,
-        },
       },
       ...(avgRating
         ? {

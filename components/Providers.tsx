@@ -7,17 +7,18 @@ import { AuthModal } from '@/components/AuthModal';
 import { CartDrawer } from '@/components/CartDrawer';
 import { CompareDrawer } from '@/components/CompareDrawer';
 import { TooltipProvider } from '@/components/ui/primitives';
+import type { Store } from '@/lib/types';
 import { usePathname } from 'next/navigation';
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, stores }: { children: React.ReactNode; stores: Store[] }) {
   const pathname = usePathname();
   return (
     <TooltipProvider>
       {children}
-      {pathname === '/' && <DepartmentRail />}
-      <StoreTools />
+      <DepartmentRail key={pathname} docked={pathname === '/'} />
+      <StoreTools store={stores.find(store => store.slug === "demo-store") ?? stores[0]} />
       <AuthModal />
-      <CartDrawer />
+      <CartDrawer stores={stores} />
       <CompareDrawer />
       <Toaster theme="dark" position="bottom-right" richColors closeButton />
     </TooltipProvider>

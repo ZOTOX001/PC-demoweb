@@ -37,7 +37,7 @@ export function ShowroomDetails({store,reviews}:{store:Store; reviews:Review[]})
       <div className="visit-copy"><small className="visit-kicker">IN PERSON OR ONLINE</small><h2>Visit the showroom</h2>
         <p><MapPin/><span><strong>Shop location</strong>{located ? query : '[Your showroom address]'}</span></p>
         {store.workingHours && <p><Clock/><span><strong>Opening hours</strong>{store.workingHours}</span></p>}
-        <p><PackageCheck/><span><strong>Showroom pickup</strong>Choose pickup at checkout and track your order in your account.</span></p>
+        <p><PackageCheck/><span><strong>Showroom pickup</strong>Ask the store about pickup when you request your quote.</span></p>
         {located ? <a href={'https://www.google.com/maps/dir/?api=1&destination='+location} target="_blank" rel="noreferrer">Get directions ↗</a> : <Link href="/account">Track an order →</Link>}
       </div>
       <div className="visit-map" aria-label={located ? 'Map to the showroom' : 'Illustrative demo map'}>

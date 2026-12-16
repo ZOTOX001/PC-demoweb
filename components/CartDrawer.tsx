@@ -2,29 +2,27 @@
 
 import Link from 'next/link';
 import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
-import { Button, Dialog, SheetContent } from '@/components/ui/primitives';
-import { formatINR } from '@/lib/format';
+import { Dialog, SheetContent } from '@/components/ui/primitives';
+import { estimateTotal } from '@/lib/quotation';
+import { QuoteForm } from './QuoteForm';
+import type { Store } from '@/lib/types';
 import { useCartStore } from '@/lib/store';
 
-export function CartDrawer() {
+export function CartDrawer({ stores }: { stores: Store[] }) {
   const { items, cartOpen, setCartOpen, updateQty, removeItem } = useCartStore();
 
-  const subtotal = items.reduce(
-    (sum, i) =>
-      sum + i.unitPrice * i.quantity + (i.assemblyRequested ? i.assemblyFee || 0 : 0),
-    0
-  );
+
 
   return (
     <Dialog open={cartOpen} onOpenChange={setCartOpen}>
       <SheetContent
-        title="Shopping cart"
-        description="Fulfilled directly by Brand Name with insured pan-India home delivery or showroom pickup."
+        title="Quotation basket"
+        description="Review quantities and request a combined quotation from the store."
       >
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <ShoppingBag className="h-10 w-10 text-[#3A3E49]" />
-            <p className="mt-3 text-sm font-medium text-[#F1F3F5]">Your cart is empty</p>
+            <p className="mt-3 text-sm font-medium text-[#F1F3F5]">Your quotation basket is empty</p>
             <p className="mt-1 text-xs text-[#9A9FA8]">
               Explore genuine PC components, signature prebuilt rigs, or build your custom PC.
             </p>
@@ -65,7 +63,7 @@ export function CartDrawer() {
                           : 'PC Component'}
                     </p>
                     <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#F1F3F5]">
-                      {formatINR(item.unitPrice * item.quantity)}
+                      {estimateTotal((item.unitPrice + (item.assemblyRequested ? item.assemblyFee || 0 : 0)) * item.quantity, Boolean(item.hasUnpricedParts || !item.unitPrice))}
                     </p>
                   </div>
 
@@ -104,20 +102,26 @@ export function CartDrawer() {
               ))}
             </div>
 
-            <div className="space-y-3 border-t border-[#22252C] pt-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-[#9A9FA8]">Total (incl. 18% GST)</span>
-                <span className="font-mono text-base font-semibold tabular-nums text-[#F1F3F5]">
-                  {formatINR(subtotal)}
-                </span>
-              </div>
-
-              <Link href="/checkout" onClick={() => setCartOpen(false)} className="block">
-                <Button size="lg" className="w-full">
-                  Proceed to Checkout (Delivery / Pickup)
-                </Button>
-              </Link>
-            </div>
+            {([...new Set(items.map(item => item.storeId))]).map(storeId => {
+              const store = stores.find(entry => entry.id === storeId);
+              const selection = items.filter(item => item.storeId === storeId);
+              if (!store) return <p key={storeId}>This store is no longer in the catalogue. Remove its items to update your basket.</p>;
+              const subtotal = selection.reduce((sum, item) =>
+                sum + (item.unitPrice + (item.assemblyRequested ? item.assemblyFee || 0 : 0)) * item.quantity, 0);
+              const estimate = estimateTotal(subtotal, selection.some(item => !item.unitPrice || item.hasUnpricedParts));
+              const lines = [
+                ...selection.flatMap(item => [
+                  `${item.quantity} × ${item.name}${item.sku ? ` (SKU: ${item.sku})` : ''}`,
+                  ...(item.buildPartNames ?? item.buildPartIds ?? []).map(part => `  • ${part}`),
+                  ...(item.assemblyRequested ? ['  • Workshop assembly requested'] : []),
+                ]),
+                `Estimated budget: ${estimate}`,
+              ];
+              return <section key={storeId} className="space-y-3 border-t border-[#22252C] pt-4">
+                <p><strong>{store.name}</strong> · {estimate}</p>
+                <QuoteForm store={store} lines={lines} action="Get Quote on WhatsApp" />
+              </section>;
+            })}
           </div>
         )}
       </SheetContent>

@@ -1,3 +1,4 @@
+import { readDb, withBusinessWhatsApp } from '@/lib/db';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Providers } from '@/components/Providers';
@@ -94,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Providers>
+        <Providers stores={readDb().stores.map(withBusinessWhatsApp)}>
           <SiteHeader />
           <div className="min-h-[calc(100vh-65px)]">{children}</div>
         </Providers>

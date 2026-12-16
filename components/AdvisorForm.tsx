@@ -1,4 +1,5 @@
-﻿import Image from 'next/image';
+import type { ReactNode } from 'react';
+import Image from 'next/image';
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -45,22 +46,24 @@ type Props = {
   loading: boolean;
   configured: boolean;
   fee: number;
+  heading: ReactNode;
   onSubmit: () => void;
 };
 
-export function AdvisorForm({ value, onChange, loading, configured, fee, onSubmit }: Props) {
+export function AdvisorForm({ value, onChange, loading, configured, fee, heading, onSubmit }: Props) {
   const use = uses.find(([id]) => id === value.purpose) ?? uses[0];
   const valid =
     Number.isInteger(value.budgetINR) && value.budgetINR >= 25000 && value.budgetINR <= 500000;
   const change = (patch: Partial<Preferences>) => onChange({ ...value, ...patch });
   return (
     <form
-      className="advisor-layout"
+      className="advisor-layout advisor-guided"
       onSubmit={(event) => {
         event.preventDefault();
         if (valid) onSubmit();
       }}
     >
+      {heading}
       <fieldset disabled={loading} className="advisor-questions">
         <fieldset>
           <legend>What will you use your PC for?</legend>
@@ -179,7 +182,7 @@ export function AdvisorForm({ value, onChange, loading, configured, fee, onSubmi
           </details>
         </div>
       </fieldset>
-      <aside className="advisor-summary">
+      <aside className="advisor-summary advisor-brief">
         <AdvisorPhoto />
         <div>
           <h2>Your PC brief</h2>
@@ -223,8 +226,8 @@ export function AdvisorForm({ value, onChange, loading, configured, fee, onSubmi
           </Button>
           <p className="advisor-source">
             {configured
-              ? 'AI recommendations use current store stock.'
-              : 'AI is offline. Local matches use store stock, budget and main use. Game and app performance isn’t verified.'}
+              ? 'AI recommendations use the current catalogue.'
+              : 'AI is offline. Local matches use catalogue estimates, budget and main use. Game and app performance isn’t verified.'}
           </p>
         </div>
       </aside>

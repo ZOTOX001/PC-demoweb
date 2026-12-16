@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PcBuilderWorkspace } from '@/components/PcBuilderWorkspace';
-import { getPrimaryStore, getStoreInventoryJoined, readDb } from '@/lib/db';
+import { getPrimaryStore, getStoreInventoryJoined, getStorePrebuilts, readDb } from '@/lib/db';
 import { buildAbsoluteUrl, DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Custom PC Builder | Brand Name',
     description:
-      'Pick compatible in-stock PC parts, check wattage & FPS, and book insured pan-India home delivery or showroom pickup.',
+      'Pick compatible PC parts, check wattage & FPS, and request a final quotation.',
     url: buildAbsoluteUrl('/builder'),
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },
@@ -30,6 +30,10 @@ export default async function BuilderPage({
   const db = readDb();
   const store = getPrimaryStore() || db.stores[0];
   const storeItems = getStoreInventoryJoined(store.id, { onlyActive: true });
+  const activePartIds = new Set(storeItems.map(item => item.part.id));
+  const sampleBuilds = getStorePrebuilts(store.id, true)
+    .filter(build => build.partIds.length > 0 && build.partIds.every(id => activePartIds.has(id)))
+    .slice(0, 3);
   const sharedBuild = share
     ? db.builds.find((b) => b.shareToken === share) || null
     : null;
@@ -40,6 +44,7 @@ export default async function BuilderPage({
       storeItems={storeItems}
       referenceData={db.referenceData}
       sharedBuild={sharedBuild}
+      sampleBuilds={sampleBuilds}
     />
   );
 }

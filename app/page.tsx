@@ -12,6 +12,8 @@ const categories = [
   ['case', 'Cases'],
 ] as const;
 
+const featuredCategories = ['gpu', 'cpu', 'case'] as const;
+
 export default function HomePage() {
   const db = readDb();
   const store = getPrimaryStore() || db.stores[0];
@@ -19,11 +21,9 @@ export default function HomePage() {
 
   const storeInventory = getStoreInventoryJoined(store.id, {
     onlyActive: true,
-    onlyInStock: true,
   });
 
   const featuredPrebuilts = getStorePrebuilts(store.id, true)
-    .filter((p) => p.stock > 0)
     .map((pb) => ({
       ...pb,
       partsDetail: pb.partIds
@@ -54,9 +54,10 @@ export default function HomePage() {
       brands={[...new Set(storeInventory.map(item => item.part.brand))].sort()}
       featuredPrebuilts={featuredPrebuilts}
       categoryCards={categoryCards}
-      counterItems={categories.flatMap(([category]) =>
+      memoryPreview={storeInventory.filter(item => item.part.category === 'ram').slice(0, 2)}
+      counterItems={featuredCategories.flatMap(category =>
         storeInventory.filter(item => item.part.category === category)
-          .sort((a, b) => a.inventory.price - b.inventory.price).slice(0, 4)
+          .sort((a, b) => a.inventory.price - b.inventory.price).slice(0, 6)
       )}
       reviews={reviews}
     />

@@ -1,10 +1,10 @@
 'use client';
 
+import { indicativePrice } from '@/lib/quotation';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { HardwareImage } from './HardwareImage';
-import { formatINR } from '@/lib/format';
 import type { CategorySummaryCard } from './HomeHub';
 
 export function CategoryShelf({ categories }: { categories: CategorySummaryCard[] }) {
@@ -29,8 +29,8 @@ export function CategoryShelf({ categories }: { categories: CategorySummaryCard[
         <span>{cat.label}</span><ChevronDown size={13} />
       </button>
       <div className="department-flyout" id={'dept-' + cat.category} hidden={open !== cat.category}>
-        <strong>{cat.label}</strong><small>{cat.count} in stock · From {formatINR(cat.startingPrice)}</small>
-        {cat.preview.map(part => <Link key={part.id} href={'/product/' + part.id}>{part.model}<b>{formatINR(part.price)}</b></Link>)}
+        <strong>{cat.label}</strong><small>{cat.count} products</small>
+        {cat.preview.map(part => <Link key={part.id} href={'/product/' + part.id}>{part.model}<b>{indicativePrice(part.price)}</b></Link>)}
         <Link className="browse-department" href={'/shop?category=' + cat.category}>Shop all {cat.label.toLowerCase()} →</Link>
       </div>
     </div>)}

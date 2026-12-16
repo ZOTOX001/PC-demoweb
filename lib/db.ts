@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createSeedDatabase } from './seed-data';
-import { DatabaseSchema, StorePartItem } from './types';
+import { DatabaseSchema, Store, StorePartItem } from './types';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'gamingpcwala-db.json');
@@ -63,10 +63,16 @@ export function resetSeedDb(): DatabaseSchema {
   return seeded;
 }
 
-// Single-brand Brand Name store repository helpers
+export function withBusinessWhatsApp(store: Store): Store {
+  const fallback = store.slug === 'demo-store' ? process.env.BUSINESS_WHATSAPP_NUMBER : undefined;
+  return { ...store, whatsappNumber: store.whatsappNumber || fallback || '' };
+}
+
+// Single-brand store repository helpers
 export function getPrimaryStore() {
   const db = readDb();
-  return db.stores.find((s) => s.slug === 'demo-store') || db.stores[0];
+  const store = db.stores.find((s) => s.slug === 'demo-store') || db.stores[0];
+  return store && withBusinessWhatsApp(store);
 }
 
 export function getStoreBySlug(slug: string) {

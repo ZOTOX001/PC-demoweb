@@ -1,5 +1,7 @@
 'use client';
 
+import { indicativePrice, PRICE_NOTICE } from '@/lib/quotation';
+import { QuoteDialog } from './QuoteForm';
 import { ContactLink } from './ContactLink';
 import { HardwareImage } from './HardwareImage';
 import Link from 'next/link';
@@ -8,7 +10,7 @@ import { Heart, MessageCircle, Phone, Scale, Search, Star, Wrench } from 'lucide
 import { toast } from 'sonner';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Button, Input, Select, Textarea } from '@/components/ui/primitives';
-import { CATEGORY_SHORT_LABELS, formatDateIN, formatINR } from '@/lib/format';
+import { CATEGORY_SHORT_LABELS, formatDateIN } from '@/lib/format';
 import {
   authHeaders,
   partItemToCompareEntry,
@@ -17,7 +19,7 @@ import {
   useCompareStore,
 } from '@/lib/store';
 import { Review, Store, StorePartItem } from '@/lib/types';
-import { buildProductQuoteMessage, buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
+import { buildWhatsAppUrl, getPhoneHref } from '@/lib/whatsapp';
 
 export function StorefrontCatalog({
   store,
@@ -25,20 +27,22 @@ export function StorefrontCatalog({
   initialReviews,
   initialCategory = 'all',
   initialQuery = '',
+  initialBrand = 'all',
 }: {
   store: Store;
   initialItems: StorePartItem[];
   initialReviews: Review[];
   initialCategory?: string;
   initialQuery?: string;
+  initialBrand?: string;
 }) {
+  const [quoteItem, setQuoteItem] = useState<StorePartItem | null>(null);
   const [category, setCategory] = useState<string>(initialCategory || 'all');
-  const [brand, setBrand] = useState<string>('all');
+  const [brand, setBrand] = useState(initialBrand);
   const [searchInput, setSearchInput] = useState(initialQuery || '');
   const [debouncedQuery, setDebouncedQuery] = useState((initialQuery || '').trim().toLowerCase());
   const [maxPrice, setMaxPrice] = useState<string>('');
   const [sort, setSort] = useState<string>('featured');
-  const [onlyInStock, setOnlyInStock] = useState(true);
 
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [reviewRating, setReviewRating] = useState(5);
@@ -61,7 +65,6 @@ export function StorefrontCatalog({
 
   const filteredItems = useMemo(() => {
     let list = [...initialItems];
-    if (onlyInStock) list = list.filter((i) => i.inventory.stockQty > 0);
     if (category !== 'all') list = list.filter((i) => i.part.category === category);
     if (brand !== 'all') list = list.filter((i) => i.part.brand === brand);
     if (debouncedQuery) {
@@ -75,14 +78,14 @@ export function StorefrontCatalog({
       );
     }
     const maxP = Number(maxPrice);
-    if (maxP > 0) list = list.filter((i) => i.inventory.price <= maxP);
+    if (maxP > 0) list = list.filter((i) => i.inventory.price > 0 && i.inventory.price <= maxP);
 
     if (sort === 'price_asc') list.sort((a, b) => a.inventory.price - b.inventory.price);
     else if (sort === 'price_desc') list.sort((a, b) => b.inventory.price - a.inventory.price);
     else if (sort === 'name_asc') list.sort((a, b) => a.part.name.localeCompare(b.part.name));
 
     return list;
-  }, [initialItems, onlyInStock, category, brand, debouncedQuery, maxPrice, sort]);
+  }, [initialItems, category, brand, debouncedQuery, maxPrice, sort]);
 
   const storeReviews = reviews.filter((r) => r.targetType === 'store');
   const avgRating =
@@ -169,28 +172,18 @@ export function StorefrontCatalog({
   return (
     <>
       <main className="retail-catalog mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-        {/* Compact Single-Brand Catalog Header */}
-        <div className="workspace-heading flex flex-wrap items-center justify-between gap-4">
+        <header className="workspace-heading components-page-heading">
           <div>
-            <p className="font-mono text-xs text-[var(--muted)]">Parts store · {store.name}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-              PC components
-            </h1>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Browse {initialItems.length} components for delivery or showroom pickup.
-            </p>
+            <h1>Shop PC Components</h1>
+            <p>Browse sample parts for your next build or upgrade. Filter by category or brand, compare specifications, and preview a quotation.</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <ContactLink
-              href={generalWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors whitespace-nowrap"
-            >
+          <div className="components-heading-actions">
+            <Link href={generalWaUrl || '/quote'} target={generalWaUrl ? '_blank' : undefined} rel={generalWaUrl ? 'noreferrer' : undefined}
+              className="components-heading-quote">
               <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
-              Ask for a quote
-            </ContactLink>
+              Request a Quote
+            </Link>
             <ContactLink
               href={getPhoneHref(store.phone)}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 font-mono text-xs tabular-nums text-[var(--text)] hover:border-[#3A3E48] hover:text-[var(--text)] transition-colors whitespace-nowrap"
@@ -198,14 +191,12 @@ export function StorefrontCatalog({
               <Phone className="h-3.5 w-3.5 text-[var(--muted)]" />
               {store.phone}
             </ContactLink>
-            <Link href="/builder">
-              <Button size="sm" variant="primary">
-                <Wrench className="h-3.5 w-3.5" />
-                Open PC Builder
-              </Button>
+            <Link href="/builder" className="components-heading-builder">
+              <Wrench className="h-3.5 w-3.5" />
+              Open PC Builder
             </Link>
           </div>
-        </div>
+        </header>
 
         {/* Filter Bar */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -270,18 +261,11 @@ export function StorefrontCatalog({
               <option value="price_desc">Price: High to Low</option>
               <option value="name_asc">Name: A to Z</option>
             </Select>
-            <label className="flex items-center gap-1.5 text-xs text-[var(--muted)] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={onlyInStock}
-                onChange={(e) => setOnlyInStock(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-[#262930] accent-[#C81E2B]"
-              />
-              In stock
-            </label>
+
           </div>
         </div>
 
+        <p className="quote-notice mt-3">{PRICE_NOTICE}</p>
         {/* Product Grid */}
         {filteredItems.length === 0 ? (
           <div className="mt-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] py-16 text-center">
@@ -297,7 +281,6 @@ export function StorefrontCatalog({
                 setBrand('all');
                 setSearchInput('');
                 setMaxPrice('');
-                setOnlyInStock(false);
               }}
             >
               Reset Filters
@@ -305,19 +288,11 @@ export function StorefrontCatalog({
           </div>
         ) : (
           <div className="catalog-product-grid mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredItems.map((item) => {
+            {filteredItems.slice(0, 6).map((item) => {
               const wishKey = `${store.id}:part:${item.part.id}`;
               const isWishlisted = user?.wishlist.includes(wishKey);
               const compareId = `${store.slug}:part:${item.part.id}`;
               const isCompared = compareEntries.some((e) => e.id === compareId);
-              const waUrl = buildWhatsAppUrl(
-                buildProductQuoteMessage({
-                  title: item.part.name,
-                  price: item.inventory.price,
-                  sku: item.inventory.sku,
-                }),
-                store
-              );
 
               return (
                 <div
@@ -342,15 +317,7 @@ export function StorefrontCatalog({
                         <span>
                           {item.part.brand} · {CATEGORY_SHORT_LABELS[item.part.category]}
                         </span>
-                        <span
-                          className={`font-mono tabular-nums ${
-                            item.inventory.stockQty > 0 ? 'text-emerald-700' : 'text-red-700'
-                          }`}
-                        >
-                          {item.inventory.stockQty > 0
-                            ? `${item.inventory.stockQty} in stock`
-                            : 'Out of stock'}
-                        </span>
+
                       </div>
 
                       <Link
@@ -367,7 +334,7 @@ export function StorefrontCatalog({
                     <div className="mt-5 border-t border-[var(--line)] pt-4">
                       <div className="flex items-baseline justify-between">
                         <span className="font-mono text-lg font-semibold tabular-nums text-[var(--text)]">
-                          {formatINR(item.inventory.price)}
+                          {indicativePrice(item.inventory.price)}
                         </span>
                         <span className="font-mono text-xs text-[var(--muted)]">
                           {item.inventory.sku}
@@ -379,7 +346,7 @@ export function StorefrontCatalog({
                           size="sm"
                           variant="dark"
                           className="flex-1"
-                          disabled={item.inventory.stockQty <= 0}
+
                           onClick={() => {
                             addItem({
                               storeId: store.id,
@@ -394,20 +361,14 @@ export function StorefrontCatalog({
                               sku: item.inventory.sku,
                             });
                             setCartOpen(true);
-                            toast.success(`Added ${item.part.model} to cart`);
+                            toast.success(`Added ${item.part.model} to quote basket`);
                           }}
                         >
-                          Add to cart
+                          Add to quote basket
                         </Button>
-                        <ContactLink
-                          href={waUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`WhatsApp quote for ${item.part.model}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262930] bg-[var(--surface)] text-[var(--text)] hover:border-[#C81E2B] hover:text-[var(--accent)] transition-colors"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" />
-                        </ContactLink>
+                        <Button size="sm" variant="outline" onClick={() => setQuoteItem(item)}>
+                          <MessageCircle size={15} /> {item.inventory.price ? 'Request a Quote' : 'Get Latest Price'}
+                        </Button>
                         <Button
                           size="icon"
                           variant="outline"
@@ -444,6 +405,12 @@ export function StorefrontCatalog({
               );
             })}
           </div>
+        )}
+
+        {filteredItems.length > 6 && (
+          <p className="mt-4 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--muted)]">
+            <strong className="text-[var(--text)]">More components, etc.</strong> This demo shows up to six sample listings at a time. Filter or search to see a different selection.
+          </p>
         )}
 
         {/* Customer Reviews */}
@@ -519,6 +486,11 @@ export function StorefrontCatalog({
         </section>
       </main>
 
+      <QuoteDialog open={Boolean(quoteItem)} onOpenChange={open => { if (!open) setQuoteItem(null); }}
+        title="Request a Component Quote" store={store}
+        lines={quoteItem ? [`1 × ${quoteItem.part.name} (SKU: ${quoteItem.inventory.sku})`, indicativePrice(quoteItem.inventory.price)] : []}
+        action="Get Quote on WhatsApp"
+      />
       <SiteFooter store={store} />
     </>
   );

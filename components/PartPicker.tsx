@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { HardwareImage } from './HardwareImage';
 import { Button, Dialog, DialogContent, Input, Select } from './ui/primitives';
+import { indicativePrice, estimateTotal } from '@/lib/quotation';
 import { projectedTotal, slotHint, type BuildSlot } from '@/lib/builderGuide';
 import { formatINR } from '@/lib/format';
 import type { SelectedPartsMap, CandidateEvaluation } from '@/lib/compatibility-engine';
@@ -58,7 +59,7 @@ function quickSpecLine(part: Part): string {
   }
 }
 
-export type Choice = { item: StorePartItem; quantity: number; evaluation: CandidateEvaluation };
+export type Choice = { item: StorePartItem; evaluation: CandidateEvaluation };
 type Props = {
   row: BuildSlot;
   choices: Choice[];
@@ -97,7 +98,7 @@ export function PartPicker({ row, choices, parts, lines, fee, budget, onClose, o
       }}
     >
       <DialogContent
-        className="part-picker max-w-3xl"
+        className="part-picker light-workspace-dialog max-w-3xl"
         title={'Choose ' + row.short}
         description={slotHint(row, parts)}
       >
@@ -124,7 +125,7 @@ export function PartPicker({ row, choices, parts, lines, fee, budget, onClose, o
         </div>
         <div className="picker-caption">
           <span role="status">
-            {matches.length - hidden} {lines.length ? 'compatible' : 'in stock'}
+            {matches.length - hidden} {lines.length ? 'compatible' : 'listed'}
           </span>
           {(hidden > 0 || reveal) && (
             <button
@@ -160,7 +161,7 @@ export function PartPicker({ row, choices, parts, lines, fee, budget, onClose, o
               )}
             </div>
           )}
-          {visible.map(({ item, quantity, evaluation }) => {
+          {visible.map(({ item, evaluation }) => {
             const { part, inventory } = item;
             const projected = projectedTotal(item, lines, fee);
             const current = row.slot !== 'storage' && parts[row.slot]?.id === part.id;
@@ -180,17 +181,19 @@ export function PartPicker({ row, choices, parts, lines, fee, budget, onClose, o
                         : 'Requires a separate cooler'}
                     </p>
                   )}
-                  <small>{quantity} available</small>
+
                   {!evaluation.compatible && (
                     <p className="part-problem">{evaluation.reasons.join(' · ')}</p>
                   )}
                 </div>
                 <div className="picker-price">
-                  <strong>{formatINR(inventory.price)}</strong>
-                  <small className={projected > budget ? 'part-problem' : ''}>
-                    {projected > budget
-                      ? formatINR(projected) + ' total · ' + formatINR(projected - budget) + ' over'
-                      : formatINR(projected) + ' total'}
+                  <strong>{indicativePrice(inventory.price)}</strong>
+                  <small className={inventory.price > 0 && projected > budget ? 'part-problem' : ''}>
+                    {!inventory.price || lines.some(line => !line.inventory.price)
+                      ? estimateTotal(projected, true)
+                      : projected > budget
+                      ? indicativePrice(projected) + ' total · ' + formatINR(projected - budget) + ' over'
+                      : indicativePrice(projected) + ' total'}
                   </small>
                   <Button
                     size="sm"

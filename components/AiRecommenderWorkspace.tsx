@@ -115,36 +115,40 @@ export function AiRecommenderWorkspace({
     }
   }
   const offline = source === 'local';
+  const heading = (
+    <header className="advisor-heading">
+      <div>
+        <h1 tabIndex={-1} ref={top}>
+          Find my PC
+        </h1>
+        <p>
+          Tell us what you do and what you’d like to spend. We’ll suggest a compatible build from the catalogue.
+        </p>
+      </div>
+      <div className="advisor-tabs" role="group" aria-label="How to describe your PC">
+        <button
+          type="button"
+          disabled={loading}
+          aria-pressed={mode === 'guided'}
+          onClick={() => edit('guided')}
+        >
+          <ListChecks />
+          Guided questions
+        </button>
+        <button type="button" disabled={loading} aria-pressed={mode === 'chat'} onClick={() => edit('chat')}>
+          <MessageSquare />
+          Chat
+        </button>
+      </div>
+    </header>
+  );
   return (
     <>
       <main className="advisor">
-        <header className="advisor-heading">
-          <div>
-            <h1 tabIndex={-1} ref={top}>
-              Find my PC
-            </h1>
-            <p>
-              Tell us what you do and what you’d like to spend. We’ll find compatible parts in
-              stock.
-            </p>
-          </div>
-          <div className="advisor-tabs" role="group" aria-label="How to describe your PC">
-            <button
-              disabled={loading}
-              aria-pressed={mode === 'guided'}
-              onClick={() => edit('guided')}
-            >
-              <ListChecks />
-              Guided questions
-            </button>
-            <button disabled={loading} aria-pressed={mode === 'chat'} onClick={() => edit('chat')}>
-              <MessageSquare />
-              Chat
-            </button>
-          </div>
-        </header>
+        {(result || mode !== 'guided') && heading}
         {!result && mode === 'guided' && (
           <AdvisorForm
+            heading={heading}
             value={preferences}
             onChange={setPreferences}
             loading={loading}

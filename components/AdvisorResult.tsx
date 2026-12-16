@@ -1,10 +1,11 @@
-﻿import { ContactLink } from './ContactLink';
+﻿import { indicativePrice, estimateTotal, PRICE_NOTICE } from '@/lib/quotation';
+import { ContactLink } from './ContactLink';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowRight, Calendar, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { Button } from './ui/primitives';
-import { DirectBookingDialog } from './DirectBookingDialog';
+import { QuoteDialog } from './QuoteForm';
 import { HardwareImage } from './HardwareImage';
 import type { RecommendedOption } from '@/lib/pcAdvisor';
 import type { PrebuiltPC, Store } from '@/lib/types';
@@ -66,13 +67,13 @@ function BuildResult({
               <details>
                 <summary>
                   <small>
-                    {CATEGORY_SHORT_LABELS[part.category]} · {part.stockQty} in stock
+                    {CATEGORY_SHORT_LABELS[part.category]}
                   </small>
                   {part.name}
                 </summary>
                 <p>{JARGON_GLOSSARY[part.category]?.summary}</p>
               </details>
-              <span>{formatINR(part.price)}</span>
+              <span>{indicativePrice(part.price)}</span>
             </div>
           ))}
         </div>
@@ -83,7 +84,7 @@ function BuildResult({
             <CheckCircle2 />
             Compatibility checked
           </span>
-          <h3>{formatINR(total)}</h3>
+          <h3>{indicativePrice(total)}</h3>
           <p>
             {total === budget
               ? 'Exactly on budget'
@@ -94,11 +95,11 @@ function BuildResult({
           <dl>
             <div>
               <dt>Parts</dt>
-              <dd>{formatINR(option.totalPrice)}</dd>
+              <dd>{indicativePrice(option.totalPrice)}</dd>
             </div>
             <div>
               <dt>Assembly</dt>
-              <dd>{formatINR(store.assemblyFee)}</dd>
+              <dd>{indicativePrice(store.assemblyFee)}</dd>
             </div>
             <div>
               <dt>Estimated power draw</dt>
@@ -121,12 +122,12 @@ function BuildResult({
           </Button>
           <Button variant="outline" onClick={() => setBooking(true)}>
             <Calendar />
-            Book delivery or pickup
+            Request a Quote
           </Button>
           <div className="advisor-contact">
             <ContactLink href={quote} target="_blank" rel="noreferrer">
               <MessageCircle />
-              WhatsApp quote
+              Get Quote on WhatsApp
             </ContactLink>
             <ContactLink href={getPhoneHref(store.phone)}>
               <Phone />
@@ -135,15 +136,11 @@ function BuildResult({
           </div>
         </div>
       </aside>
-      <DirectBookingDialog
-        open={booking}
-        onOpenChange={setBooking}
-        store={store}
-        itemTitle={option.title}
-        buildSummary={option.title.slice(0, 180) + ' · ' + option.parts.length + ' parts'}
-        partIds={option.partIds}
-        estimatedTotal={total}
-        defaultNotes="Find My PC recommendation with store assembly"
+      <QuoteDialog open={booking} onOpenChange={setBooking} store={store}
+        title="Request a Quote"
+        lines={[option.title, ...option.parts.map(part => `1 × ${part.name}`),
+          `Estimated budget: ${indicativePrice(total)}`, 'Workshop assembly requested']}
+        action="Get Quote on WhatsApp"
       />
     </article>
   );
@@ -190,7 +187,7 @@ export function AdvisorResult({
                 {pb.name}
                 <p>{pb.description}</p>
               </div>
-              <span>{formatINR(pb.price)}</span>
+              <span>{indicativePrice(pb.price)}</span>
               <ArrowRight />
             </Link>
           ))}

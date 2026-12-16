@@ -657,7 +657,7 @@ export function calculateBuildCapabilities(
 
 /**
  * Deterministic helper to optimize or repair a build within a target budget
- * using strictly in-stock parts from the store's inventory.
+ * using strictly listed parts from the store's inventory.
  */
 export function optimizeBuildWithinBudget(
   currentSelected: SelectedPartsMap,
@@ -669,7 +669,7 @@ export function optimizeBuildWithinBudget(
   totalPrice: number;
   changesMade: string[];
 } {
-  const inStock = storeItems.filter((i) => i.inventory.isActive && i.inventory.stockQty > 0);
+  const inStock = storeItems.filter((i) => i.inventory.isActive && i.inventory.price > 0);
   const priceMap = new Map(inStock.map((i) => [i.part.id, i.inventory.price]));
 
   const current: SelectedPartsMap = {
@@ -692,7 +692,7 @@ export function optimizeBuildWithinBudget(
     return all.reduce((sum, p) => sum + (priceMap.get(p.id) ?? 0), 0);
   };
 
-  // Step 1: Fill any essential missing slots with cheapest compatible in-stock option
+  // Step 1: Fill any essential missing slots with cheapest compatible listed option
   const requiredSlots: BuilderSlotCategory[] = [
     'cpu',
     'motherboard',
@@ -772,7 +772,7 @@ export function optimizeBuildWithinBudget(
 /**
  * Validates an AI-selected list of partIds against live store inventory and
  * auto-repairs compatibility issues (or missing essentials like PSU/Case/Cooler)
- * deterministically so every recommended build is 100% valid and in-stock.
+ * deterministically so every recommended build is 100% valid and listed.
  */
 export function validateAndRepairBuildFromInventory(
   partIds: string[],
@@ -788,7 +788,7 @@ export function validateAndRepairBuildFromInventory(
 } {
   const inStockMap = new Map<string, StorePartItem>();
   for (const item of storeItems) {
-    if (item.inventory.isActive && item.inventory.stockQty > 0) {
+    if (item.inventory.isActive) {
       inStockMap.set(item.part.id, item);
     }
   }
@@ -842,7 +842,7 @@ export function validateAndRepairBuildFromInventory(
     const c = pickCompatible('cpu');
     if (c) {
       selected.cpu = c;
-      repairsApplied.push(`Added in-stock CPU ${c.model}`);
+      repairsApplied.push(`Added listed CPU ${c.model}`);
     }
   }
 

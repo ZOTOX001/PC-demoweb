@@ -74,7 +74,7 @@
   color: var(--muted);
 }
 .advisor-tabs button:is([aria-pressed='true'], :hover) {
-  background: #303032;
+  background: #f6e7e9;
   color: var(--text);
 }
 .advisor-layout {
@@ -103,7 +103,7 @@
 .advisor-budgets button,
 .advisor-budgets label,
 .advisor-examples button {
-  border: 1px solid #404043;
+  border: 1px solid #cdd5de;
 }
 .advisor-uses label {
   min-height: 48px;
@@ -115,8 +115,8 @@
 }
 .advisor-uses label:has(:checked),
 .advisor-budgets button[aria-pressed='true'] {
-  background: #272729;
-  border-color: #dedede;
+  background: #f8e9eb;
+  border-color: #ce8991;
 }
 .advisor-uses label:has(:checked) svg {
   color: var(--text);
@@ -150,7 +150,7 @@
 .advisor-uses label:hover,
 .advisor-budgets button:hover,
 .advisor-examples button:hover {
-  border-color: #aaa;
+  border-color: #8e9eb0;
   background: var(--surface);
 }
 .advisor-extra small,
@@ -168,7 +168,7 @@
 .advisor-options select,
 .advisor-chat textarea {
   background: var(--rail);
-  border-color: #404043;
+  border-color: #cdd5de;
   font-size: 16px;
   margin-top: 12px;
   min-height: 48px;
@@ -230,11 +230,11 @@
   gap: 12px;
   padding: 20px 0 16px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #383838;
+  border-bottom: 1px solid var(--line);
 }
 .advisor-summary :is(dt, p) {
   font-size: 15px;
-  color: #b3b3b7;
+  color: var(--muted);
 }
 .advisor-summary dd {
   text-align: right;
@@ -250,7 +250,7 @@
 }
 .advisor-summary button + button {
   margin-top: 8px;
-  border-color: #49494a;
+  border-color: var(--line);
 }
 .advisor-summary .advisor-source {
   font-size: 14px;
@@ -286,7 +286,7 @@
 .advisor-feedback [role='alert'],
 .advisor #budget-note:not(:empty) {
   display: block;
-  color: #ff998e;
+  color: var(--accent);
   margin-top: 16px;
 }
 .advisor-examples {
@@ -326,7 +326,7 @@
 }
 .advisor-result header button {
   flex: none;
-  border: 1px solid #484849;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 16px;
 }

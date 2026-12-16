@@ -1,8 +1,9 @@
 'use client';
 
+import { indicativePrice, PRICE_NOTICE } from '@/lib/quotation';
 import { useState } from 'react';
 import { ShowroomDetails } from './ShowroomDetails';
-import { ShopJournal } from './ShopJournal';
+import { ShopBrands, ShopJournal } from './ShopJournal';
 import { PartsCounter } from './PartsCounter';
 import { StorePromotions } from './StorePromotions';
 import { ContactLink } from './ContactLink';
@@ -37,6 +38,7 @@ export function HomeHub({
   featuredPrebuilts,
   categoryCards,
   counterItems,
+  memoryPreview,
   brands,
   reviews,
 }: {
@@ -44,6 +46,7 @@ export function HomeHub({
   featuredPrebuilts: FlagshipPrebuiltItem[];
   categoryCards: CategorySummaryCard[];
   counterItems: StorePartItem[];
+  memoryPreview: StorePartItem[];
   brands: string[];
   reviews: Review[];
 }) {
@@ -68,34 +71,41 @@ export function HomeHub({
         </div>
         <div className="shell">
           <section className="parts" id="departments">
-            <div className="section-title">
-              <h2>Shop Computer Parts &amp; Gaming PC Components</h2>
+            <div className="component-directory-header">
+              <div>
+                <span className="component-directory-eyebrow">BUILD IT YOUR WAY</span>
+                <h2>Shop PC Components</h2>
+                <p>Pick a category to find parts for your build or upgrade.</p>
+              </div>
               <Link href="/shop">
-                All parts <ArrowRight size={16} />
+                Browse all parts <ArrowRight size={16} />
               </Link>
             </div>
-            <p className="components-intro">Most buyers don’t need every part; they need the right parts for their setup. Choose a category to compare compatible components, check current stock and find a sensible upgrade.</p>
             <CategoryShelf categories={categoryCards} />
+            <p className="quote-notice component-directory-note">{PRICE_NOTICE}</p>
           </section>
           <PartsCounter items={counterItems} store={store} reviews={reviews} />
           {featuredPrebuilts.length > 0 && (
-            <details className="featured-pcs build-browser mt-8">
-              <summary>Browse example PCs by budget</summary>
-              <div className="section-title">
-                <h2>Example configurations</h2>
+            <section className="prebuilt-heading-panel mt-8">
+              <div className="prebuilt-home-banner">
+                <div>
+                  <h2>Prebuilt PCs</h2>
+                  <p>Explore complete builds for gaming, editing, and everyday work.</p>
+                </div>
                 <Link href="/prebuilts">
-                  View all
-                  <ArrowRight className="h-4 w-4" />
+                  Browse all PCs <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
 
+            <details className="featured-pcs build-browser mt-4">
+              <summary>Compare builds by budget</summary>
               <div className="budget-bar">
                 <label htmlFor="build-budget">Shop by budget <strong>{formatINR(budget)}</strong></label>
                 <input id="build-budget" type="range" min={Math.min(25000, maximumBudget - 5000)} max={maximumBudget} step={5000}
                   value={budget} aria-valuetext={formatINR(budget)} onChange={event => setBudget(Number(event.target.value))} />
                 <span aria-live="polite">{matchingBuilds.length} {matchingBuilds.length === 1 ? 'PC' : 'PCs'} in range</span>
               </div>
-              {!matchingBuilds.length && <p className="budget-empty">Increase your budget to see an in-stock PC, or <Link href="/builder">price a custom build</Link>.</p>}
+              {!matchingBuilds.length && <p className="budget-empty">Increase your budget to see more example PCs, or <Link href="/builder">price a custom build</Link>.</p>}
               <div className="example-grid mt-4">
                 {matchingBuilds.slice(0, showAllBuilds ? undefined : 2).map((pb) => {
                   const waUrl = buildWhatsAppUrl(
@@ -131,7 +141,7 @@ export function HomeHub({
                             <span className="capitalize">
                               {pb.useCaseTags.map((t) => (t === 'ai_ml' ? 'AI/ML' : t)).join(' · ')}
                             </span>
-                            <span className="tabular-nums text-emerald-400">{pb.stock} ready</span>
+                            <span className="tabular-nums text-emerald-400">Availability on request</span>
                           </div>
 
                           <Link
@@ -151,17 +161,17 @@ export function HomeHub({
                           <div className="flex items-baseline justify-between gap-3">
                             <div>
                               <p className="font-mono text-lg font-semibold tabular-nums text-[var(--text)]">
-                                {formatINR(pb.price)}
+                                {indicativePrice(pb.price)}
                               </p>
                               <p className="text-xs text-[var(--muted)]">
-                                Incl. 18% GST · Pan-India Delivery
+                                Final price confirmed by the store
                               </p>
                             </div>
                             <ContactLink
                               href={waUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`WhatsApp quote for ${pb.name}`}
+                              aria-label={`Get Quote on WhatsApp for ${pb.name}`}
                               className="inline-flex h-8 items-center gap-1 rounded-md border border-[#262930] bg-[#101114] px-2.5 text-xs font-medium text-[#D4D7DD] hover:border-[#C81E2B] hover:text-[var(--text)] transition-colors"
                             >
                               <MessageCircle className="h-3 w-3 text-[var(--accent)]" />
@@ -174,7 +184,7 @@ export function HomeHub({
                               size="sm"
                               variant="primary"
                               className="flex-1"
-                              disabled={pb.stock <= 0}
+
                               onClick={() => {
                                 addItem({
                                   storeId: store.id,
@@ -188,10 +198,10 @@ export function HomeHub({
                                   quantity: 1,
                                 });
                                 setCartOpen(true);
-                                toast.success(`Added ${pb.name} to cart`);
+                                toast.success(`Added ${pb.name} to quote basket`);
                               }}
                             >
-                              Add to cart
+                              Add to quote basket
                             </Button>
                             <Link href={`/product/${pb.id}?type=prebuilt`}>
                               <span className="px-2 text-sm">Details</span>
@@ -207,16 +217,20 @@ export function HomeHub({
                 {showAllBuilds ? 'Show fewer PCs' : `Show all ${matchingBuilds.length} matching PCs`}
               </button>}
             </details>
+            </section>
           )}
 
+          <PartsCounter items={memoryPreview} store={store} reviews={reviews} compact />
+
           {/* Section 4: Engineering Standards & Verified Pan-India Reviews */}
-          <section className="store-information mt-16 border-t border-[var(--line)] pt-12">
+          <section className="store-information home-store-information">
+            <ShopBrands brands={brands} />
             <div className="build-guides">
               <Link href="/builder"><div><small>Custom PC builder</small><h2>Choose your own parts.</h2><span>Configure a build <ArrowRight size={15}/></span></div></Link>
               <Link href="/find-my-pc"><div><small>Guided PC finder</small><h2>Start with your games.</h2><span>Find my PC <ArrowRight size={15}/></span></div></Link>
             </div>
 
-            <ShopJournal brands={brands} />
+            <ShopJournal />
             <ShowroomDetails store={store} reviews={reviews.filter(review => review.targetType === 'store')} />
           </section>
         </div>

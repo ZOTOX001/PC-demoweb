@@ -10,7 +10,8 @@ function resolveAdminStoreId(session: ReturnType<typeof getSessionFromRequest>):
 }
 
 export async function POST(req: NextRequest) {
-  const storeId = resolveAdminStoreId(getSessionFromRequest(req));
+  const session = getSessionFromRequest(req);
+  const storeId = resolveAdminStoreId(session);
   if (!storeId) {
     return NextResponse.json({ error: 'Store Admin access required' }, { status: 403 });
   }
@@ -27,13 +28,26 @@ export async function POST(req: NextRequest) {
 
     const input = parsed.data;
     const db = readDb();
-    const partExists = db.parts.some((p) => p.id === input.partId);
-    if (!partExists) {
+    const part = db.parts.find((p) => p.id === input.partId);
+    if (!part) {
       return NextResponse.json({ error: 'Part not found in catalog' }, { status: 404 });
+    }
+
+    const editsPart = (input.partName !== undefined && input.partName !== part.name) ||
+      (input.partDescription !== undefined && input.partDescription !== part.description);
+    if (editsPart && session?.role !== 'super_admin') {
+      const listings = db.inventory.filter(item => item.partId === part.id);
+      if (!listings.some(item => item.storeId === storeId) || listings.some(item => item.storeId !== storeId)) {
+        return NextResponse.json({ error: 'Shared catalogue information requires an administrator.' }, { status: 403 });
+      }
     }
 
     const now = new Date().toISOString();
     const record = mutateDb((draft) => {
+      if (editsPart) {
+        if (input.partName !== undefined) part.name = input.partName;
+        if (input.partDescription !== undefined) part.description = input.partDescription;
+      }
       const existing = draft.inventory.find(
         (i) => i.storeId === storeId && i.partId === input.partId
       );

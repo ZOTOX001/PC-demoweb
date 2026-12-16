@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProductDetailView } from '@/components/ProductDetailView';
 import { getPrimaryStore, getStoreInventoryJoined, getStorePrebuilts, readDb } from '@/lib/db';
-import { formatINR } from '@/lib/format';
 import { buildAbsoluteUrl, buildProductJsonLd, DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +23,7 @@ export async function generateMetadata({
     if (!pb) return { title: 'System Not Found | Brand Name' };
     const canonical = buildAbsoluteUrl(`/product/${id}?type=prebuilt`);
     return {
-      title: `${pb.name} (${formatINR(pb.price)}) | Brand Name`,
+      title: `${pb.name} | Brand Name`,
       description: `${pb.description} Assembled & stress-tested at Brand Name with insured pan-India home delivery.`,
       alternates: { canonical },
       openGraph: {
@@ -40,7 +39,7 @@ export async function generateMetadata({
   if (!item) return { title: 'Component Not Found | Brand Name' };
   const canonical = buildAbsoluteUrl(`/product/${id}`);
   return {
-    title: `${item.part.name} (${formatINR(item.inventory.price)}) | Brand Name`,
+    title: `${item.part.name} | Brand Name`,
     description: `${item.part.description} Genuine brand warranty & GST invoice from Brand Name with pan-India delivery.`,
     alternates: { canonical },
     openGraph: {

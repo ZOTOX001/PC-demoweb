@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
 
-    const parts = getStoreInventoryJoined(store.id, { onlyActive: true, onlyInStock: true });
+    const parts = getStoreInventoryJoined(store.id, { onlyActive: true });
     for (const item of parts) {
       entries.push({
         url: buildAbsoluteUrl(`/product/${item.part.id}`),

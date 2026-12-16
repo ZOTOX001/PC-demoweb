@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Shop Genuine PC Components | Brand Name',
   description:
-    'Browse live in-stock GPUs, CPUs, motherboards, DDR5 RAM, NVMe SSDs, PSUs, and cooling at the store. GST invoice & insured pan-India home delivery.',
+    'Browse GPUs, CPUs, motherboards, DDR5 RAM, NVMe SSDs, PSUs, and cooling at the store. Request current pricing and availability directly from the store.',
   alternates: {
     canonical: buildAbsoluteUrl('/shop'),
   },
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
 export default async function ShopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string }>;
+  searchParams: Promise<{ category?: string; q?: string; brand?: string }>;
 }) {
-  const { category, q } = await searchParams;
+  const { category, q, brand } = await searchParams;
   const db = readDb();
   const store = getPrimaryStore() || db.stores[0];
   const items = getStoreInventoryJoined(store.id, { onlyActive: true });
@@ -43,12 +43,13 @@ export default async function ShopPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <StorefrontCatalog
-        key={JSON.stringify([category, q])}
+        key={JSON.stringify([category, q, brand])}
         store={store}
         initialItems={items}
         initialReviews={reviews}
         initialCategory={category || 'all'}
         initialQuery={q || ''}
+        initialBrand={items.some(item => item.part.brand === brand) ? brand : undefined}
       />
     </>
   );

@@ -157,13 +157,13 @@ export function evaluateBuilderChoice(
   const supported = inventory.some(
     (board) =>
       board.part.category === 'motherboard' &&
-      availableQuantity(board, pair) > 0 &&
+      board.inventory.isActive &&
       evaluatePartCandidate(pair, 'motherboard', board.part, rules).compatible
   );
   if (supported) return result;
   return {
     ...result,
     compatible: false,
-    reasons: ['No in-stock motherboard fits this combination. Try another CPU or memory kit.'],
+    reasons: ['No listed motherboard fits this combination. Try another CPU or memory kit.'],
   };
 }

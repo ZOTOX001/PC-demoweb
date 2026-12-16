@@ -122,7 +122,7 @@ export function matchingSystems(inventory: AdvisorInventory, budget: number, pur
   return inventory.prebuilts
     .filter(
       (pb) =>
-        pb.stock > 0 &&
+        pb.price > 0 &&
         pb.isActive &&
         pb.price <= budget &&
         (!tag || tag === 'mixed' || pb.useCaseTags.includes(tag))
@@ -133,7 +133,7 @@ export function matchingSystems(inventory: AdvisorInventory, budget: number, pur
 
 function candidates({ items, prebuilts }: AdvisorInventory) {
   const pool = items
-    .filter((i) => i.inventory.stockQty > 0 && i.inventory.isActive)
+    .filter((i) => i.inventory.price > 0 && i.inventory.isActive)
     .sort((a, b) => a.inventory.price - b.inventory.price);
   // Bound search cost as the catalogue grows. Include full store configurations too.
   const cpus = pool.filter((i) => i.part.category === 'cpu').slice(0, 16);
@@ -182,7 +182,7 @@ export function checkRecommendation(ids: string[], inventory: AdvisorInventory) 
     .filter(
       (i) =>
         i.inventory.isActive &&
-        i.inventory.stockQty > 0 &&
+        i.inventory.price > 0 &&
         i.part.category === 'psu' &&
         (i.part.specs as PsuSpecs).wattage >= minimum
     )
@@ -303,14 +303,14 @@ export function localAdvice(input: RequestInput, inventory: AdvisorInventory) {
     ? 'The lowest complete build I found costs ' +
       formatINR(lowest) +
       ' with assembly. Try a higher budget or browse individual parts.'
-    : 'There aren’t enough compatible parts in stock to finish a PC right now.';
+    : 'There aren’t enough compatible parts with indicative pricing to finish a PC right now.';
   return {
     ...base,
     matchingPrebuilts,
     needsFollowUp: false,
     options: option ? [option] : [],
     assistantMessage: option
-      ? 'Matched using your budget, main use and current store stock.'
+      ? 'Matched using your budget, main use and the store catalogue.'
       : reason,
   };
 }

@@ -7,11 +7,11 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { Calendar, MessageCircle, Phone, Scale, ShoppingBag, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
-import { DirectBookingDialog } from '@/components/DirectBookingDialog';
+import { QuoteDialog } from '@/components/QuoteForm';
+import { indicativePrice, PRICE_NOTICE } from '@/lib/quotation';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Button } from '@/components/ui/primitives';
 import { BuildSheet } from './BuildSheet';
-import { formatINR } from '@/lib/format';
 import {
   prebuiltToCompareEntry,
   useBuilderStore,
@@ -70,15 +70,13 @@ export function PrebuiltsShowcase({
   return (
     <>
       <main className="retail-catalog mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="workspace-heading flex flex-wrap items-center justify-between gap-4">
+        <header className="workspace-heading prebuilt-heading-panel flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-xs text-[var(--accent)]">Assembled in-store</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
               Prebuilt PCs
             </h1>
-            <p className="mt-1 max-w-2xl text-sm text-[var(--muted)]">
-              Compare complete systems by budget and use. Choose insured delivery or showroom
-              pickup.
+            <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
+              Compare complete PCs by budget and use, then request a quote for your preferred build.
             </p>
           </div>
 
@@ -93,7 +91,7 @@ export function PrebuiltsShowcase({
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
-              WhatsApp Quote
+              Get Quote on WhatsApp
             </ContactLink>
             <ContactLink
               href={getPhoneHref(store.phone)}
@@ -103,7 +101,8 @@ export function PrebuiltsShowcase({
               {store.phone}
             </ContactLink>
           </div>
-        </div>
+        </header>
+        <p className="quote-notice mt-3">{PRICE_NOTICE}</p>
 
         {/* Workload Filter Bar */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -124,7 +123,7 @@ export function PrebuiltsShowcase({
             ))}
           </div>
           <span className="font-mono text-xs tabular-nums text-[var(--muted)]">
-            {filtered.length} ready-to-ship rig{filtered.length === 1 ? '' : 's'}
+            {filtered.length} prebuilt PC{filtered.length === 1 ? '' : 's'}
           </span>
         </div>
 
@@ -166,8 +165,8 @@ export function PrebuiltsShowcase({
                       <span className="font-mono text-xs ">
                         {pb.useCaseTags.map((t) => (t === 'ai_ml' ? 'AI/ML' : t)).join(' · ')}
                       </span>
-                      <span className="font-mono tabular-nums text-emerald-700">
-                        {pb.stock > 0 ? `${pb.stock} ready` : 'Out of stock'}
+                      <span className="font-mono tabular-nums text-[var(--muted)]">
+                        Availability on request
                       </span>
                     </div>
 
@@ -188,10 +187,10 @@ export function PrebuiltsShowcase({
                     <div className="flex items-baseline justify-between">
                       <div>
                         <span className="font-mono text-xl font-semibold tabular-nums text-[var(--text)]">
-                          {formatINR(pb.price)}
+                          {indicativePrice(pb.price)}
                         </span>
                         <p className="text-xs text-[var(--muted)]">
-                          Incl. 18% GST · Insured Home Delivery
+                          Final price confirmed by the store
                         </p>
                       </div>
                       <Button
@@ -218,7 +217,6 @@ export function PrebuiltsShowcase({
                       <Button
                         size="sm"
                         variant="primary"
-                        disabled={pb.stock <= 0}
                         onClick={() => {
                           addItem({
                             storeId: store.id,
@@ -232,15 +230,15 @@ export function PrebuiltsShowcase({
                             quantity: 1,
                           });
                           setCartOpen(true);
-                          toast.success(`Added ${pb.name} to cart`);
+                          toast.success(`Added ${pb.name} to quote basket`);
                         }}
                       >
                         <ShoppingBag className="h-3.5 w-3.5" />
-                        Add to cart
+                        Add to quote basket
                       </Button>
                       <Button size="sm" variant="dark" onClick={() => setBookingPrebuilt(pb)}>
                         <Calendar className="h-3.5 w-3.5" />
-                        Book Delivery
+                        {pb.price ? "Request a Quote" : "Get Latest Price"}
                       </Button>
                     </div>
 
@@ -260,7 +258,7 @@ export function PrebuiltsShowcase({
                         className="inline-flex items-center gap-1 font-medium text-[var(--muted)] hover:text-[var(--text)] transition-colors"
                       >
                         <MessageCircle className="h-3 w-3 text-[var(--accent)]" />
-                        WhatsApp Quote
+                        Get Quote on WhatsApp
                       </ContactLink>
                     </div>
                   </div>
@@ -270,19 +268,13 @@ export function PrebuiltsShowcase({
           })}
         </div>
 
-        <DirectBookingDialog
+        <QuoteDialog
           open={bookingPrebuilt !== null}
-          onOpenChange={(o) => !o && setBookingPrebuilt(null)}
+          onOpenChange={open => { if (!open) setBookingPrebuilt(null); }}
           store={store}
-          itemTitle={bookingPrebuilt?.name || 'Prebuilt PC'}
-          buildSummary={
-            bookingPrebuilt
-              ? `${bookingPrebuilt.name} (${bookingPrebuilt.partIds.length} verified parts)`
-              : ''
-          }
-          partIds={bookingPrebuilt?.partIds || []}
-          estimatedTotal={bookingPrebuilt?.price || 0}
-          prebuiltId={bookingPrebuilt?.id}
+          title="Request a Prebuilt PC Quote"
+          lines={bookingPrebuilt ? [`1 × ${bookingPrebuilt.name}`, indicativePrice(bookingPrebuilt.price)] : []}
+          action="Get Quote on WhatsApp"
         />
       </main>
 

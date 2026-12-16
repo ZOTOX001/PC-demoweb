@@ -1,8 +1,8 @@
 'use client';
 
+import { indicativePrice } from '@/lib/quotation';
 import { Trash2 } from 'lucide-react';
 import { Button, Dialog, DialogContent } from '@/components/ui/primitives';
-import { formatINR } from '@/lib/format';
 import { useCompareStore } from '@/lib/store';
 
 export function CompareDrawer() {
@@ -66,7 +66,7 @@ export function CompareDrawer() {
                         key={e.id}
                         className="px-4 py-2.5 font-mono text-sm font-semibold tabular-nums text-[#F1F3F5]"
                       >
-                        {formatINR(e.price)}
+                        {indicativePrice(e.price)}
                       </td>
                     ))}
                   </tr>
@@ -74,7 +74,7 @@ export function CompareDrawer() {
                     <td className="px-4 py-2.5 font-medium text-[#9A9FA8]">Availability</td>
                     {entries.map((e) => (
                       <td key={e.id} className="px-4 py-2.5 font-mono tabular-nums text-[#D4D7DD]">
-                        {e.stock > 0 ? `${e.stock} in stock` : 'Out of stock'}
+                        Availability on request
                       </td>
                     ))}
                   </tr>

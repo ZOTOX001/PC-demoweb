@@ -87,7 +87,7 @@ export function StoreAdminPortal() {
   const [invSearch, setInvSearch] = useState('');
   const [invModalOpen, setInvModalOpen] = useState(false);
   const [invPartId, setInvPartId] = useState('');
-  const [invPrice, setInvPrice] = useState('15000');
+  const [invPrice, setInvPrice] = useState('');
   const [invStock, setInvStock] = useState('8');
   const [invSku, setInvSku] = useState('');
   const [invWarranty, setInvWarranty] = useState('3 Years Brand Warranty');
@@ -111,7 +111,7 @@ export function StoreAdminPortal() {
   const [npModel, setNpModel] = useState('');
   const [npName, setNpName] = useState('');
   const [npDesc, setNpDesc] = useState('');
-  const [npInitPrice, setNpInitPrice] = useState('18500');
+  const [npInitPrice, setNpInitPrice] = useState('');
   const [npInitStock, setNpInitStock] = useState('6');
   const [npSpecA, setNpSpecA] = useState('AM5');
   const [npSpecB, setNpSpecB] = useState('65');
@@ -125,7 +125,8 @@ export function StoreAdminPortal() {
   const [pbEditId, setPbEditId] = useState<string | null>(null);
   const [pbName, setPbName] = useState('');
   const [pbDesc, setPbDesc] = useState('');
-  const [pbPrice, setPbPrice] = useState('115000');
+  const [pbPrice, setPbPrice] = useState('');
+  const [pbActive, setPbActive] = useState(true);
   const [pbStock, setPbStock] = useState('4');
   const [pbWarranty, setPbWarranty] = useState('3 Years Onsite + Component Warranty');
   const [pbImage, setPbImage] = useState('/images/gaming-rig-studio.jpg');
@@ -236,7 +237,7 @@ export function StoreAdminPortal() {
   function openEditInventory(item?: StorePartItem) {
     if (item) {
       setInvPartId(item.part.id);
-      setInvPrice(String(item.inventory.price));
+      setInvPrice(item.inventory.price ? String(item.inventory.price) : '');
       setInvStock(String(item.inventory.stockQty));
       setInvSku(item.inventory.sku);
       setInvWarranty(item.inventory.warranty);
@@ -246,7 +247,7 @@ export function StoreAdminPortal() {
         (p) => !data.inventory.some((inv) => inv.part.id === p.id)
       );
       setInvPartId(unlisted?.id || data?.globalParts[0]?.id || '');
-      setInvPrice('15000');
+      setInvPrice('');
       setInvStock('6');
       setInvSku(`PC-${Math.random().toString(36).slice(2, 7).toUpperCase()}`);
       setInvWarranty('3 Years Brand Warranty');
@@ -257,11 +258,14 @@ export function StoreAdminPortal() {
 
   async function handleSaveInventory(e: React.FormEvent) {
     e.preventDefault();
+    const form = new FormData(e.currentTarget as HTMLFormElement);
     const res = await fetch('/api/seller/inventory', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify({
         partId: invPartId,
+        partName: form.get('partName') ?? undefined,
+        partDescription: form.get('partDescription') ?? undefined,
         price: Number(invPrice),
         stockQty: Number(invStock),
         sku: invSku,
@@ -465,7 +469,8 @@ export function StoreAdminPortal() {
       setPbEditId(pb.id);
       setPbName(pb.name);
       setPbDesc(pb.description);
-      setPbPrice(String(pb.price));
+      setPbPrice(pb.price ? String(pb.price) : '');
+      setPbActive(pb.isActive);
       setPbStock(String(pb.stock));
       setPbWarranty(pb.warranty);
       setPbImage(pb.images[0] || '/images/gaming-rig-studio.jpg');
@@ -475,7 +480,8 @@ export function StoreAdminPortal() {
       setPbEditId(null);
       setPbName('');
       setPbDesc('');
-      setPbPrice('115000');
+      setPbPrice('');
+      setPbActive(true);
       setPbStock('4');
       setPbWarranty('3 Years Onsite + Component Warranty');
       setPbImage('/images/gaming-rig-studio.jpg');
@@ -501,7 +507,7 @@ export function StoreAdminPortal() {
         images: [pbImage || '/images/gaming-rig-studio.jpg'],
         useCaseTags: pbTags.length > 0 ? pbTags : ['gaming'],
         partIds: pbPartIds,
-        isActive: true,
+        isActive: pbActive,
       }),
     });
     const json = await res.json();
@@ -849,7 +855,7 @@ export function StoreAdminPortal() {
                   </Button>
                   <Button size="sm" variant="primary" onClick={() => openEditInventory()}>
                     <Plus className="h-3.5 w-3.5" />
-                    Add / Update Stock
+                    Add / Edit Listing
                   </Button>
                 </div>
               </div>
@@ -879,7 +885,7 @@ export function StoreAdminPortal() {
                         </td>
                         <td className="px-4 py-3 font-mono text-[#D4D7DD]">{item.inventory.sku}</td>
                         <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-[var(--text)]">
-                          {formatINR(item.inventory.price)}
+                          {item.inventory.price ? formatINR(item.inventory.price) : "Request Price"}
                         </td>
                         <td
                           className={`px-4 py-3 text-right font-mono font-semibold tabular-nums ${
@@ -1037,7 +1043,7 @@ export function StoreAdminPortal() {
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-4">
                       <span className="font-mono text-lg font-semibold tabular-nums text-[var(--text)]">
-                        {formatINR(pb.price)}
+                        {pb.price ? formatINR(pb.price) : "Request Price"}
                       </span>
                       <div className="flex items-center gap-2">
                         <Button size="sm" variant="outline" onClick={() => openPrebuiltModal(pb)}>
@@ -1491,7 +1497,7 @@ export function StoreAdminPortal() {
 
       {/* Inventory Upsert Modal */}
       <Dialog open={invModalOpen} onOpenChange={setInvModalOpen}>
-        <DialogContent title="Update Brand Name Inventory">
+        <DialogContent title="Edit component listing">
           <form onSubmit={handleSaveInventory} className="space-y-4">
             <div>
               <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Hardware Part</label>
@@ -1503,14 +1509,25 @@ export function StoreAdminPortal() {
                 ))}
               </Select>
             </div>
+            {data?.inventory.filter(item => item.part.id === invPartId).map(({ part }) => (
+              <div className="space-y-3" key={part.id}>
+                <label className="grid gap-1 text-xs">Product name
+                  <Input name="partName" defaultValue={part.name} required maxLength={180} />
+                </label>
+                <label className="grid gap-1 text-xs">Product description
+                  <Textarea name="partDescription" defaultValue={part.description} rows={3} maxLength={1200} />
+                </label>
+              </div>
+            ))}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
-                  Price (INR incl. GST)
+                  Indicative price (₹, optional)
                 </label>
                 <Input
                   type="number"
-                  required
+                  min={0}
+                  placeholder="Request Price"
                   value={invPrice}
                   onChange={(e) => setInvPrice(e.target.value)}
                 />
@@ -1519,7 +1536,7 @@ export function StoreAdminPortal() {
                 <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Stock Qty</label>
                 <Input
                   type="number"
-                  required
+                  min={0}
                   value={invStock}
                   onChange={(e) => setInvStock(e.target.value)}
                 />
@@ -1721,11 +1738,12 @@ export function StoreAdminPortal() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">
-                  Price (INR incl. GST)
+                  Indicative price (₹, optional)
                 </label>
                 <Input
                   type="number"
-                  required
+                  min={0}
+                  placeholder="Request Price"
                   value={pbPrice}
                   onChange={(e) => setPbPrice(e.target.value)}
                 />
@@ -1734,7 +1752,7 @@ export function StoreAdminPortal() {
                 <label className="mb-1 block text-xs font-medium text-[#D4D7DD]">Stock Qty</label>
                 <Input
                   type="number"
-                  required
+                  min={0}
                   value={pbStock}
                   onChange={(e) => setPbStock(e.target.value)}
                 />
@@ -1757,6 +1775,7 @@ export function StoreAdminPortal() {
                 onChange={(e) => setPbDesc(e.target.value)}
               />
             </div>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={pbActive} onChange={e => setPbActive(e.target.checked)} /> Show this PC in the catalogue</label>
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[#D4D7DD]">
                 Use-Case Tags

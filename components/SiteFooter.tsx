@@ -141,8 +141,8 @@ export function SiteFooter({ store }: { store?: Store | null }) {
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/checkout" className="hover:text-[var(--text)] transition-colors">
-              Checkout
+            <Link href="/quote" className="hover:text-[var(--text)] transition-colors">
+              Request a Quote
             </Link>
             <Link href="/admin" className="hover:text-[var(--text)] transition-colors">
               Store Admin

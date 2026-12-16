@@ -1,16 +1,5 @@
-import type { Metadata } from 'next';
-import { CheckoutView } from '@/components/CheckoutView';
-import { getPrimaryStore, readDb } from '@/lib/db';
-
-export const dynamic = 'force-dynamic';
-
-export const metadata: Metadata = {
-  title: 'Checkout | Brand Name',
-  robots: { index: false, follow: false },
-};
+import { redirect } from 'next/navigation';
 
 export default function CheckoutPage() {
-  const db = readDb();
-  const store = getPrimaryStore() || db.stores[0];
-  return <CheckoutView store={store} />;
+  redirect('/quote');
 }

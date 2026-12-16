@@ -28,7 +28,7 @@
 }
 .builder-heading p {
   margin-top: 12px;
-  color: #bdbdc1;
+  color: var(--muted);
   font-size: 16px;
 }
 .reset-build,
@@ -44,7 +44,7 @@
 .picker-caption button:hover,
 .part-name button:hover,
 .part-selected button:hover {
-  color: white;
+  color: var(--accent);
 }
 .builder-layout {
   display: grid;
@@ -74,19 +74,19 @@
 .builder-progress span {
   margin-left: auto;
   font-size: 14px;
-  color: #c8c8cc;
+  color: var(--muted);
 }
 .pc-builder progress {
   display: block;
   border: none;
   height: 6px;
-  background: #38383b;
+  background: var(--line);
   border-radius: 4px;
   overflow: hidden;
   accent-color: var(--text);
 }
 .pc-builder progress::-webkit-progress-bar {
-  background: #38383b;
+  background: var(--line);
 }
 .pc-builder progress::-webkit-progress-value {
   background: var(--text);
@@ -113,7 +113,7 @@
   border-top: 1px solid var(--line);
 }
 .builder-row[data-active='true'] {
-  background: #1e1e20;
+  background: #fbeff0;
   box-shadow: inset 3px 0 var(--accent);
 }
 .part-photo {
@@ -121,18 +121,18 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 8px;
-  background: #262628;
+  background: #eef1f4;
 }
 .part-name {
   flex-wrap: wrap;
 }
 .part-name span {
-  color: #ff938a;
+  color: var(--accent);
   font-size: 13px;
 }
 .part-name > svg,
 .ready-build {
-  color: #81d3ac;
+  color: #246744;
 }
 .part-name button,
 .part-selected button {
@@ -151,7 +151,7 @@
 .quote-note,
 .picker-caption {
   font-size: 14px;
-  color: #b0b0b6;
+  color: var(--muted);
   line-height: 1.5;
   margin-top: 4px;
 }
@@ -170,7 +170,7 @@
 }
 .part-selected {
   font-size: 14px;
-  color: #c7c7cb;
+  color: var(--text);
 }
 .part-actions strong,
 .part-selected strong,
@@ -254,7 +254,7 @@
 }
 .budget p {
   font-size: 13px;
-  color: #c8c8cc;
+  color: var(--muted);
 }
 .builder-next p {
   margin: 8px 0 16px;
@@ -295,7 +295,7 @@
 .picker-caption button {
   text-decoration: underline;
   text-underline-offset: 4px;
-  color: #dcdce0;
+  color: var(--muted);
 }
 .picker-list {
   overflow: auto;
@@ -321,7 +321,7 @@
 .part-description .part-problem,
 .picker-price .part-problem,
 .budget .part-problem {
-  color: #ff978e;
+  color: var(--accent);
 }
 @media (max-width: 1180px) {
   .pc-builder {
@@ -355,7 +355,7 @@
     position: sticky;
     z-index: 10;
     top: 64px;
-    background: #141415;
+    background: var(--rail);
     align-items: center;
     justify-content: space-between;
     gap: 8px;

@@ -1,9 +1,9 @@
 'use client';
 
+import { indicativePrice } from '@/lib/quotation';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Pause, Play, Truck } from 'lucide-react';
-import { formatINR } from '@/lib/format';
 import type { Review, StorePartItem } from '@/lib/types';
 
 export function ShelfBanner({ pick, reviews }: { pick?: StorePartItem; reviews:Review[] }) {
@@ -12,7 +12,7 @@ export function ShelfBanner({ pick, reviews }: { pick?: StorePartItem; reviews:R
   const messages = ['Insured pan-India delivery', 'Showroom pickup', ...(reviews.length ? [average.toFixed(1)+'/5 from demo store reviews'] : [])];
   return <aside className={'shelf-promo '+(pick?'spotlight':'shipping')} data-paused={paused}>
     {pick ? <><div className="spotlight-photo" /><div className="shelf-promo-copy"><small>Component spotlight</small><h3>{pick.part.model}</h3>
-      <Link href={'/product/'+pick.part.id}>Explore the card · {formatINR(pick.inventory.price)} →</Link></div></> :
+      <Link href={'/product/'+pick.part.id}>Explore the card · {indicativePrice(pick.inventory.price)} →</Link></div></> :
       <><div className="shipping-head"><Truck/><h3>From our showroom to your door.</h3><Link href="#store-reviews">Store reviews →</Link></div>
         <div className="delivery-window" aria-label={messages.join('. ')}><div className="delivery-track" aria-hidden="true">{[0,1].map(copy=>
           <div key={copy}>{messages.map(label=><span key={label}>{label.includes('/5') && <b>{'★'.repeat(Math.round(average))} </b>}{label}</span>)}</div>)}</div></div></>}

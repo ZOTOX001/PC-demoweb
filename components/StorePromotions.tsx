@@ -9,7 +9,7 @@ const interval = 3200;
 const features = [
   { label: 'PC builder', title: 'Build a compatible PC.', description: 'Choose your first part. See which components fit and what the full build costs.', action: 'Try the builder', href: '/builder', photo: '/photos/graphics-card.jpg' },
   { label: 'PC finder', title: 'Find a PC for your budget.', description: 'Pick your games, your workload and your budget to get a suggested setup.', action: 'Try the PC finder', href: '/find-my-pc', photo: '/photos/gaming-room.jpg' },
-  { label: 'Parts shop', title: 'Compare your upgrades.', description: 'Browse in-stock hardware, compare specifications and add your pick to the cart.', action: 'Explore components', href: '/shop', photo: '/photos/desktop.jpg' },
+  { label: 'Parts shop', title: 'Compare your upgrades.', description: 'Browse catalogue hardware, compare specifications and add your pick to your quote basket.', action: 'Explore components', href: '/shop', photo: '/photos/desktop.jpg' },
 ];
 
 export function StorePromotions() {

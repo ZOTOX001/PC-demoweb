@@ -1,4 +1,5 @@
-﻿import { CATEGORY_SHORT_LABELS, formatINR } from '@/lib/format';
+﻿import { indicativePrice, estimateTotal, PRICE_NOTICE } from '@/lib/quotation';
+import { CATEGORY_SHORT_LABELS } from '@/lib/format';
 import type { Part } from '@/lib/types';
 
 type Line = { part: Part; price?: number };
@@ -11,7 +12,7 @@ export function BuildSheet({ lines }: { lines: Line[] }) {
         <div key={part.id + '-' + index}>
           <dt>{CATEGORY_SHORT_LABELS[part.category]}</dt>
           <dd>{part.model}</dd>
-          {price !== undefined && <dd>{formatINR(price)}</dd>}
+          {price !== undefined && <dd>{indicativePrice(price)}</dd>}
         </div>
       ))}
     </dl>

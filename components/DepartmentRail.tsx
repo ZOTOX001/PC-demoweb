@@ -9,9 +9,9 @@ const departments = [
   { name:'Pre-built PCs', icon:Monitor, href:'/prebuilts' },
   { name:'Processors', icon:Cpu, href:'/#collection-cpu' },
   { name:'Graphics cards', icon:CircuitBoard, href:'/#collection-gpu' },
-  { name:'Motherboards', icon:CircuitBoard, href:'/#collection-motherboard' },
-  { name:'RAM memory', icon:MemoryStick, href:'/#collection-ram' },
-  { name:'SSD storage', icon:HardDrive, href:'/#collection-storage' },
+  { name:'Motherboards', icon:CircuitBoard, href:'/shop?category=motherboard' },
+  { name:'RAM memory', icon:MemoryStick, href:'/shop?category=ram' },
+  { name:'SSD storage', icon:HardDrive, href:'/shop?category=storage' },
   { name:'Computer coolers', icon:Fan, href:'/shop?category=cooler' },
   { name:'Computer cabinets', icon:PcCase, href:'/#collection-case' },
   { name:'Power supplies', icon:Plug, href:'/shop?category=psu' },
@@ -30,20 +30,22 @@ const departments = [
   { name:'Laptop coolers', icon:Wind, href:'/shop?q=laptop+cooler' },
 ];
 const shortcuts = [
-  { name:'Home', icon:Home, href:'/' },
-  { name:'PC builder', icon:Wrench, href:'/builder' },
-  { name:'PC finder', icon:Compass, href:'/find-my-pc' },
   { name:'Showroom & directions', icon:MapPin, href:'/#visit-store' },
   { name:'Customer reviews', icon:Star, href:'/#store-reviews' },
 ];
 
-export function DepartmentRail() {
+export function DepartmentRail({ docked }: { docked: boolean }) {
   const [open,setOpen] = useState(false);
   const rail = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const openCart = useCartStore(s => s.setCartOpen);
   useEffect(() => {
-    const showCategories = () => setOpen(true);
+    const showCategories = (event: Event) => {
+      setOpen(true);
+      if (!(event instanceof CustomEvent && event.detail?.hover)) {
+        requestAnimationFrame(() => rail.current?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true }));
+      }
+    };
     window.addEventListener('store:open-categories', showCategories);
     return () => window.removeEventListener('store:open-categories', showCategories);
   }, []);
@@ -55,15 +57,15 @@ export function DepartmentRail() {
     document.addEventListener('pointerdown',outside);
     return () => document.removeEventListener('pointerdown',outside);
   },[open]);
-  return <nav ref={rail} className="department-rail no-print" data-open={open} aria-label="Store departments"
-    onPointerEnter={e => { if(e.pointerType==='mouse') setOpen(true); }}
+  return <nav ref={rail} className="department-rail no-print" data-open={open} data-docked={docked} aria-label="Store departments"
+    onPointerEnter={e => { if(docked && e.pointerType==='mouse') setOpen(true); }}
     onPointerLeave={e => { if(e.pointerType==='mouse') setOpen(false); }}
     onBlur={e => { if(!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
-    onKeyDown={e => { if(e.key==='Escape'){toggle.current?.focus();setOpen(false);} }}>
+    onKeyDown={e => { if(e.key==='Escape'){document.getElementById('hero-category-toggle')?.focus();setOpen(false);} }}>
     <button ref={toggle} className="rail-menu" aria-label="All categories" aria-expanded={open} aria-controls="rail-links" onClick={() => setOpen(!open)}><Menu/><span>All categories</span></button>
     <div id="rail-links" onFocus={() => setOpen(true)}>
       {[...shortcuts,...departments].map(({name,icon:Icon,href}) => <Link key={name} prefetch={false} href={href} aria-label={name} onClick={() => setOpen(false)}><Icon/><span>{name}</span></Link>)}
-      <button aria-label="Open cart" onClick={() => {setOpen(false);openCart(true);}}><ShoppingCart/><span>Open cart</span></button>
+      <button aria-label="Open quote basket" onClick={() => {setOpen(false);openCart(true);}}><ShoppingCart/><span>Open quote basket</span></button>
     </div>
   </nav>;
 }

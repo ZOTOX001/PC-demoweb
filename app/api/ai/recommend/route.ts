@@ -127,9 +127,8 @@ export async function POST(req: NextRequest) {
     const db = readDb();
     const storeItems = getStoreInventoryJoined(store.id, {
       onlyActive: true,
-      onlyInStock: true,
-    });
-    const storePrebuilts = getStorePrebuilts(store.id, true).filter((p) => p.stock > 0);
+    }).filter(item => item.inventory.price > 0);
+    const storePrebuilts = getStorePrebuilts(store.id, true);
     const inventory: AdvisorInventory = {
       items: storeItems,
       prebuilts: storePrebuilts,
@@ -194,7 +193,7 @@ ${(input.messages || []).map((m) => `${m.role.toUpperCase()}: ${m.content}`).joi
       : `3. Produce ${RECOMMENDATION_COUNT} distinct tiers in "options" (such as "Budget Saver", "Best Value", and "Best Performance") calibrated around the customer's stated INR budget.`;
 
   const systemInstruction = `You are a friendly, beginner-accessible PC specialist for the computer hardware store "${store.name}" in ${[store.city, 'India'].filter(Boolean).join(', ')}.
-Your job is to recommend ${RECOMMENDATION_COUNT} custom PC build${RECOMMENDATION_COUNT > 1 ? 's' : ''} strictly from the store's LIVE IN-STOCK INVENTORY provided below.
+Your job is to recommend ${RECOMMENDATION_COUNT} custom PC build${RECOMMENDATION_COUNT > 1 ? 's' : ''} strictly from the store's CATALOGUE WITH INDICATIVE PRICES provided below.
 
 CRITICAL RULES:
 1. NEVER invent part IDs. Every ID in "partIds" MUST be copied verbatim from the provided INVENTORY list.
@@ -202,7 +201,8 @@ CRITICAL RULES:
 ${tierInstruction}
 4. In CHAT mode ONLY: if the user has NOT mentioned BOTH their approximate budget AND what they want to use the PC for, set "needsFollowUp": true, ask 1–2 super short, friendly follow-up questions, and leave "options" empty. As soon as budget + primary use case are clear (or in GUIDED mode), set "needsFollowUp": false and return ${RECOMMENDATION_COUNT} complete build option${RECOMMENDATION_COUNT > 1 ? 's' : ''}.
 5. Include the store assembly charge of INR ${store.assemblyFee} in the budget. Keep components plus assembly within budget. Report the customer budget in extractedBudgetINR.
-6. Write explanations in warm, plain everyday English (zero intimidating jargon) so a first-time buyer immediately understands why the PC fits their life and what games/software it handles smoothly.`;
+6. Treat prices as estimates. Ask the customer to request a quotation for final prices and availability. Do not claim any item is in stock.
+7. Write explanations in warm, plain everyday English (zero intimidating jargon) so a first-time buyer immediately understands why the PC fits their life and what games/software it handles smoothly.`;
 
   const compactInventoryLines = trimmedInventory
     .map((p) => `${p.id}|${p.cat}|${p.name}|₹${p.priceINR}|${p.specs}`)
@@ -213,7 +213,7 @@ ${tierInstruction}
 
   const prompt = `${userContext}
 
-LIVE IN-STOCK HARDWARE INVENTORY AT ${store.name} (format: id|cat|name|price|specs):
+HARDWARE CATALOGUE WITH INDICATIVE PRICES AT ${store.name} (format: id|cat|name|price|specs):
 ${compactInventoryLines}
 
 ${

@@ -18,10 +18,11 @@ import {
   Wrench,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { DirectBookingDialog } from '@/components/DirectBookingDialog';
+import { QuoteDialog } from '@/components/QuoteForm';
+import { estimateTotal, indicativePrice, PRICE_NOTICE } from '@/lib/quotation';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Button, Select, Textarea } from '@/components/ui/primitives';
-import { CATEGORY_LABELS, CATEGORY_SHORT_LABELS, formatDateIN, formatINR } from '@/lib/format';
+import { CATEGORY_LABELS, CATEGORY_SHORT_LABELS, formatDateIN } from '@/lib/format';
 import {
   authHeaders,
   partItemToCompareEntry,
@@ -62,7 +63,6 @@ export function ProductDetailView({
   const targetId = prebuilt ? prebuilt.id : partItem!.part.id;
   const title = prebuilt ? prebuilt.name : partItem!.part.name;
   const price = prebuilt ? prebuilt.price : partItem!.inventory.price;
-  const stock = prebuilt ? prebuilt.stock : partItem!.inventory.stockQty;
   const warranty = prebuilt ? prebuilt.warranty : partItem!.inventory.warranty;
   const image = prebuilt
     ? prebuilt.images[0] || '/images/gaming-rig-studio.jpg'
@@ -75,6 +75,7 @@ export function ProductDetailView({
     buildProductQuoteMessage({
       title,
       price,
+      quantity: qty,
       sku: partItem?.inventory.sku,
       isPrebuilt,
     }),
@@ -95,7 +96,7 @@ export function ProductDetailView({
       sku: partItem?.inventory.sku,
     });
     setCartOpen(true);
-    toast.success(`Added ${title} to cart`);
+    toast.success(`Added ${title} to quote basket`);
   }
 
   function handleLoadInBuilder() {
@@ -219,17 +220,11 @@ export function ProductDetailView({
               <div className="mt-6 flex flex-wrap gap-3 items-baseline justify-between border-y border-[var(--line)] py-4">
                 <div>
                   <span className="font-mono text-3xl font-semibold tabular-nums text-[var(--text)]">
-                    {formatINR(price)}
+                    {indicativePrice(price)}
                   </span>
-                  <span className="ml-2 text-xs text-[var(--muted)]">Inclusive of 18% GST</span>
+
                 </div>
-                <span
-                  className={`font-mono text-xs font-medium tabular-nums ${
-                    stock > 0 ? 'text-emerald-700' : 'text-red-700'
-                  }`}
-                >
-                  {stock > 0 ? `${stock} units in stock` : 'Out of stock'}
-                </span>
+                <p className="quote-notice">{PRICE_NOTICE}</p>
               </div>
 
               <div className="mt-5 space-y-2.5 text-xs text-[var(--muted)]">
@@ -267,24 +262,24 @@ export function ProductDetailView({
                   size="lg"
                   variant="primary"
                   className="flex-1"
-                  disabled={stock <= 0}
+
                   onClick={handleAddToCart}
                 >
-                  Add to cart
+                  Add to quote basket
                 </Button>
 
                 <Button
                   size="lg"
                   variant="dark"
-                  disabled={stock <= 0}
+
                   onClick={() => setBookingOpen(true)}
                 >
                   <Calendar className="h-4 w-4" />
-                  Book Delivery
+                  {price ? "Request a Quote" : "Get Latest Price"}
                 </Button>
               </div>
 
-              {/* Direct Conversion Row: Builder + WhatsApp Quote + Call */}
+              {/* Direct Conversion Row: Builder + Get Quote on WhatsApp + Call */}
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {(!partItem || partItem.part.category !== 'peripheral') && (
                   <Button size="sm" variant="outline" onClick={handleLoadInBuilder}>
@@ -299,7 +294,7 @@ export function ProductDetailView({
                   className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#262930] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text)] hover:border-[#C81E2B] transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  WhatsApp Quote
+                  Get Quote on WhatsApp
                 </ContactLink>
                 <ContactLink
                   href={getPhoneHref(store.phone)}
@@ -454,15 +449,13 @@ export function ProductDetailView({
           </div>
         </section>
 
-        <DirectBookingDialog
+        <QuoteDialog
           open={bookingOpen}
           onOpenChange={setBookingOpen}
           store={store}
-          itemTitle={title}
-          buildSummary={`${title}${qty > 1 ? ` × ${qty}` : ''}`}
-          partIds={prebuilt ? prebuilt.partIds : [partItem!.part.id]}
-          estimatedTotal={price * qty}
-          prebuiltId={prebuilt?.id}
+          title="Request a Quote"
+          lines={[`${qty} × ${title}${partItem ? ` (SKU: ${partItem.inventory.sku})` : ''}`, estimateTotal(price * qty)]}
+          action="Get Quote on WhatsApp"
         />
       </main>
 
